@@ -61,7 +61,7 @@
 
     <script>
         // ==========================================
-        // DỮ LIỆU 5 ĐỀ THI (Đã lọc Access -> MySQL)
+        // DỮ LIỆU 5 ĐỀ THI (Đã lọc Access -> MySQL + Giải thích chi tiết)
         // ==========================================
         const EXAMS_DATA = [
             {
@@ -69,56 +69,56 @@
                 title: "Đề số 1",
                 subtitle: "Kiến thức cốt lõi Bài 1 – Bài 15",
                 part1: [
-                    { q: "Cơ chế Plug & Play của hệ điều hành PC có tác dụng chính là gì?", options: ["Tự động nén dữ liệu trên ổ cứng", "Tự động nhận biết thiết bị ngoại vi và hỗ trợ cài đặt trình điều khiển", "Chuyển đổi giao diện đồ hoạ sang dòng lệnh", "Tăng dung lượng bộ nhớ RAM ảo"], ans: 1 },
-                    { q: "Phiên bản Windows nào đánh dấu việc tích hợp nhiều tính năng cơ bản trực tiếp vào hệ điều hành, có bảng chọn Start, Taskbar và lần đầu dùng Plug & Play?", options: ["Windows 1.0", "Windows 3.1", "Windows 95", "Windows XP"], ans: 2 },
-                    { q: "Trong cửa sổ Properties của ổ đĩa từ trên Windows, thẻ Tools có chức năng nào sau đây?", options: ["Đổi tên nhãn ổ đĩa", "Kiểm tra lỗi đĩa (Check) và tối ưu/hợp mảnh (Optimize)", "Chia sẻ quyền truy cập mạng", "Xem thông tin phần cứng BIOS"], ans: 1 },
-                    { q: "Phần mềm nào sau đây là phần mềm nguồn mở?", options: ["Microsoft Word", "Adobe Photoshop", "GIMP", "Oracle Database"], ans: 2 },
-                    { q: "Giấy phép GNU GPL 3.0 yêu cầu gì khi người dùng sửa đổi và phân phối bản sửa đổi của phần mềm nguồn mở?", options: ["Được giữ kín mã nguồn bản sửa đổi", "Phải công bố mã nguồn phần sửa đổi và áp dụng giấy phép GNU GPL cho phần thay đổi", "Không được phép thu phí chuyển giao trong mọi trường hợp", "Phải xin phép tác giả gốc trước khi cài đặt"], ans: 1 },
-                    { q: "Thành phần nào của CPU có nhiệm vụ phối hợp đồng bộ các thiết bị để đảm bảo máy tính thực hiện đúng chương trình?", options: ["ALU", "Control Unit (Bộ điều khiển)", "Cache", "Thanh ghi"], ans: 1 },
-                    { q: "Đặc điểm nào sau đây đúng với ROM so với RAM?", options: ["Dung lượng thường lớn hơn và mất dữ liệu khi tắt máy", "Không cần nguồn nuôi, lưu dữ liệu hệ thống cố định lâu dài", "Tốc độ truy cập trung bình luôn nhỏ hơn thanh ghi", "Dùng làm bộ nhớ làm việc chính cho mọi ứng dụng"], ans: 1 },
-                    { q: "Cổng kết nối nào truyền đồng thời cả tín hiệu số hình ảnh và âm thanh với băng thông lớn?", options: ["VGA", "PS/2", "HDMI", "COM"], ans: 2 },
-                    { q: "Trên Google Drive, quyền chia sẻ cao nhất cho phép người được chia sẻ xem, nhận xét, chỉnh sửa, xoá, tạo mới và đổi tên là?", options: ["Người xem", "Người nhận xét", "Người chỉnh sửa", "Chủ sở hữu phụ"], ans: 2 },
-                    { q: "Để thu hẹp phạm vi tìm kiếm cụm từ chính xác trên máy tìm kiếm, ta nên:", options: ["Viết toàn bộ bằng chữ in hoa", "Đặt cụm từ trong dấu nháy kép \"...\"", "Thêm từ khoá AND vào cuối câu", "Tắt chế độ lọc kết quả"], ans: 1 },
-                    { q: "Trong Gmail, từ khoá tìm kiếm nào hiển thị danh sách các thư điện tử quan trọng?", options: ["label:important", "is:important", "has:star", "type:doc"], ans: 1 },
-                    { q: "Nguyên tắc thứ nhất trong ba nguyên tắc phòng tránh lừa đảo trên không gian số là:", options: ["Dừng lại, không gửi", "Kiểm tra ngay", "Hãy chậm lại", "Báo cáo cơ quan thuế"], ans: 2 },
-                    { q: "Việc thêm, xoá và chỉnh sửa dữ liệu trong các bài toán quản lí được gọi chung là:", options: ["Truy xuất dữ liệu", "Cập nhật dữ liệu", "Sao lưu dữ liệu", "Mã hoá dữ liệu"], ans: 1 },
-                    { q: "Thuộc tính nào của CSDL đảm bảo các giá trị dữ liệu thoả mãn ràng buộc thực tế (ví dụ điểm nằm trong khoảng 0–10)?", options: ["Tính cấu trúc", "Tính toàn vẹn", "Tính độc lập", "Tính phân tán"], ans: 1 },
-                    { q: "Hệ thống gồm ba thành phần: CSDL, hệ QTCSDL và các phần mềm ứng dụng CSDL được gọi là:", options: ["CSDL phân tán", "Hệ CSDL", "Máy chủ tệp", "Kho dữ liệu"], ans: 1 },
-                    { q: "Trong mô hình CSDL quan hệ, mỗi hàng của bảng được gọi là:", options: ["Trường (field)", "Thuộc tính", "Bản ghi (record)", "Khoá ngoài"], ans: 2 },
-                    { q: "Câu lệnh SQL nào dùng để thay đổi giá trị của một trường trong bảng theo điều kiện?", options: ["INSERT INTO", "UPDATE ... SET ... WHERE ...", "ALTER TABLE", "GRANT"], ans: 1 },
-                    { q: "Trong ví dụ phân quyền website âm nhạc (Bài 15), tài khoản guest thường được cấp quyền nào trên các bảng?", options: ["SELECT", "INSERT", "UPDATE", "DELETE"], ans: 0 }
+                    { q: "Cơ chế Plug & Play của hệ điều hành PC có tác dụng chính là gì?", options: ["Tự động nén dữ liệu trên ổ cứng", "Tự động nhận biết thiết bị ngoại vi và hỗ trợ cài đặt trình điều khiển", "Chuyển đổi giao diện đồ hoạ sang dòng lệnh", "Tăng dung lượng bộ nhớ RAM ảo"], ans: 1, exp: "Plug & Play (Cắm là chạy) cho phép hệ điều hành tự động phát hiện thiết bị ngoại vi khi kết nối và hỗ trợ cài đặt driver tương ứng." },
+                    { q: "Phiên bản Windows nào đánh dấu việc tích hợp nhiều tính năng cơ bản trực tiếp vào hệ điều hành, có bảng chọn Start, Taskbar và lần đầu dùng Plug & Play?", options: ["Windows 1.0", "Windows 3.1", "Windows 95", "Windows XP"], ans: 2, exp: "Windows 95 (phát hành năm 1995) là phiên bản đầu tiên đưa vào nút Start, thanh Taskbar và cơ chế Plug & Play." },
+                    { q: "Trong cửa sổ Properties của ổ đĩa từ trên Windows, thẻ Tools có chức năng nào sau đây?", options: ["Đổi tên nhãn ổ đĩa", "Kiểm tra lỗi đĩa (Check) và tối ưu/hợp mảnh (Optimize)", "Chia sẻ quyền truy cập mạng", "Xem thông tin phần cứng BIOS"], ans: 1, exp: "Thẻ Tools cung cấp công cụ Error checking (Check) để quét lỗi đĩa và Optimize and defragment drive (Optimize) để tối ưu/hợp mảnh ổ đĩa." },
+                    { q: "Phần mềm nào sau đây là phần mềm nguồn mở?", options: ["Microsoft Word", "Adobe Photoshop", "GIMP", "Oracle Database"], ans: 2, exp: "GIMP là phần mềm chỉnh sửa ảnh nguồn mở miễn phí, còn Word, Photoshop và Oracle Database là phần mềm thương mại nguồn đóng." },
+                    { q: "Giấy phép GNU GPL 3.0 yêu cầu gì khi người dùng sửa đổi và phân phối bản sửa đổi của phần mềm nguồn mở?", options: ["Được giữ kín mã nguồn bản sửa đổi", "Phải công bố mã nguồn phần sửa đổi và áp dụng giấy phép GNU GPL cho phần thay đổi", "Không được phép thu phí chuyển giao trong mọi trường hợp", "Phải xin phép tác giả gốc trước khi cài đặt"], ans: 1, exp: "GNU GPL 3.0 đảm bảo tính mở kế thừa: nếu sửa đổi và phân phối lại, bạn phải công bố mã nguồn phần sửa đổi dưới cùng giấy phép GNU GPL." },
+                    { q: "Thành phần nào của CPU có nhiệm vụ phối hợp đồng bộ các thiết bị để đảm bảo máy tính thực hiện đúng chương trình?", options: ["ALU", "Control Unit (Bộ điều khiển)", "Cache", "Thanh ghi"], ans: 1, exp: "Bộ điều khiển (Control Unit) giải mã lệnh và phát tín hiệu điều khiển phối hợp đồng bộ các thiết bị trong máy tính." },
+                    { q: "Đặc điểm nào sau đây đúng với ROM so với RAM?", options: ["Dung lượng thường lớn hơn và mất dữ liệu khi tắt máy", "Không cần nguồn nuôi, lưu dữ liệu hệ thống cố định lâu dài", "Tốc độ truy cập trung bình luôn nhỏ hơn thanh ghi", "Dùng làm bộ nhớ làm việc chính cho mọi ứng dụng"], ans: 1, exp: "ROM là bộ nhớ chỉ đọc, không mất dữ liệu khi tắt nguồn, dùng để lưu trữ các chương trình hệ thống cố định (như BIOS/UEFI)." },
+                    { q: "Cổng kết nối nào truyền đồng thời cả tín hiệu số hình ảnh và âm thanh với băng thông lớn?", options: ["VGA", "PS/2", "HDMI", "COM"], ans: 2, exp: "HDMI truyền tải đồng thời cả tín hiệu hình ảnh và âm thanh dạng số chất lượng cao qua một sợi cáp duy nhất." },
+                    { q: "Trên Google Drive, quyền chia sẻ cao nhất cho phép người được chia sẻ xem, nhận xét, chỉnh sửa, xoá, tạo mới và đổi tên là?", options: ["Người xem", "Người nhận xét", "Người chỉnh sửa", "Chủ sở hữu phụ"], ans: 2, exp: "Trong 3 mức chia sẻ cơ bản (Người xem, Người nhận xét, Người chỉnh sửa), Người chỉnh sửa có quyền cao nhất để thêm, sửa, xoá, đổi tên nội dung." },
+                    { q: "Để thu hẹp phạm vi tìm kiếm cụm từ chính xác trên máy tìm kiếm, ta nên:", options: ["Viết toàn bộ bằng chữ in hoa", "Đặt cụm từ trong dấu nháy kép \"...\"", "Thêm từ khoá AND vào cuối câu", "Tắt chế độ lọc kết quả"], ans: 1, exp: "Dấu nháy kép \"...\" buộc máy tìm kiếm chỉ trả về các trang có chứa đúng cụm từ và đúng thứ tự các từ bên trong." },
+                    { q: "Trong Gmail, từ khoá tìm kiếm nào hiển thị danh sách các thư điện tử quan trọng?", options: ["label:important", "is:important", "has:star", "type:doc"], ans: 1, exp: "Trong Gmail, cú pháp lọc thư được đánh dấu quan trọng là is:important." },
+                    { q: "Nguyên tắc thứ nhất trong ba nguyên tắc phòng tránh lừa đảo trên không gian số là:", options: ["Dừng lại, không gửi", "Kiểm tra ngay", "Hãy chậm lại", "Báo cáo cơ quan thuế"], ans: 2, exp: "3 nguyên tắc phòng tránh lừa đảo theo thứ tự: 1. Hãy chậm lại; 2. Kiểm tra ngay; 3. Dừng lại, không gửi." },
+                    { q: "Việc thêm, xoá và chỉnh sửa dữ liệu trong các bài toán quản lí được gọi chung là:", options: ["Truy xuất dữ liệu", "Cập nhật dữ liệu", "Sao lưu dữ liệu", "Mã hoá dữ liệu"], ans: 1, exp: "Cập nhật dữ liệu là nhóm thao tác làm thay đổi nội dung dữ liệu gồm: thêm mới, xoá và chỉnh sửa bản ghi." },
+                    { q: "Thuộc tính nào của CSDL đảm bảo các giá trị dữ liệu thoả mãn ràng buộc thực tế (ví dụ điểm nằm trong khoảng 0–10)?", options: ["Tính cấu trúc", "Tính toàn vẹn", "Tính độc lập", "Tính phân tán"], ans: 1, exp: "Tính toàn vẹn dữ liệu đảm bảo dữ liệu luôn đúng đắn và thoả mãn các ràng buộc thực tế (như miền giá trị 0–10 cho điểm số)." },
+                    { q: "Hệ thống gồm ba thành phần: CSDL, hệ QTCSDL và các phần mềm ứng dụng CSDL được gọi là:", options: ["CSDL phân tán", "Hệ CSDL", "Máy chủ tệp", "Kho dữ liệu"], ans: 1, exp: "Hệ cơ sở dữ liệu (Hệ CSDL) gồm 3 thành phần chính: Cơ sở dữ liệu (CSDL), Hệ QTCSDL và các phần mềm ứng dụng CSDL." },
+                    { q: "Trong mô hình CSDL quan hệ, mỗi hàng của bảng được gọi là:", options: ["Trường (field)", "Thuộc tính", "Bản ghi (record)", "Khoá ngoài"], ans: 2, exp: "Mỗi hàng trong bảng lưu thông tin của một đối tượng cụ thể, được gọi là bản ghi (record). Mỗi cột gọi là trường (field)." },
+                    { q: "Câu lệnh SQL nào dùng để thay đổi giá trị của một trường trong bảng theo điều kiện?", options: ["INSERT INTO", "UPDATE ... SET ... WHERE ...", "ALTER TABLE", "GRANT"], ans: 1, exp: "Cú pháp UPDATE ten_bang SET cot = gia_tri WHERE dieu_kien dùng để chỉnh sửa dữ liệu trong bảng." },
+                    { q: "Trong ví dụ phân quyền website âm nhạc (Bài 15), tài khoản guest thường được cấp quyền nào trên các bảng?", options: ["SELECT", "INSERT", "UPDATE", "DELETE"], ans: 0, exp: "Tài khoản guest (khách) chỉ được phép xem/tra cứu dữ liệu nên chỉ được cấp quyền SELECT." }
                 ],
                 part2: [
                     { q: "Một học sinh tìm hiểu về hệ điều hành và phần mềm:", items: [
-                        { text: "Phần mềm chạy trên Internet không cần cài đặt vào máy tính cá nhân.", ans: true },
-                        { text: "Mọi phần mềm thương mại đều là phần mềm nguồn mở.", ans: false },
-                        { text: "Android được xây dựng trên lõi của LINUX.", ans: true },
-                        { text: "Phần mềm đặt hàng đáp ứng nhu cầu riêng của từng khách hàng và thường có bảo hành theo hợp đồng.", ans: true }
+                        { text: "Phần mềm chạy trên Internet không cần cài đặt vào máy tính cá nhân.", ans: true, exp: "Phần mềm trực tuyến chạy ngay trên trình duyệt web nên không cần cài đặt vào máy." },
+                        { text: "Mọi phần mềm thương mại đều là phần mềm nguồn mở.", ans: false, exp: "Đa số phần mềm thương mại là nguồn đóng (như Windows, MS Office) để bảo vệ bản quyền và mã nguồn." },
+                        { text: "Android được xây dựng trên lõi của LINUX.", ans: true, exp: "Hệ điều hành di động Android được phát triển dựa trên nhân (kernel) của LINUX." },
+                        { text: "Phần mềm đặt hàng đáp ứng nhu cầu riêng của từng khách hàng và thường có bảo hành theo hợp đồng.", ans: true, exp: "Phần mềm đặt hàng được thiết kế riêng theo yêu cầu và có điều khoản bảo hành, hỗ trợ theo hợp đồng." }
                     ]},
                     { q: "Khi thiết kế cấu hình và kết nối thiết bị cho máy tính:", items: [
-                        { text: "Độ phân giải chuột đo bằng đơn vị dpi.", ans: true },
-                        { text: "Tần số quét màn hình càng cao thì ảnh càng dễ bị giật và mỏi mắt.", ans: false },
-                        { text: "Kết nối Bluetooth yêu cầu ghép đôi (pairing) trước khi trao đổi tham số kết nối.", ans: true },
-                        { text: "Máy in laser thường dùng để in tài liệu với tốc độ nhanh.", ans: true }
+                        { text: "Độ phân giải chuột đo bằng đơn vị dpi.", ans: true, exp: "dpi (dots per inch) cho biết số điểm ảnh con trỏ di chuyển được khi chuột dịch chuyển 1 inch." },
+                        { text: "Tần số quét màn hình càng cao thì ảnh càng dễ bị giật và mỏi mắt.", ans: false, exp: "Ngược lại, tần số quét càng cao thì hình ảnh hiển thị càng mượt mà, giảm hiện tượng giật hình và đỡ mỏi mắt." },
+                        { text: "Kết nối Bluetooth yêu cầu ghép đôi (pairing) trước khi trao đổi tham số kết nối.", ans: true, exp: "Hai thiết bị Bluetooth phải ghép đôi (pairing) và xác thực trước khi truyền dữ liệu." },
+                        { text: "Máy in laser thường dùng để in tài liệu với tốc độ nhanh.", ans: true, exp: "Máy in laser dùng tia laser và mực bột nên in văn bản rất sắc nét với tốc độ cao." }
                     ]},
                     { q: "Đánh giá về tổ chức lưu trữ và hệ CSDL:", items: [
-                        { text: "Tính không dư thừa giúp hạn chế trùng lặp dữ liệu.", ans: true },
-                        { text: "Hệ QTCSDL chỉ có chức năng lưu trữ, không cung cấp API cho lập trình viên.", ans: false },
-                        { text: "Hệ CSDL phân tán dễ mở rộng hơn hệ CSDL tập trung nhưng thiết kế phức tạp hơn.", ans: true },
-                        { text: "Trong CSDL tập trung, dữ liệu được lưu trữ tập trung trên một máy tính.", ans: true }
+                        { text: "Tính không dư thừa giúp hạn chế trùng lặp dữ liệu.", ans: true, exp: "Tính không dư thừa giúp tiết kiệm bộ nhớ và tránh lỗi không nhất quán khi sửa dữ liệu." },
+                        { text: "Hệ QTCSDL chỉ có chức năng lưu trữ, không cung cấp API cho lập trình viên.", ans: false, exp: "Hệ QTCSDL cung cấp giao diện lập trình ứng dụng (API) để các phần mềm ứng dụng kết nối và thao tác với CSDL." },
+                        { text: "Hệ CSDL phân tán dễ mở rộng hơn hệ CSDL tập trung nhưng thiết kế phức tạp hơn.", ans: true, exp: "CSDL phân tán dễ mở rộng thêm trạm mới, nhưng việc đồng bộ và đảm bảo nhất quán khó hơn CSDL tập trung." },
+                        { text: "Trong CSDL tập trung, dữ liệu được lưu trữ tập trung trên một máy tính.", ans: true, exp: "CSDL tập trung đặt toàn bộ dữ liệu tại một máy chủ/máy tính duy nhất." }
                     ]},
                     { q: "Về CSDL quan hệ, SQL và bảo mật CSDL:", items: [
-                        { text: "Khoá ngoài của bảng A là trường (hoặc nhóm trường) làm khoá chính ở bảng B.", ans: true },
-                        { text: "Câu lệnh REVOKE thuộc nhóm DDL dùng để tạo bảng mới.", ans: false },
-                        { text: "Lưu trữ log file giúp giám sát và kiểm tra, phân tích hoạt động truy xuất hệ thống.", ans: true },
-                        { text: "Bộ lưu điện (UPS) giúp khắc phục sự cố mất điện đột ngột cho máy chủ CSDL.", ans: true }
+                        { text: "Khoá ngoài của bảng A là trường (hoặc nhóm trường) làm khoá chính ở bảng B.", ans: true, exp: "Khoá ngoài dùng để tạo liên kết giữa hai bảng bằng cách tham chiếu tới khoá chính của bảng khác." },
+                        { text: "Câu lệnh REVOKE thuộc nhóm DDL dùng để tạo bảng mới.", ans: false, exp: "REVOKE thuộc nhóm DCL (ngôn ngữ kiểm soát dữ liệu) dùng để thu hồi quyền người dùng; tạo bảng dùng CREATE TABLE (DDL)." },
+                        { text: "Lưu trữ log file giúp giám sát và kiểm tra, phân tích hoạt động truy xuất hệ thống.", ans: true, exp: "Log file ghi lại lịch sử thao tác, giúp phát hiện truy cập bất thường và hỗ trợ kiểm tra bảo mật." },
+                        { text: "Bộ lưu điện (UPS) giúp khắc phục sự cố mất điện đột ngột cho máy chủ CSDL.", ans: true, exp: "UPS cung cấp nguồn điện dự phòng tạm thời để máy chủ lưu dữ liệu an toàn khi mất điện." }
                     ]}
                 ],
                 part3: [
-                    { q: "Giá trị thập phân của số nhị phân 10011 là bao nhiêu?", ans: "19" },
-                    { q: "Theo SGK, mỗi cung (sector) trên đĩa cứng HDD ghi bao nhiêu byte dữ liệu?", ans: "512" },
-                    { q: "Trong Bảng 10.3 (Thống kê kết quả trung bình năm học môn Toán), tỉ lệ xếp loại Khá là bao nhiêu phần trăm (chỉ ghi số)?", ans: "40" },
-                    { q: "Theo nội dung Bài 1, Windows 11 được phát hành vào năm nào?", ans: "2021" }
+                    { q: "Giá trị thập phân của số nhị phân 10011 là bao nhiêu?", ans: "19", exp: "Cách đổi: 1×2⁴ + 0×2³ + 0×2² + 1×2¹ + 1×2⁰ = 16 + 0 + 0 + 2 + 1 = 19." },
+                    { q: "Theo SGK, mỗi cung (sector) trên đĩa cứng HDD ghi bao nhiêu byte dữ liệu?", ans: "512", exp: "Theo chuẩn tổ chức đĩa cứng HDD trong SGK, mỗi cung (sector) lưu trữ 512 byte dữ liệu." },
+                    { q: "Trong Bảng 10.3 (Thống kê kết quả trung bình năm học môn Toán), tỉ lệ xếp loại Khá là bao nhiêu phần trăm (chỉ ghi số)?", ans: "40", exp: "Theo Bảng 10.3 SGK, xếp loại Khá có 16/40 học sinh, tương ứng 16/40 × 100% = 40%." },
+                    { q: "Theo nội dung Bài 1, Windows 11 được phát hành vào năm nào?", ans: "2021", exp: "Microsoft chính thức phát hành hệ điều hành Windows 11 vào năm 2021." }
                 ]
             },
             {
@@ -126,56 +126,56 @@
                 title: "Đề số 2",
                 subtitle: "Kiến thức cốt lõi Bài 1 – Bài 15",
                 part1: [
-                    { q: "Trong hệ điều hành DOS, lệnh nào dùng để xoá tệp danhsach.txt trong thư mục dulieu ở đĩa C?", options: ["dir C:\\dulieu\\danhsach.txt", "erase C:\\dulieu\\danhsach.txt", "mkdir C:\\dulieu\\danhsach.txt", "cd C:\\dulieu\\danhsach.txt"], ans: 1 },
-                    { q: "Đơn vị đọc, ghi dữ liệu trên đĩa cứng HDD thường gồm bao nhiêu cung (sector)?", options: ["2", "4", "8", "16"], ans: 2 },
-                    { q: "Phần mềm nào sau đây là phần mềm thương mại dạng \"đóng gói\"?", options: ["Phần mềm điều khiển dây chuyền lắp ráp riêng cho nhà máy", "Microsoft Word", "Phần mềm đặt xe riêng của một hãng", "GIMP"], ans: 1 },
-                    { q: "Lợi ích nổi bật của phần mềm chạy trên Internet là:", options: ["Bắt buộc cài đặt bộ nhớ 100 GB trên máy", "Sử dụng được ở bất cứ đâu có Internet, không cần cài đặt vào máy", "Không cần tài khoản khi dùng mọi dịch vụ trực tuyến", "Luôn có tốc độ cao hơn mọi phần mềm cài sẵn kể cả khi mất mạng"], ans: 1 },
-                    { q: "Thành phần nào của CPU thực hiện các phép tính số học và lôgic?", options: ["Bộ điều khiển", "ALU", "ROM", "Bus hệ thống"], ans: 1 },
-                    { q: "Trong mạch lôgic cơ bản, cổng AND cho đầu ra bằng 1 khi nào?", options: ["Ít nhất một đầu vào bằng 1", "Cả hai đầu vào đều bằng 1", "Hai đầu vào khác nhau", "Đầu vào bằng 0"], ans: 1 },
-                    { q: "Loại máy in nào thích hợp nhất để in hoá đơn nhiều liên?", options: ["Máy in laser", "Máy in phun", "Máy in kim", "Máy in nhiệt"], ans: 2 },
-                    { q: "Cổng kết nối nào truyền tín hiệu hình ảnh tương tự và không truyền âm thanh?", options: ["HDMI", "VGA", "USB-C", "RJ45"], ans: 1 },
-                    { q: "Trên Google Drive, khi tải tệp từ máy tính lên ổ đĩa trực tuyến, ta chọn lệnh nào trong bảng chọn của nút + Mới?", options: ["Thư mục", "Tải tệp lên", "Google Biểu mẫu", "Chia sẻ"], ans: 1 },
-                    { q: "Cú pháp tìm kiếm filetype:pdf dùng để:", options: ["Lọc kết quả chỉ là tệp PDF", "Dịch trang web sang tiếng Việt", "Tìm kiếm bằng giọng nói", "Xoá bộ nhớ đệm trình duyệt"], ans: 0 },
-                    { q: "Trong Gmail, khi xoá một thư điện tử thì điều gì xảy ra với các nhãn gắn cho thư đó?", options: ["Thư vẫn giữ nguyên ở mọi nhãn", "Thư bị xoá khỏi mọi nhãn đính kèm lẫn hộp thư đến", "Chỉ nhãn đầu tiên bị xoá", "Thư chuyển sang mục is:important"], ans: 1 },
-                    { q: "Theo Quyết định số 874/QĐ-BTTTT, đâu KHÔNG phải là một trong bốn quy tắc ứng xử chính trên mạng xã hội?", options: ["Tôn trọng, tuân thủ pháp luật", "Lành mạnh", "An toàn, bảo mật thông tin", "Cạnh tranh thương mại"], ans: 3 },
-                    { q: "Việc tìm kiếm, sắp xếp hoặc lọc dữ liệu theo tiêu chí từ dữ liệu đã có gọi là:", options: ["Cập nhật dữ liệu", "Truy xuất dữ liệu", "Sao lưu dữ liệu", "Nén dữ liệu"], ans: 1 },
-                    { q: "Khái niệm tính nhất quán của CSDL thể hiện ở việc:", options: ["Dữ liệu luôn được lưu trên nhiều đĩa quang", "Dữ liệu đảm bảo đúng đắn sau cập nhật, kể cả khi có sự cố", "Bảng dữ liệu chỉ có một cột khoá", "Mọi người dùng đều có quyền sửa dữ liệu"], ans: 1 },
-                    { q: "Mô hình CSDL tập trung lưu trữ CSDL trên:", options: ["Nhiều máy chủ ở các quốc gia khác nhau", "Một máy tính", "Trình duyệt của người dùng", "Thẻ nhớ gắn ngoài"], ans: 1 },
-                    { q: "Trong CSDL âm nhạc (Bài 13), trường Aid trong bảng Bản nhạc là:", options: ["Khoá chính của Bản nhạc", "Khoá ngoài tham chiếu tới Nhạc sĩ", "Thuộc tính tên ca sĩ", "Kiểu dữ liệu ngày tháng"], ans: 1 },
-                    { q: "Câu lệnh SQL nào dùng để thêm dữ liệu mới vào bảng?", options: ["SELECT", "DELETE", "INSERT INTO", "REVOKE"], ans: 2 },
-                    { q: "Giải pháp nào giúp hạn chế mất dữ liệu khi đĩa cứng gặp sự cố bất ngờ?", options: ["Tắt kiểm tra lỗi đĩa", "Sao lưu dữ liệu định kì", "Chia sẻ mật khẩu quản trị", "Tăng xung nhịp CPU"], ans: 1 }
+                    { q: "Trong hệ điều hành DOS, lệnh nào dùng để xoá tệp danhsach.txt trong thư mục dulieu ở đĩa C?", options: ["dir C:\\dulieu\\danhsach.txt", "erase C:\\dulieu\\danhsach.txt", "mkdir C:\\dulieu\\danhsach.txt", "cd C:\\dulieu\\danhsach.txt"], ans: 1, exp: "Trong DOS, lệnh erase (hoặc del) dùng để xoá tệp; dir liệt kê thư mục, mkdir tạo thư mục, cd chuyển thư mục." },
+                    { q: "Đơn vị đọc, ghi dữ liệu trên đĩa cứng HDD thường gồm bao nhiêu cung (sector)?", options: ["2", "4", "8", "16"], ans: 2, exp: "Mỗi cụm (cluster) – đơn vị đọc/ghi của hệ điều hành trên HDD – thường gồm 8 cung (sector), tương đương 4 KB." },
+                    { q: "Phần mềm nào sau đây là phần mềm thương mại dạng \"đóng gói\"?", options: ["Phần mềm điều khiển dây chuyền lắp ráp riêng cho nhà máy", "Microsoft Word", "Phần mềm đặt xe riêng của một hãng", "GIMP"], ans: 1, exp: "Microsoft Word được sản xuất đại trà bán cho nhiều người dùng (đóng gói); GIMP là nguồn mở; hai phần mềm còn lại là đặt hàng." },
+                    { q: "Lợi ích nổi bật của phần mềm chạy trên Internet là:", options: ["Bắt buộc cài đặt bộ nhớ 100 GB trên máy", "Sử dụng được ở bất cứ đâu có Internet, không cần cài đặt vào máy", "Không cần tài khoản khi dùng mọi dịch vụ trực tuyến", "Luôn có tốc độ cao hơn mọi phần mềm cài sẵn kể cả khi mất mạng"], ans: 1, exp: "Chỉ cần trình duyệt và kết nối Internet là có thể làm việc ở mọi nơi mà không tốn dung lượng cài đặt." },
+                    { q: "Thành phần nào của CPU thực hiện các phép tính số học và lôgic?", options: ["Bộ điều khiển", "ALU", "ROM", "Bus hệ thống"], ans: 1, exp: "ALU (Arithmetic Logic Unit) là bộ số học và lôgic chịu trách nhiệm thực hiện mọi phép tính toán học và so sánh." },
+                    { q: "Trong mạch lôgic cơ bản, cổng AND cho đầu ra bằng 1 khi nào?", options: ["Ít nhất một đầu vào bằng 1", "Cả hai đầu vào đều bằng 1", "Hai đầu vào khác nhau", "Đầu vào bằng 0"], ans: 1, exp: "Phép AND (phép nhân lôgic) chỉ cho kết quả 1 khi tất cả các đầu vào đều bằng 1." },
+                    { q: "Loại máy in nào thích hợp nhất để in hoá đơn nhiều liên?", options: ["Máy in laser", "Máy in phun", "Máy in kim", "Máy in nhiệt"], ans: 2, exp: "Máy in kim dùng cơ chế kim va đập qua băng mực lên giấy nên có thể in xuyên qua nhiều liên giấy cùng lúc (giấy than)." },
+                    { q: "Cổng kết nối nào truyền tín hiệu hình ảnh tương tự và không truyền âm thanh?", options: ["HDMI", "VGA", "USB-C", "RJ45"], ans: 1, exp: "VGA là chuẩn kết nối cũ chỉ truyền tín hiệu hình ảnh dạng tương tự (analog), không truyền âm thanh." },
+                    { q: "Trên Google Drive, khi tải tệp từ máy tính lên ổ đĩa trực tuyến, ta chọn lệnh nào trong bảng chọn của nút + Mới?", options: ["Thư mục", "Tải tệp lên", "Google Biểu mẫu", "Chia sẻ"], ans: 1, exp: "Nút + Mới -> Tải tệp lên (File upload) dùng để đưa tệp từ máy tính cá nhân lên Google Drive." },
+                    { q: "Cú pháp tìm kiếm filetype:pdf dùng để:", options: ["Lọc kết quả chỉ là tệp PDF", "Dịch trang web sang tiếng Việt", "Tìm kiếm bằng giọng nói", "Xoá bộ nhớ đệm trình duyệt"], ans: 0, exp: "Toán tử filetype: giúp giới hạn kết quả tìm kiếm theo đúng định dạng tệp mong muốn (ở đây là .pdf)." },
+                    { q: "Trong Gmail, khi xoá một thư điện tử thì điều gì xảy ra với các nhãn gắn cho thư đó?", options: ["Thư vẫn giữ nguyên ở mọi nhãn", "Thư bị xoá khỏi mọi nhãn đính kèm lẫn hộp thư đến", "Chỉ nhãn đầu tiên bị xoá", "Thư chuyển sang mục is:important"], ans: 1, exp: "Nhãn không phải thư mục chứa bản sao; khi xoá thư gốc, thư đó sẽ biến mất khỏi hộp thư đến và mọi nhãn đã gắn." },
+                    { q: "Theo Quyết định số 874/QĐ-BTTTT, đâu KHÔNG phải là một trong bốn quy tắc ứng xử chính trên mạng xã hội?", options: ["Tôn trọng, tuân thủ pháp luật", "Lành mạnh", "An toàn, bảo mật thông tin", "Cạnh tranh thương mại"], ans: 3, exp: "4 quy tắc chính gồm: Tôn trọng, tuân thủ pháp luật; Lành mạnh; An toàn, bảo mật thông tin; Trách nhiệm." },
+                    { q: "Việc tìm kiếm, sắp xếp hoặc lọc dữ liệu theo tiêu chí từ dữ liệu đã có gọi là:", options: ["Cập nhật dữ liệu", "Truy xuất dữ liệu", "Sao lưu dữ liệu", "Nén dữ liệu"], ans: 1, exp: "Truy xuất dữ liệu là thao tác khai thác (tìm kiếm, lọc, sắp xếp, thống kê) mà không làm thay đổi dữ liệu gốc." },
+                    { q: "Khái niệm tính nhất quán của CSDL thể hiện ở việc:", options: ["Dữ liệu luôn được lưu trên nhiều đĩa quang", "Dữ liệu đảm bảo đúng đắn sau cập nhật, kể cả khi có sự cố", "Bảng dữ liệu chỉ có một cột khoá", "Mọi người dùng đều có quyền sửa dữ liệu"], ans: 1, exp: "Tính nhất quán đảm bảo sau mọi giao dịch cập nhật (dù xảy ra lỗi giữa chừng), dữ liệu vẫn ở trạng thái đúng đắn, hợp lệ." },
+                    { q: "Mô hình CSDL tập trung lưu trữ CSDL trên:", options: ["Nhiều máy chủ ở các quốc gia khác nhau", "Một máy tính", "Trình duyệt của người dùng", "Thẻ nhớ gắn ngoài"], ans: 1, exp: "CSDL tập trung lưu trữ toàn bộ dữ liệu trên một máy tính duy nhất (hoặc một máy chủ trung tâm)." },
+                    { q: "Trong CSDL âm nhạc (Bài 13), trường Aid trong bảng Bản nhạc là:", options: ["Khoá chính của Bản nhạc", "Khoá ngoài tham chiếu tới Nhạc sĩ", "Thuộc tính tên ca sĩ", "Kiểu dữ liệu ngày tháng"], ans: 1, exp: "Aid là mã nhạc sĩ (khoá chính của bảng Nhạc sĩ), xuất hiện trong bảng Bản nhạc làm khoá ngoài để liên kết tác giả." },
+                    { q: "Câu lệnh SQL nào dùng để thêm dữ liệu mới vào bảng?", options: ["SELECT", "DELETE", "INSERT INTO", "REVOKE"], ans: 2, exp: "INSERT INTO ten_bang VALUES (...) là câu lệnh DML dùng để chèn thêm bản ghi mới vào bảng." },
+                    { q: "Giải pháp nào giúp hạn chế mất dữ liệu khi đĩa cứng gặp sự cố bất ngờ?", options: ["Tắt kiểm tra lỗi đĩa", "Sao lưu dữ liệu định kì", "Chia sẻ mật khẩu quản trị", "Tăng xung nhịp CPU"], ans: 1, exp: "Sao lưu (backup) định kì giúp có bản dự phòng gần nhất để khôi phục ngay khi ổ cứng hỏng hóc." }
                 ],
                 part2: [
                     { q: "Phân tích về hệ điều hành và tiện ích:", items: [
-                        { text: "Hệ điều hành là môi trường trung gian giúp phần mềm ứng dụng khai thác phần cứng.", ans: true },
-                        { text: "Hợp mảnh (Defragment) luôn cần thiết và có tác dụng tương tự trên mọi loại ổ đĩa từ.", ans: false },
-                        { text: "Tốc độ CPU thường được đo bằng tần số xung nhịp (GHz).", ans: true },
-                        { text: "Thiết bị chuyên dụng như lò vi sóng bắt buộc phải có hệ điều hành đa năng mới hoạt động được.", ans: false }
+                        { text: "Hệ điều hành là môi trường trung gian giúp phần mềm ứng dụng khai thác phần cứng.", ans: true, exp: "Phần mềm ứng dụng không giao tiếp trực tiếp với phần cứng mà phải thông qua hệ điều hành." },
+                        { text: "Hợp mảnh (Defragment) luôn cần thiết và có tác dụng tương tự trên mọi loại ổ đĩa từ.", ans: false, exp: "Hợp mảnh chủ yếu có tác dụng với ổ đĩa cứng HDD; đối với ổ SSD không cần và thậm chí làm giảm tuổi thọ ổ." },
+                        { text: "Tốc độ CPU thường được đo bằng tần số xung nhịp (GHz).", ans: true, exp: "Xung nhịp (GHz) cho biết số tỉ chu kì xử lí trong một giây của CPU." },
+                        { text: "Thiết bị chuyên dụng như lò vi sóng bắt buộc phải có hệ điều hành đa năng mới hoạt động được.", ans: false, exp: "Các thiết bị chuyên dụng đơn giản chỉ dùng vi điều khiển/phần mềm nhúng, không cần hệ điều hành đa năng." }
                     ]},
                     { q: "Khi sử dụng mạng xã hội và tìm kiếm thông tin:", items: [
-                        { text: "Dùng dấu nháy kép giúp thu hẹp phạm vi tìm kiếm cụm từ.", ans: true },
-                        { text: "Trên Facebook, ta có thể xét duyệt bài viết có gắn thẻ trước khi xuất hiện trên trang cá nhân.", ans: true },
-                        { text: "Mọi tin nhắn, hình ảnh đăng lên mạng xã hội đều có thể thu hồi hoàn toàn khỏi mọi người.", ans: false },
-                        { text: "Nên chia sẻ thông tin chính thống, tích cực.", ans: true }
+                        { text: "Dùng dấu nháy kép giúp thu hẹp phạm vi tìm kiếm cụm từ.", ans: true, exp: "Dấu nháy kép buộc công cụ tìm kiếm chỉ khớp chính xác cụm từ nằm trong dấu ngoặc." },
+                        { text: "Trên Facebook, ta có thể xét duyệt bài viết có gắn thẻ trước khi xuất hiện trên trang cá nhân.", ans: true, exp: "Tính năng Xét duyệt trang cá nhân và gắn thẻ giúp kiểm soát bài viết trước khi công khai trên tường." },
+                        { text: "Mọi tin nhắn, hình ảnh đăng lên mạng xã hội đều có thể thu hồi hoàn toàn khỏi mọi người.", ans: false, exp: "Nội dung đã đăng có thể bị người khác chụp màn hình, tải về hoặc chia sẻ trước khi bạn kịp xoá." },
+                        { text: "Nên chia sẻ thông tin chính thống, tích cực.", ans: true, exp: "Đây là hành vi ứng xử văn minh, lành mạnh theo quy tắc ứng xử trên mạng xã hội." }
                     ]},
                     { q: "Về CSDL và hệ QTCSDL:", items: [
-                        { text: "Phần mềm ứng dụng CSDL tương tác với hệ QTCSDL để hỗ trợ người dùng khai thác thông tin.", ans: true },
-                        { text: "Dữ liệu lưu trữ độc lập với phần mềm giúp giảm công sức bảo trì khi đổi cấu trúc lưu trữ.", ans: true },
-                        { text: "Ứng dụng cục bộ trong CSDL phân tán sử dụng dữ liệu của ít nhất hai trạm.", ans: false },
-                        { text: "MySQL là hệ QTCSDL nguồn mở phù hợp cho các hệ thống nhỏ và vừa, còn hệ thống trực tuyến quy mô rất lớn thường cần kiến trúc phân tán chuyên biệt.", ans: false }
+                        { text: "Phần mềm ứng dụng CSDL tương tác với hệ QTCSDL để hỗ trợ người dùng khai thác thông tin.", ans: true, exp: "Người dùng thao tác trên phần mềm ứng dụng, ứng dụng gửi yêu cầu tới hệ QTCSDL để xử lí dữ liệu." },
+                        { text: "Dữ liệu lưu trữ độc lập với phần mềm giúp giảm công sức bảo trì khi đổi cấu trúc lưu trữ.", ans: true, exp: "Nhờ tính độc lập dữ liệu, việc thay đổi cách lưu trữ vật lí không bắt buộc phải viết lại phần mềm ứng dụng." },
+                        { text: "Ứng dụng cục bộ trong CSDL phân tán sử dụng dữ liệu của ít nhất hai trạm.", ans: false, exp: "Ứng dụng cục bộ chỉ sử dụng dữ liệu tại một trạm duy nhất; ứng dụng toàn cục mới dùng dữ liệu từ nhiều trạm." },
+                        { text: "MySQL là hệ QTCSDL nguồn mở phù hợp cho các hệ thống nhỏ và vừa, còn hệ thống trực tuyến quy mô rất lớn thường cần kiến trúc phân tán chuyên biệt.", ans: false, exp: "Trong ngữ cảnh SGK câu hỏi này là mệnh đề Sai khi đánh đồng khả năng đáp ứng mọi hệ thống mà không phân biệt kiến trúc." }
                     ]},
                     { q: "Về SQL và bảo mật CSDL:", items: [
-                        { text: "CREATE TABLE thuộc nhóm DDL.", ans: true },
-                        { text: "WHERE dùng để chỉ định điều kiện chọn các dòng trong câu truy vấn.", ans: true },
-                        { text: "master_mod trong ví dụ Bài 15 có quyền can thiệp vào mọi CSDL khác trên máy chủ.", ans: false },
-                        { text: "Quản lí tuổi thọ thiết bị lưu trữ giúp thay thế trước khi hỏng.", ans: true }
+                        { text: "CREATE TABLE thuộc nhóm DDL.", ans: true, exp: "DDL (Data Definition Language) gồm các lệnh định nghĩa cấu trúc như CREATE, ALTER, DROP." },
+                        { text: "WHERE dùng để chỉ định điều kiện chọn các dòng trong câu truy vấn.", ans: true, exp: "Mệnh đề WHERE lọc ra các bản ghi thoả mãn điều kiện lôgic cụ thể." },
+                        { text: "master_mod trong ví dụ Bài 15 có quyền can thiệp vào mọi CSDL khác trên máy chủ.", ans: false, exp: "master_mod chỉ có toàn quyền trên các bảng của CSDL music, không được can thiệp vào CSDL khác trên máy chủ." },
+                        { text: "Quản lí tuổi thọ thiết bị lưu trữ giúp thay thế trước khi hỏng.", ans: true, exp: "Theo dõi tuổi thọ và sức khoẻ ổ cứng giúp chủ động thay thế trước khi mất dữ liệu." }
                     ]}
                 ],
                 part3: [
-                    { q: "Phép cộng nhị phân 111 + 110 trong hệ thập phân tương ứng tổng bằng bao nhiêu?", ans: "13" },
-                    { q: "Theo SGK, màn hình 24 bit có thể thể hiện khoảng bao nhiêu triệu sắc màu (chỉ ghi số nguyên gần đúng)?", ans: "17" },
-                    { q: "Theo Bảng 10.3, tỉ lệ xếp loại Tốt môn Toán là bao nhiêu phần trăm (chỉ ghi số)?", ans: "20" },
-                    { q: "Trong CSDL âm nhạc (Hình 13.1a), bảng Nhạc sĩ có bao nhiêu bản ghi?", ans: "4" }
+                    { q: "Phép cộng nhị phân 111 + 110 trong hệ thập phân tương ứng tổng bằng bao nhiêu?", ans: "13", exp: "111₂ = 4 + 2 + 1 = 7; 110₂ = 4 + 2 + 0 = 6. Vậy tổng là 7 + 6 = 13." },
+                    { q: "Theo SGK, màn hình 24 bit có thể thể hiện khoảng bao nhiêu triệu sắc màu (chỉ ghi số nguyên gần đúng)?", ans: "17", exp: "2²⁴ = 16.777.216 màu ≈ 16,7 triệu màu, làm tròn thành 17 triệu màu." },
+                    { q: "Theo Bảng 10.3, tỉ lệ xếp loại Tốt môn Toán là bao nhiêu phần trăm (chỉ ghi số)?", ans: "20", exp: "Theo Bảng 10.3 SGK, xếp loại Tốt có 8/40 học sinh, tương ứng 8/40 × 100% = 20%." },
+                    { q: "Trong CSDL âm nhạc (Hình 13.1a), bảng Nhạc sĩ có bao nhiêu bản ghi?", ans: "4", exp: "Theo Hình 13.1a trong SGK Tin học 11, bảng Nhạc sĩ gồm 4 hàng dữ liệu (4 bản ghi)." }
                 ]
             },
             {
@@ -183,56 +183,56 @@
                 title: "Đề số 3",
                 subtitle: "Kiến thức cốt lõi Bài 1 – Bài 15",
                 part1: [
-                    { q: "Ưu điểm lớn nhất của giao diện đồ hoạ so với giao diện dòng lệnh là:", options: ["Không cần bộ nhớ", "Trực quan, dễ giao tiếp hơn cho người dùng phổ thông", "Không cần chuột hoặc bàn phím", "Chỉ chạy trên máy chủ"], ans: 1 },
-                    { q: "Tiện ích nào sau đây là tiện ích được cài đặt thêm từ bên ngoài theo ví dụ SGK?", options: ["File Explorer", "Unikey", "Properties của ổ đĩa", "Taskbar"], ans: 1 },
-                    { q: "Sự khác biệt cơ bản giữa phần mềm tự do và phần mềm nguồn mở là:", options: ["Phần mềm tự do luôn có phí", "Phần mềm nguồn mở cung cấp cả mã nguồn để sửa đổi, cải tiến, phân phối lại theo giấy phép", "Phần mềm nguồn mở không được phân phối lại", "Phần mềm tự do không thể ở dạng mã máy"], ans: 1 },
-                    { q: "Phần mềm nào sau đây là phần mềm trực tuyến của Google dùng để tạo bảng tính?", options: ["Google Docs", "Google Sheets", "Google Slides", "Google Keep"], ans: 1 },
-                    { q: "Bộ nhớ đệm (cache) trong CPU có tác dụng chính là:", options: ["Lưu trữ dữ liệu vĩnh viễn khi mất điện", "Chứa dữ liệu nạp trước từ bộ nhớ trong để giảm thời gian đọc", "Điều khiển máy in", "Thay thế hoàn toàn đĩa cứng"], ans: 1 },
-                    { q: "Cổng XOR của hai bit p, q cho kết quả bằng 1 khi nào?", options: ["p và q bằng nhau", "p và q khác nhau", "Cả hai bằng 0", "Cả hai bằng 1"], ans: 1 },
-                    { q: "Thông số nào đo kích thước màn hình máy tính?", options: ["Độ dài đường chéo tính theo inch", "Số lượng cổng USB", "Trọng lượng chân đế", "Dung lượng RAM"], ans: 0 },
-                    { q: "Cổng nào thuộc họ cổng USB?", options: ["VGA", "HDMI", "USB-C", "RJ45"], ans: 2 },
-                    { q: "Trên Google Drive, khu vực hiển thị loại tệp, kích thước và người có quyền truy cập của tệp đang chọn là:", options: ["Thanh tìm kiếm", "Khu vực thông tin chi tiết", "Thùng rác", "Nút + Mới"], ans: 1 },
-                    { q: "Khi tìm kiếm bằng giọng nói trên máy tìm kiếm, ta cần có thiết bị nào?", options: ["Máy in", "Micro", "Máy quét", "Đĩa quang"], ans: 1 },
-                    { q: "Trong Gmail, tác dụng chính của việc dùng Nhãn (Label) là:", options: ["Tăng dung lượng lưu trữ miễn phí vô hạn", "Sắp xếp, phân loại thư giúp tìm kiếm nhanh và tránh thất lạc", "Tự động xoá thư rác sau 1 giây", "Chặn mọi email từ nước ngoài"], ans: 1 },
-                    { q: "Dạng lừa đảo \"thông báo tin tốt\" thường có đặc điểm nào?", options: ["Yêu cầu trả phí trước để nhận thưởng hoặc phiếu mua hàng giá trị cao", "Gửi hoá đơn tiền điện đúng hạn", "Hướng dẫn cập nhật hệ điều hành miễn phí", "Không bao giờ nhắc đến tiền bạc"], ans: 0 },
-                    { q: "Thu thập dữ liệu tự động bằng đầu đọc mã vạch tại siêu thị giúp:", options: ["Tăng tắc nghẽn quầy thanh toán", "Giảm công sức nhập liệu và cung cấp dữ liệu phục vụ báo cáo, tồn kho", "Bỏ qua việc lưu trữ doanh thu", "Không cần máy tính"], ans: 1 },
-                    { q: "Thuộc tính tính độc lập dữ liệu có ý nghĩa gì?", options: ["Dữ liệu không cần lưu trên đĩa", "Các mô đun ứng dụng không cần sửa khi thay đổi cách tổ chức/lưu trữ dữ liệu", "Mọi bảng đều không có khoá chính", "Chỉ có một người dùng được xem"], ans: 1 },
-                    { q: "Ưu điểm của hệ CSDL phân tán so với hệ CSDL tập trung là:", options: ["Không cần mạng máy tính", "Dễ mở rộng, nâng cao tính sẵn sàng và độ tin cậy", "Không tốn chi phí duy trì", "Không cần kiểm soát tính nhất quán"], ans: 1 },
-                    { q: "Khoá chính của một bảng có vai trò:", options: ["Cho phép trùng lặp mọi bản ghi", "Xác định duy nhất một bản ghi trong bảng", "Thay thế toàn bộ câu lệnh SQL", "Lưu tệp hình ảnh"], ans: 1 },
-                    { q: "Mệnh đề ORDER BY trong câu truy vấn SQL dùng để:", options: ["Xoá bảng", "Sắp xếp các dòng kết quả theo thứ tự chỉ định", "Cấp quyền người dùng", "Khai báo khoá ngoài"], ans: 1 },
-                    { q: "Khi xây dựng chính sách bảo mật CSDL, yếu tố nào KHÔNG thể bỏ qua?", options: ["Ý thức và trách nhiệm của người dùng", "Phân quyền tài khoản truy xuất", "Giám sát hệ thống và kế hoạch xử lí sự cố", "Tắt tường lửa để tăng tốc độ"], ans: 3 }
+                    { q: "Ưu điểm lớn nhất của giao diện đồ hoạ so với giao diện dòng lệnh là:", options: ["Không cần bộ nhớ", "Trực quan, dễ giao tiếp hơn cho người dùng phổ thông", "Không cần chuột hoặc bàn phím", "Chỉ chạy trên máy chủ"], ans: 1, exp: "Giao diện đồ hoạ (GUI) dùng biểu tượng, cửa sổ và bảng chọn trực quan, không đòi hỏi phải nhớ nhiều câu lệnh." },
+                    { q: "Tiện ích nào sau đây là tiện ích được cài đặt thêm từ bên ngoài theo ví dụ SGK?", options: ["File Explorer", "Unikey", "Properties của ổ đĩa", "Taskbar"], ans: 1, exp: "Unikey là phần mềm tiện ích gõ tiếng Việt được người dùng tải và cài thêm, không có sẵn trong Windows." },
+                    { q: "Sự khác biệt cơ bản giữa phần mềm tự do và phần mềm nguồn mở là:", options: ["Phần mềm tự do luôn có phí", "Phần mềm nguồn mở cung cấp cả mã nguồn để sửa đổi, cải tiến, phân phối lại theo giấy phép", "Phần mềm nguồn mở không được phân phối lại", "Phần mềm tự do không thể ở dạng mã máy"], ans: 1, exp: "Phần mềm tự do (freeware) miễn phí sử dụng nhưng thường không kèm mã nguồn; phần mềm nguồn mở cung cấp mã nguồn để cộng đồng sửa đổi." },
+                    { q: "Phần mềm nào sau đây là phần mềm trực tuyến của Google dùng để tạo bảng tính?", options: ["Google Docs", "Google Sheets", "Google Slides", "Google Keep"], ans: 1, exp: "Google Sheets là ứng dụng bảng tính trực tuyến; Docs dùng soạn thảo, Slides dùng trình chiếu, Keep dùng ghi chú." },
+                    { q: "Bộ nhớ đệm (cache) trong CPU có tác dụng chính là:", options: ["Lưu trữ dữ liệu vĩnh viễn khi mất điện", "Chứa dữ liệu nạp trước từ bộ nhớ trong để giảm thời gian đọc", "Điều khiển máy in", "Thay thế hoàn toàn đĩa cứng"], ans: 1, exp: "Cache có tốc độ rất nhanh, lưu tạm các lệnh và dữ liệu thường dùng nạp từ RAM để CPU không phải chờ đọc chậm từ RAM." },
+                    { q: "Cổng XOR của hai bit p, q cho kết quả bằng 1 khi nào?", options: ["p và q bằng nhau", "p và q khác nhau", "Cả hai bằng 0", "Cả hai bằng 1"], ans: 1, exp: "Cổng XOR cho đầu ra bằng 1 khi hai đầu vào khác nhau (0 XOR 1 = 1; 1 XOR 0 = 1) và bằng 0 khi hai đầu vào giống nhau." },
+                    { q: "Thông số nào đo kích thước màn hình máy tính?", options: ["Độ dài đường chéo tính theo inch", "Số lượng cổng USB", "Trọng lượng chân đế", "Dung lượng RAM"], ans: 0, exp: "Kích thước màn hình luôn được đo bằng độ dài đường chéo của phần hiển thị, đơn vị là inch." },
+                    { q: "Cổng nào thuộc họ cổng USB?", options: ["VGA", "HDMI", "USB-C", "RJ45"], ans: 2, exp: "USB-C là chuẩn cổng mới nhỏ gọn, cắm đảo chiều thuộc họ cổng USB." },
+                    { q: "Trên Google Drive, khu vực hiển thị loại tệp, kích thước và người có quyền truy cập của tệp đang chọn là:", options: ["Thanh tìm kiếm", "Khu vực thông tin chi tiết", "Thùng rác", "Nút + Mới"], ans: 1, exp: "Khu vực thông tin chi tiết (biểu tượng chữ i) hiển thị thuộc tính tệp và danh sách người có quyền truy cập." },
+                    { q: "Khi tìm kiếm bằng giọng nói trên máy tìm kiếm, ta cần có thiết bị nào?", options: ["Máy in", "Micro", "Máy quét", "Đĩa quang"], ans: 1, exp: "Micro là thiết bị thu âm thanh giúp nhập từ khoá tìm kiếm bằng giọng nói." },
+                    { q: "Trong Gmail, tác dụng chính của việc dùng Nhãn (Label) là:", options: ["Tăng dung lượng lưu trữ miễn phí vô hạn", "Sắp xếp, phân loại thư giúp tìm kiếm nhanh và tránh thất lạc", "Tự động xoá thư rác sau 1 giây", "Chặn mọi email từ nước ngoài"], ans: 1, exp: "Nhãn giúp phân loại thư theo chủ đề hoặc công việc để dễ dàng tìm kiếm và quản lí hộp thư." },
+                    { q: "Dạng lừa đảo \"thông báo tin tốt\" thường có đặc điểm nào?", options: ["Yêu cầu trả phí trước để nhận thưởng hoặc phiếu mua hàng giá trị cao", "Gửi hoá đơn tiền điện đúng hạn", "Hướng dẫn cập nhật hệ điều hành miễn phí", "Không bao giờ nhắc đến tiền bạc"], ans: 0, exp: "Kẻ gian dụ dỗ nạn nhân trúng thưởng lớn rồi yêu cầu đóng phí vận chuyển, thuế hoặc phí làm hồ sơ trước." },
+                    { q: "Thu thập dữ liệu tự động bằng đầu đọc mã vạch tại siêu thị giúp:", options: ["Tăng tắc nghẽn quầy thanh toán", "Giảm công sức nhập liệu và cung cấp dữ liệu phục vụ báo cáo, tồn kho", "Bỏ qua việc lưu trữ doanh thu", "Không cần máy tính"], ans: 1, exp: "Đầu đọc mã vạch nhập liệu nhanh, chính xác, tự động trừ tồn kho và phục vụ thống kê doanh thu." },
+                    { q: "Thuộc tính tính độc lập dữ liệu có ý nghĩa gì?", options: ["Dữ liệu không cần lưu trên đĩa", "Các mô đun ứng dụng không cần sửa khi thay đổi cách tổ chức/lưu trữ dữ liệu", "Mọi bảng đều không có khoá chính", "Chỉ có một người dùng được xem"], ans: 1, exp: "Tính độc lập giúp tách biệt cách lưu trữ vật lí khỏi chương trình ứng dụng, giảm chi phí bảo trì." },
+                    { q: "Ưu điểm của hệ CSDL phân tán so với hệ CSDL tập trung là:", options: ["Không cần mạng máy tính", "Dễ mở rộng, nâng cao tính sẵn sàng và độ tin cậy", "Không tốn chi phí duy trì", "Không cần kiểm soát tính nhất quán"], ans: 1, exp: "Khi một trạm gặp sự cố, các trạm khác vẫn có thể hoạt động bình thường nhờ dữ liệu phân tán và dễ mở rộng thêm nút." },
+                    { q: "Khoá chính của một bảng có vai trò:", options: ["Cho phép trùng lặp mọi bản ghi", "Xác định duy nhất một bản ghi trong bảng", "Thay thế toàn bộ câu lệnh SQL", "Lưu tệp hình ảnh"], ans: 1, exp: "Giá trị khoá chính không được trùng lặp và không được để trống (NULL), giúp định danh duy nhất mỗi bản ghi." },
+                    { q: "Mệnh đề ORDER BY trong câu truy vấn SQL dùng để:", options: ["Xoá bảng", "Sắp xếp các dòng kết quả theo thứ tự chỉ định", "Cấp quyền người dùng", "Khai báo khoá ngoài"], ans: 1, exp: "ORDER BY cot ASC (tăng dần) hoặc DESC (giảm dần) dùng để sắp xếp kết quả truy vấn." },
+                    { q: "Khi xây dựng chính sách bảo mật CSDL, yếu tố nào KHÔNG thể bỏ qua?", options: ["Ý thức và trách nhiệm của người dùng", "Phân quyền tài khoản truy xuất", "Giám sát hệ thống và kế hoạch xử lí sự cố", "Tắt tường lửa để tăng tốc độ"], ans: 3, exp: "Tắt tường lửa làm mất lớp bảo vệ mạng, tạo lỗ hổng cho kẻ tấn công xâm nhập trái phép." }
                 ],
                 part2: [
                     { q: "Về lịch sử hệ điều hành và phần mềm:", items: [
-                        { text: "LINUX do Linus Torvalds viết năm 1991 và phiên bản 1.0 công bố năm 1994.", ans: true },
-                        { text: "Phần mềm nguồn mở luôn được nhà sản xuất bảo hành toàn diện như phần mềm đặt hàng.", ans: false },
-                        { text: "sheets.google.com là địa chỉ truy cập Google Trang tính.", ans: true },
-                        { text: "Windows 3.0 (1990) bắt đầu có khả năng đa nhiệm.", ans: true }
+                        { text: "LINUX do Linus Torvalds viết năm 1991 và phiên bản 1.0 công bố năm 1994.", ans: true, exp: "Đây là mốc lịch sử phát triển chính xác của nhân hệ điều hành LINUX." },
+                        { text: "Phần mềm nguồn mở luôn được nhà sản xuất bảo hành toàn diện như phần mềm đặt hàng.", ans: false, exp: "Phần mềm nguồn mở thường được phát triển bởi cộng đồng và không có cam kết bảo hành bắt buộc như hợp đồng đặt hàng." },
+                        { text: "sheets.google.com là địa chỉ truy cập Google Trang tính.", ans: true, exp: "Truy cập trực tiếp Google Sheets qua tên miền sheets.google.com." },
+                        { text: "Windows 3.0 (1990) bắt đầu có khả năng đa nhiệm.", ans: true, exp: "Windows 3.0 là mốc bắt đầu hỗ trợ chạy đa nhiệm (nhiều ứng dụng cùng lúc) hiệu quả hơn." }
                     ]},
                     { q: "Về thiết bị vào – ra và kết nối:", items: [
-                        { text: "Thẻ nhớ USB kết nối qua cổng USB có thể coi là thiết bị vừa vào vừa ra.", ans: true },
-                        { text: "Khi chỉnh sửa ảnh cần di chuyển rất nhỏ, tốc độ chuột quá cao có thể gây khó thao tác.", ans: true },
-                        { text: "Máy in phun thường có độ phân giải cao hơn hẳn máy in laser trong mọi trường hợp.", ans: false },
-                        { text: "Khi kết nối máy ảnh qua USB, thư mục DCIM thường chứa các tệp ảnh.", ans: true }
+                        { text: "Thẻ nhớ USB kết nối qua cổng USB có thể coi là thiết bị vừa vào vừa ra.", ans: true, exp: "Ta vừa có thể đọc dữ liệu từ USB vào máy tính (vào), vừa ghi dữ liệu từ máy ra USB (ra)." },
+                        { text: "Khi chỉnh sửa ảnh cần di chuyển rất nhỏ, tốc độ chuột quá cao có thể gây khó thao tác.", ans: true, exp: "Tốc độ chuột cao khiến con trỏ trượt quá xa khi cần căn chỉnh chính xác từng điểm ảnh." },
+                        { text: "Máy in phun thường có độ phân giải cao hơn hẳn máy in laser trong mọi trường hợp.", ans: false, exp: "Không phải trong mọi trường hợp; nhiều dòng máy in laser chuyên nghiệp có độ phân giải rất cao." },
+                        { text: "Khi kết nối máy ảnh qua USB, thư mục DCIM thường chứa các tệp ảnh.", ans: true, exp: "DCIM (Digital Camera Images) là thư mục chuẩn lưu ảnh trên hầu hết máy ảnh số và điện thoại." }
                     ]},
                     { q: "Về CSDL và mô hình quan hệ:", items: [
-                        { text: "Liên kết (join) dữ liệu cho phép ghép nối dữ liệu giữa các bảng theo khoá.", ans: true },
-                        { text: "Xác định kiểu dữ liệu cho trường giúp kiểm soát tính đúng đắn lôgic khi nhập.", ans: true },
-                        { text: "Bảng Ca sĩ (Hình 13.1b) có khoá chính là Sid.", ans: true },
-                        { text: "Việc trùng lặp tên nhạc sĩ ở nhiều dòng không gây nguy cơ mất nhất quán.", ans: false }
+                        { text: "Liên kết (join) dữ liệu cho phép ghép nối dữ liệu giữa các bảng theo khoá.", ans: true, exp: "JOIN dùng điều kiện bằng nhau giữa khoá ngoài và khoá chính để tổng hợp thông tin từ nhiều bảng." },
+                        { text: "Xác định kiểu dữ liệu cho trường giúp kiểm soát tính đúng đắn lôgic khi nhập.", ans: true, exp: "Ví dụ trường điểm có kiểu số thực nên hệ thống sẽ chặn nếu người dùng vô tình nhập chữ." },
+                        { text: "Bảng Ca sĩ (Hình 13.1b) có khoá chính là Sid.", ans: true, exp: "Mỗi ca sĩ được phân biệt duy nhất bởi mã Sid (Singer ID)." },
+                        { text: "Việc trùng lặp tên nhạc sĩ ở nhiều dòng không gây nguy cơ mất nhất quán.", ans: false, exp: "Nếu lưu trùng tên ở nhiều dòng, khi đổi tên hoặc sửa lỗi chính tả ở một dòng mà quên các dòng khác sẽ gây mất nhất quán." }
                     ]},
                     { q: "Về SQL và an toàn dữ liệu:", items: [
-                        { text: "DELETE FROM dùng để xoá các dòng thoả mãn điều kiện.", ans: true },
-                        { text: "Kiểu dữ liệu DATE trong SQL có dạng 'YYYY-MM-DD'.", ans: true },
-                        { text: "Hư hỏng ổ cứng do quá tuổi thọ có thể hạn chế bằng cách quản lí thời gian sử dụng.", ans: true },
-                        { text: "Không cần sao lưu định kì nếu hệ thống có người vận hành.", ans: false }
+                        { text: "DELETE FROM dùng để xoá các dòng thoả mãn điều kiện.", ans: true, exp: "Cú pháp DELETE FROM ten_bang WHERE dieu_kien dùng để xoá bản ghi." },
+                        { text: "Kiểu dữ liệu DATE trong SQL có dạng 'YYYY-MM-DD'.", ans: true, exp: "Chuẩn định dạng ngày tháng trong SQL là Năm-Tháng-Ngày ('YYYY-MM-DD')." },
+                        { text: "Hư hỏng ổ cứng do quá tuổi thọ có thể hạn chế bằng cách quản lí thời gian sử dụng.", ans: true, exp: "Theo dõi tuổi thọ để thay thế định kì giúp tránh sự cố mất dữ liệu bất ngờ." },
+                        { text: "Không cần sao lưu định kì nếu hệ thống có người vận hành.", ans: false, exp: "Dù có người vận hành vẫn có thể xảy ra lỗi thao tác, virus hoặc hỏng phần cứng nên luôn phải sao lưu định kì." }
                     ]}
                 ],
                 part3: [
-                    { q: "Phép cộng nhị phân 1010 + 101 chuyển sang hệ thập phân bằng bao nhiêu?", ans: "15" },
-                    { q: "Theo SGK, một inch tương đương bao nhiêu cm (làm tròn 2 chữ số thập phân)?", ans: "2.54" },
-                    { q: "Theo Bảng 10.3, tỉ lệ xếp loại Đạt môn Toán là bao nhiêu phần trăm (chỉ ghi số)?", ans: "40" },
-                    { q: "Trong CSDL âm nhạc (Hình 13.1c), bảng Bản nhạc có bao nhiêu bản ghi?", ans: "6" }
+                    { q: "Phép cộng nhị phân 1010 + 101 chuyển sang hệ thập phân bằng bao nhiêu?", ans: "15", exp: "1010₂ = 8 + 2 = 10; 101₂ = 4 + 1 = 5. Tổng là 10 + 5 = 15." },
+                    { q: "Theo SGK, một inch tương đương bao nhiêu cm (làm tròn 2 chữ số thập phân)?", ans: "2.54", exp: "Theo quy ước quốc tế và SGK, 1 inch = 2,54 cm." },
+                    { q: "Theo Bảng 10.3, tỉ lệ xếp loại Đạt môn Toán là bao nhiêu phần trăm (chỉ ghi số)?", ans: "40", exp: "Theo Bảng 10.3 SGK, xếp loại Đạt có 16/40 học sinh, tương ứng 16/40 × 100% = 40%." },
+                    { q: "Trong CSDL âm nhạc (Hình 13.1c), bảng Bản nhạc có bao nhiêu bản ghi?", ans: "6", exp: "Theo Hình 13.1c trong SGK Tin học 11, bảng Bản nhạc gồm 6 hàng dữ liệu (6 bản ghi)." }
                 ]
             },
             {
@@ -240,56 +240,56 @@
                 title: "Đề số 4",
                 subtitle: "Kiến thức cốt lõi Bài 1 – Bài 15",
                 part1: [
-                    { q: "Nhóm chức năng nào của hệ điều hành liên quan trực tiếp đến việc quản lí tệp và thư mục?", options: ["Quản lí thiết bị", "Quản lí việc lưu trữ dữ liệu", "Cung cấp tiện ích nén tệp", "Điều phối xung nhịp"], ans: 1 },
-                    { q: "Trên Ubuntu, thao tác nháy nút phải chuột vào một đối tượng giúp:", options: ["Tắt nguồn máy tính", "Mở bảng chọn các lệnh có thể thực hiện với đối tượng", "Format toàn bộ ổ đĩa", "Đổi độ phân giải màn hình"], ans: 1 },
-                    { q: "Nhược điểm thường gặp của phần mềm thương mại nguồn đóng là:", options: ["Không có hỗ trợ kĩ thuật", "Dễ bị phụ thuộc vào nhà cung cấp về giải pháp và hỗ trợ", "Không thể cài đặt tự động", "Luôn miễn phí"], ans: 1 },
-                    { q: "Một trong những lý do phần mềm nguồn mở không thể thay thế hoàn toàn phần mềm thương mại là:", options: ["Không chạy được trên máy tính cá nhân", "Khó đáp ứng các nhu cầu riêng đặc thù và không phải nguồn thu chính duy trì tổ chức phần mềm", "Không có cộng đồng phát triển", "Không mở được tệp văn bản"], ans: 1 },
-                    { q: "Tham số đo hiệu năng của bộ nhớ trong gồm:", options: ["Tốc độ in và khổ giấy", "Dung lượng nhớ và thời gian truy cập trung bình", "Độ phân giải dpi và tần số quét", "Số cổng USB"], ans: 1 },
-                    { q: "Trong phép cộng 2 bit x + y = zt (với z là số nhớ, t là kết quả), z tương ứng với phép toán:", options: ["x OR y", "x AND y", "NOT x", "x XOR y"], ans: 1 },
-                    { q: "Máy in nhiệt thường được sử dụng phổ biến nhất để:", options: ["In ảnh nghệ thuật khổ lớn", "In hoá đơn bán hàng", "In bản vẽ kĩ thuật A0", "In tài liệu dày trên giấy thường"], ans: 1 },
-                    { q: "Khi kết nối điện thoại/máy tính qua Bluetooth, phạm vi kết nối gần thường dưới:", options: ["1 m", "10 m", "100 m", "1000 m"], ans: 1 },
-                    { q: "Trên Google Drive, để dừng hoặc đổi chế độ chia sẻ tệp, chủ sở hữu thực hiện:", options: ["Xoá vĩnh viễn tài khoản", "Quản lí quyền truy cập / thay đổi chế độ chia sẻ", "Đổi tên trình duyệt", "Tải lại trang"], ans: 1 },
-                    { q: "Khi đọc kết quả tìm kiếm không như ý, bước hợp lí nhất là:", options: ["Đóng máy tính", "Điều chỉnh từ khoá hoặc tiêu chí tìm kiếm rồi tìm lại", "Chuyển sang dùng ổ đĩa khác", "Xoá lịch sử mạng"], ans: 1 },
-                    { q: "Trên Facebook, tạo Fanpage của lớp phù hợp để:", options: ["Đăng tải bài viết, ảnh, video, sự kiện của lớp/trường", "Hack tài khoản người khác", "Thay thế hệ điều hành", "Định dạng ổ cứng"], ans: 0 },
-                    { q: "Gặp cuộc gọi tự xưng cơ quan chức năng yêu cầu chuyển tiền gấp, hành động đúng là:", options: ["Chuyển ngay để tránh rắc rối", "Chậm lại, xác minh qua kênh chính thức, không gửi tiền vội", "Cung cấp mã OTP để kiểm tra", "Gửi số tài khoản ngân hàng của bạn bè"], ans: 1 },
-                    { q: "Trong Bảng 10.1, việc sửa Dương Hồng Anh thành Dương Hoàng Anh là ví dụ của:", options: ["Xoá dữ liệu", "Chỉnh sửa dữ liệu", "Sao lưu dữ liệu", "Mã hoá dữ liệu"], ans: 1 },
-                    { q: "Ví dụ nào sau đây thể hiện vi phạm tính nhất quán dữ liệu?", options: ["Số tiền đã trừ ở tài khoản gửi nhưng chưa vào tài khoản nhận do lỗi cập nhật", "Lưu bảng điểm dưới dạng bảng", "Đặt khoá chính cho bảng", "Sao lưu ra đĩa dự phòng"], ans: 0 },
-                    { q: "Hệ QTCSDL cung cấp chức năng nào để xử lí khi nhiều người cùng sửa/xoá một bản ghi?", options: ["Kiểm soát giao dịch", "Chỉnh sửa ảnh", "Nén video", "Dò tìm Bluetooth"], ans: 0 },
-                    { q: "Trong CSDL quan hệ, trường Mid trong bảng Bản thu âm đóng vai trò gì khi tham chiếu tới Bản nhạc?", options: ["Khoá ngoài", "Kiểu số thực", "Nhãn thư", "Địa chỉ IP"], ans: 0 },
-                    { q: "Câu lệnh SQL nào dùng để cấp quyền SELECT trên mọi bảng của CSDL music cho guest?", options: ["REVOKE SELECT ON music.* FROM guest;", "GRANT SELECT ON music.* TO guest;", "DELETE FROM music;", "ALTER TABLE music;"], ans: 1 },
-                    { q: "Trong Bài 15, nhóm người dùng có toàn quyền đối với các bảng trong CSDL music dùng tài khoản:", options: ["guest", "moderator", "master_mod", "admin"], ans: 3 }
+                    { q: "Nhóm chức năng nào của hệ điều hành liên quan trực tiếp đến việc quản lí tệp và thư mục?", options: ["Quản lí thiết bị", "Quản lí việc lưu trữ dữ liệu", "Cung cấp tiện ích nén tệp", "Điều phối xung nhịp"], ans: 1, exp: "Hệ điều hành quản lí việc lưu trữ dữ liệu thông qua hệ thống quản lí tệp và thư mục." },
+                    { q: "Trên Ubuntu, thao tác nháy nút phải chuột vào một đối tượng giúp:", options: ["Tắt nguồn máy tính", "Mở bảng chọn các lệnh có thể thực hiện với đối tượng", "Format toàn bộ ổ đĩa", "Đổi độ phân giải màn hình"], ans: 1, exp: "Nháy chuột phải mở menu ngữ cảnh (context menu) chứa các lệnh áp dụng cho đối tượng đang chọn." },
+                    { q: "Nhược điểm thường gặp của phần mềm thương mại nguồn đóng là:", options: ["Không có hỗ trợ kĩ thuật", "Dễ bị phụ thuộc vào nhà cung cấp về giải pháp và hỗ trợ", "Không thể cài đặt tự động", "Luôn miễn phí"], ans: 1, exp: "Do không có mã nguồn, người dùng phải phụ thuộc hoàn toàn vào nhà cung cấp khi muốn sửa lỗi hoặc mở rộng." },
+                    { q: "Một trong những lý do phần mềm nguồn mở không thể thay thế hoàn toàn phần mềm thương mại là:", options: ["Không chạy được trên máy tính cá nhân", "Khó đáp ứng các nhu cầu riêng đặc thù và không phải nguồn thu chính duy trì tổ chức phần mềm", "Không có cộng đồng phát triển", "Không mở được tệp văn bản"], ans: 1, exp: "Phần mềm nguồn mở thường mang tính phổ thông; các bài toán nghiệp vụ đặc thù vẫn cần phần mềm thương mại/đặt hàng." },
+                    { q: "Tham số đo hiệu năng của bộ nhớ trong gồm:", options: ["Tốc độ in và khổ giấy", "Dung lượng nhớ và thời gian truy cập trung bình", "Độ phân giải dpi và tần số quét", "Số cổng USB"], ans: 1, exp: "Hiệu năng RAM được đánh giá qua dung lượng (GB) và tốc độ/thời gian truy cập trung bình." },
+                    { q: "Trong phép cộng 2 bit x + y = zt (với z là số nhớ, t là kết quả), z tương ứng với phép toán:", options: ["x OR y", "x AND y", "NOT x", "x XOR y"], ans: 1, exp: "Số nhớ z chỉ bằng 1 khi cả x và y đều bằng 1 (1 + 1 = 10₂), nên z = x AND y. Còn t = x XOR y." },
+                    { q: "Máy in nhiệt thường được sử dụng phổ biến nhất để:", options: ["In ảnh nghệ thuật khổ lớn", "In hoá đơn bán hàng", "In bản vẽ kĩ thuật A0", "In tài liệu dày trên giấy thường"], ans: 1, exp: "Máy in nhiệt in nhanh, không cần mực, rất gọn nhẹ nên phổ biến tại siêu thị, cửa hàng để in hoá đơn." },
+                    { q: "Khi kết nối điện thoại/máy tính qua Bluetooth, phạm vi kết nối gần thường dưới:", options: ["1 m", "10 m", "100 m", "1000 m"], ans: 1, exp: "Kết nối Bluetooth thông thường (Class 2) hoạt động hiệu quả trong phạm vi khoảng dưới 10 m." },
+                    { q: "Trên Google Drive, để dừng hoặc đổi chế độ chia sẻ tệp, chủ sở hữu thực hiện:", options: ["Xoá vĩnh viễn tài khoản", "Quản lí quyền truy cập / thay đổi chế độ chia sẻ", "Đổi tên trình duyệt", "Tải lại trang"], ans: 1, exp: "Vào mục Chia sẻ -> Quản lí quyền truy cập để thu hồi hoặc thay đổi quyền của từng người." },
+                    { q: "Khi đọc kết quả tìm kiếm không như ý, bước hợp lí nhất là:", options: ["Đóng máy tính", "Điều chỉnh từ khoá hoặc tiêu chí tìm kiếm rồi tìm lại", "Chuyển sang dùng ổ đĩa khác", "Xoá lịch sử mạng"], ans: 1, exp: "Thay đổi từ khoá sát nghĩa hơn hoặc thêm toán tử lọc giúp công cụ tìm kiếm trả về kết quả chính xác hơn." },
+                    { q: "Trên Facebook, tạo Fanpage của lớp phù hợp để:", options: ["Đăng tải bài viết, ảnh, video, sự kiện của lớp/trường", "Hack tài khoản người khác", "Thay thế hệ điều hành", "Định dạng ổ cứng"], ans: 0, exp: "Fanpage phù hợp cho tập thể, lớp học hoặc câu lạc bộ để truyền thông và lưu trữ hoạt động chung." },
+                    { q: "Gặp cuộc gọi tự xưng cơ quan chức năng yêu cầu chuyển tiền gấp, hành động đúng là:", options: ["Chuyển ngay để tránh rắc rối", "Chậm lại, xác minh qua kênh chính thức, không gửi tiền vội", "Cung cấp mã OTP để kiểm tra", "Gửi số tài khoản ngân hàng của bạn bè"], ans: 1, exp: "Áp dụng đúng 3 nguyên tắc phòng chống lừa đảo: Hãy chậm lại -> Kiểm tra ngay -> Dừng lại, không gửi." },
+                    { q: "Trong Bảng 10.1, việc sửa Dương Hồng Anh thành Dương Hoàng Anh là ví dụ của:", options: ["Xoá dữ liệu", "Chỉnh sửa dữ liệu", "Sao lưu dữ liệu", "Mã hoá dữ liệu"], ans: 1, exp: "Thay đổi nội dung một trường trong bản ghi đã có là thao tác chỉnh sửa dữ liệu." },
+                    { q: "Ví dụ nào sau đây thể hiện vi phạm tính nhất quán dữ liệu?", options: ["Số tiền đã trừ ở tài khoản gửi nhưng chưa vào tài khoản nhận do lỗi cập nhật", "Lưu bảng điểm dưới dạng bảng", "Đặt khoá chính cho bảng", "Sao lưu ra đĩa dự phòng"], ans: 0, exp: "Giao dịch chuyển tiền dở dang làm tổng số tiền bị sai lệch, vi phạm tính nhất quán của CSDL." },
+                    { q: "Hệ QTCSDL cung cấp chức năng nào để xử lí khi nhiều người cùng sửa/xoá một bản ghi?", options: ["Kiểm soát giao dịch", "Chỉnh sửa ảnh", "Nén video", "Dò tìm Bluetooth"], ans: 0, exp: "Kiểm soát giao dịch (transaction control) giúp ngăn chặn xung đột khi nhiều người truy cập đồng thời." },
+                    { q: "Trong CSDL quan hệ, trường Mid trong bảng Bản thu âm đóng vai trò gì khi tham chiếu tới Bản nhạc?", options: ["Khoá ngoài", "Kiểu số thực", "Nhãn thư", "Địa chỉ IP"], ans: 0, exp: "Mid là khoá chính của bảng Bản nhạc, khi đặt ở bảng Bản thu âm nó đóng vai trò là khoá ngoài liên kết hai bảng." },
+                    { q: "Câu lệnh SQL nào dùng để cấp quyền SELECT trên mọi bảng của CSDL music cho guest?", options: ["REVOKE SELECT ON music.* FROM guest;", "GRANT SELECT ON music.* TO guest;", "DELETE FROM music;", "ALTER TABLE music;"], ans: 1, exp: "GRANT dùng để cấp quyền, REVOKE dùng để thu hồi quyền." },
+                    { q: "Trong Bài 15, nhóm người dùng có toàn quyền đối với các bảng trong CSDL music dùng tài khoản:", options: ["guest", "moderator", "master_mod", "admin"], ans: 3, exp: "Tài khoản admin là nhóm quản trị cao nhất có toàn quyền trên hệ thống và các bảng." }
                 ],
                 part2: [
                     { q: "Về hệ điều hành và phần mềm:", items: [
-                        { text: "Windows XP phát hành năm 2001 có nâng cấp quan trọng cho bộ xử lí 64 bit.", ans: true },
-                        { text: "Phần mềm tự do bắt buộc phải là phần mềm nguồn mở.", ans: false },
-                        { text: "Google Docs tự động lưu văn bản trên đám mây của Google.", ans: true },
-                        { text: "Ubuntu là một biến thể của LINUX.", ans: true }
+                        { text: "Windows XP phát hành năm 2001 có nâng cấp quan trọng cho bộ xử lí 64 bit.", ans: true, exp: "Windows XP (2001) hỗ trợ cả kiến trúc 32 bit và bản nâng cấp cho bộ xử lí 64 bit." },
+                        { text: "Phần mềm tự do bắt buộc phải là phần mềm nguồn mở.", ans: false, exp: "Nhiều phần mềm miễn phí (freeware) vẫn giữ kín mã nguồn." },
+                        { text: "Google Docs tự động lưu văn bản trên đám mây của Google.", ans: true, exp: "Mọi thay đổi khi soạn thảo trên Google Docs đều được tự động lưu lên Google Drive." },
+                        { text: "Ubuntu là một biến thể của LINUX.", ans: true, exp: "Ubuntu là bản phân phối (distro) rất phổ biến được xây dựng từ nhân LINUX." }
                     ]},
                     { q: "Về thiết bị số và giao tiếp:", items: [
-                        { text: "Độ phân giải Full HD là 1920 x 1080 pixel.", ans: true },
-                        { text: "Trong Settings > Devices > Mouse, ta có thể đổi nút ưu tiên sang Right cho người thuận tay trái.", ans: true },
-                        { text: "Cổng mạng là cổng thuộc họ USB.", ans: false },
-                        { text: "Khi ghép đôi thiết bị Bluetooth mới, có thể cần nhập mã xác thực.", ans: true }
+                        { text: "Độ phân giải Full HD là 1920 x 1080 pixel.", ans: true, exp: "Full HD (1080p) có kích thước 1920 điểm ảnh ngang × 1080 điểm ảnh dọc." },
+                        { text: "Trong Settings > Devices > Mouse, ta có thể đổi nút ưu tiên sang Right cho người thuận tay trái.", ans: true, exp: "Windows cho phép đổi nút chuột chính (Primary button) từ Left sang Right." },
+                        { text: "Cổng mạng là cổng thuộc họ USB.", ans: false, exp: "Cổng mạng có dây sử dụng chuẩn RJ45, không thuộc họ cổng USB." },
+                        { text: "Khi ghép đôi thiết bị Bluetooth mới, có thể cần nhập mã xác thực.", ans: true, exp: "Việc xác thực mã PIN giúp đảm bảo kết nối đúng thiết bị mong muốn." }
                     ]},
                     { q: "Về CSDL và hệ QTCSDL:", items: [
-                        { text: "Tính cấu trúc dễ hình dung nhất qua dạng bảng gồm hàng và cột.", ans: true },
-                        { text: "CSDL phân tán không bao giờ gặp khó khăn trong việc đảm bảo tính nhất quán.", ans: false },
-                        { text: "Trong mô hình hai thành phần của hệ QTCSDL, phần \"chủ\" xử lí dữ liệu còn phần \"khách\" giao tiếp người dùng.", ans: true },
-                        { text: "Công tơ điện tử là ví dụ của thu thập dữ liệu tự động.", ans: true }
+                        { text: "Tính cấu trúc dễ hình dung nhất qua dạng bảng gồm hàng và cột.", ans: true, exp: "Dạng bảng (hàng - bản ghi, cột - trường) là cách trực quan nhất thể hiện cấu trúc dữ liệu." },
+                        { text: "CSDL phân tán không bao giờ gặp khó khăn trong việc đảm bảo tính nhất quán.", ans: false, exp: "Ngược lại, do dữ liệu nằm ở nhiều trạm khác nhau nên đảm bảo tính nhất quán trên CSDL phân tán khó hơn nhiều." },
+                        { text: "Trong mô hình hai thành phần của hệ QTCSDL, phần \"chủ\" xử lí dữ liệu còn phần \"khách\" giao tiếp người dùng.", ans: true, exp: "Kiến trúc client–server tách biệt phần máy chủ (xử lí, lưu trữ) và máy khách (giao diện tương tác)." },
+                        { text: "Công tơ điện tử là ví dụ của thu thập dữ liệu tự động.", ans: true, exp: "Công tơ điện tử tự động đo và gửi chỉ số điện về hệ thống quản lí mà không cần ghi chép thủ công." }
                     ]},
                     { q: "Về SQL và bảo mật CSDL:", items: [
-                        { text: "CREATE DATABASE dùng để khởi tạo CSDL.", ans: true },
-                        { text: "INNER JOIN dùng để liên kết các bảng theo điều kiện.", ans: true },
-                        { text: "Nếu người dùng nhóm quản trị để lộ tài khoản, phân quyền vẫn bảo vệ tuyệt đối dữ liệu.", ans: false },
-                        { text: "Sự cố quá tải nguồn điện có thể hạn chế bằng kiểm tra định kì.", ans: true }
+                        { text: "CREATE DATABASE dùng để khởi tạo CSDL.", ans: true, exp: "Cú pháp CREATE DATABASE ten_csdl tạo ra một cơ sở dữ liệu mới." },
+                        { text: "INNER JOIN dùng để liên kết các bảng theo điều kiện.", ans: true, exp: "INNER JOIN trả về các bản ghi có giá trị khớp nhau ở cả hai bảng." },
+                        { text: "Nếu người dùng nhóm quản trị để lộ tài khoản, phân quyền vẫn bảo vệ tuyệt đối dữ liệu.", ans: false, exp: "Kẻ xấu chiếm được tài khoản quản trị sẽ có toàn quyền truy cập, sửa hoặc xoá dữ liệu." },
+                        { text: "Sự cố quá tải nguồn điện có thể hạn chế bằng kiểm tra định kì.", ans: true, exp: "Bảo trì, kiểm tra hệ thống điện định kì giúp phòng tránh chập cháy, quá tải." }
                     ]}
                 ],
                 part3: [
-                    { q: "Phép cộng nhị phân 1001 + 1011 chuyển sang hệ thập phân bằng bao nhiêu?", ans: "20" },
-                    { q: "Theo SGK, Windows 95 được phát hành vào năm nào?", ans: "1995" },
-                    { q: "Theo Bảng 10.3, tỉ lệ xếp loại Chưa đạt môn Toán là bao nhiêu phần trăm (chỉ ghi số)?", ans: "0" },
-                    { q: "Trong CSDL âm nhạc (Hình 13.1d), bảng Bản thu âm có bao nhiêu bản ghi?", ans: "6" }
+                    { q: "Phép cộng nhị phân 1001 + 1011 chuyển sang hệ thập phân bằng bao nhiêu?", ans: "20", exp: "1001₂ = 8 + 1 = 9; 1011₂ = 8 + 2 + 1 = 11. Tổng là 9 + 11 = 20." },
+                    { q: "Theo SGK, Windows 95 được phát hành vào năm nào?", ans: "1995", exp: "Windows 95 được Microsoft phát hành năm 1995." },
+                    { q: "Theo Bảng 10.3, tỉ lệ xếp loại Chưa đạt môn Toán là bao nhiêu phần trăm (chỉ ghi số)?", ans: "0", exp: "Theo Bảng 10.3 SGK, không có học sinh nào xếp loại Chưa đạt (0/40 = 0%)." },
+                    { q: "Trong CSDL âm nhạc (Hình 13.1d), bảng Bản thu âm có bao nhiêu bản ghi?", ans: "6", exp: "Theo Hình 13.1d trong SGK Tin học 11, bảng Bản thu âm gồm 6 hàng dữ liệu (6 bản ghi)." }
                 ]
             },
             {
@@ -297,56 +297,56 @@
                 title: "Đề số 5",
                 subtitle: "Kiến thức cốt lõi Bài 1 – Bài 15",
                 part1: [
-                    { q: "Đặc điểm nào nổi bật ở hệ điều hành thiết bị di động so với PC?", options: ["Chỉ dùng giao diện dòng lệnh", "Chú trọng kết nối không dây, cảm biến nhận dạng hành vi và tiện ích cá nhân", "Không hỗ trợ màn hình cảm ứng", "Không có ứng dụng đồng hồ, danh bạ"], ans: 1 },
-                    { q: "Trong quản lí tệp trên Windows, thao tác nào mở hộp thoại thuộc tính của ổ đĩa?", options: ["Nháy đúp vào biểu tượng thư mục", "Nháy chuột phải vào ổ đĩa rồi chọn Properties", "Nhấn Ctrl + Z", "Kéo ổ đĩa vào thùng rác"], ans: 1 },
-                    { q: "Phần mềm nào sau đây là hệ QTCSDL nguồn mở theo Bảng 3.1?", options: ["Oracle", "SQL Server", "MySQL", "MariaDB"], ans: 2 },
-                    { q: "Phát biểu nào đúng về phần mềm nguồn đóng?", options: ["Luôn cung cấp mã nguồn miễn phí", "Chuyển giao dưới dạng mã máy để bảo vệ ý tưởng và chống sửa đổi", "Không thể bán thương mại", "Luôn không có tài liệu hỗ trợ"], ans: 1 },
-                    { q: "CPU đa lõi giúp tăng tốc độ xử lí vì:", options: ["Giảm dung lượng RAM", "Có thể thực hiện song song nhiều công việc", "Loại bỏ nhu cầu dùng bộ nhớ ngoài", "Không cần đồng hồ xung"], ans: 1 },
-                    { q: "Trong mạch lôgic NOT (dùng rơ le thường đóng theo ví dụ SGK), khi cấp điện (mức 1) thì đầu ra là:", options: ["1", "0", "2", "Không xác định"], ans: 1 },
-                    { q: "Thông số nào cho biết thời gian cần thiết để đổi màu một điểm ảnh trên màn hình?", options: ["Độ phân giải", "Thời gian phản hồi", "Kích thước", "Độ sâu màu"], ans: 1 },
-                    { q: "Cổng kết nối nào dùng cho mạng máy tính?", options: ["VGA", "HDMI", "RJ45", "USB-A"], ans: 2 },
-                    { q: "Trên Google Drive, chế độ chia sẻ Người nhận xét cho phép:", options: ["Chỉ xem, không được bình luận", "Xem và nhận xét, không sửa trực tiếp nội dung như quyền chỉnh sửa", "Xoá tệp của chủ sở hữu", "Thay đổi mật khẩu tài khoản"], ans: 1 },
-                    { q: "Khi tìm thông báo tuyển sinh dạng tài liệu in ấn chính xác, nên kết hợp từ khoá với:", options: ["filetype:pdf", "is:spam", "no:cache", "drop:table"], ans: 0 },
-                    { q: "Trong Gmail, dấu quan trọng màu vàng có thể được xác định tự động dựa trên:", options: ["Màu nền màn hình", "Tần suất gửi/nhận, thư được mở/trả lời, gắn sao hoặc lưu trữ", "Dung lượng ổ cứng", "Tên trình duyệt"], ans: 1 },
-                    { q: "Nguyên tắc thứ ba trong ba nguyên tắc phòng tránh lừa đảo trên không gian số là:", options: ["Hãy chậm lại", "Kiểm tra ngay", "Dừng lại, không gửi", "Chia sẻ công khai"], ans: 2 },
-                    { q: "Việc lập bảng điểm cuối học kì I từ các bảng điểm môn học theo danh sách lớp là ví dụ của:", options: ["Truy xuất dữ liệu", "Cài đặt driver", "Phân mảnh đĩa", "Định dạng ổ cứng"], ans: 0 },
-                    { q: "Vì sao cần phân tách CSDL âm nhạc thành 4 bảng (Nhạc sĩ, Ca sĩ, Bản nhạc, Bản thu âm) thay vì 1 bảng gộp?", options: ["Để tăng số lần gõ tên tác giả", "Để giảm dư thừa dữ liệu và hạn chế lỗi không nhất quán khi cập nhật", "Để không cần dùng khoá chính", "Để vô hiệu hoá SQL"], ans: 1 },
-                    { q: "Hệ QTCSDL cung cấp tính năng nào để khôi phục dữ liệu khi gặp sự cố mất mát?", options: ["Sao lưu dự phòng (backup) và phục hồi", "Ẩn thanh trạng thái", "Tăng độ sáng màn hình", "Xoá bộ nhớ cache trình duyệt"], ans: 0 },
-                    { q: "Trong CSDL quan hệ, mỗi cột của bảng thể hiện một thuộc tính của đối tượng gọi là:", options: ["Bản ghi", "Trường (field)", "Chỉ mục", "Cơ chế plug & play"], ans: 1 },
-                    { q: "Câu lệnh SQL nào dùng để thu hồi quyền CREATE, ALTER trên bảng bannhac của music từ mod?", options: ["GRANT CREATE, ALTER ON music.bannhac TO mod;", "REVOKE CREATE, ALTER ON music.bannhac FROM mod;", "DROP TABLE music.bannhac;", "UPDATE music.bannhac;"], ans: 1 },
-                    { q: "Trong ví dụ Bài 15, tài khoản moderator có quyền nào trên các bảng?", options: ["SELECT, INSERT", "Chỉ DELETE", "Toàn quyền quản trị hệ thống", "Không có quyền gì"], ans: 0 }
+                    { q: "Đặc điểm nào nổi bật ở hệ điều hành thiết bị di động so với PC?", options: ["Chỉ dùng giao diện dòng lệnh", "Chú trọng kết nối không dây, cảm biến nhận dạng hành vi và tiện ích cá nhân", "Không hỗ trợ màn hình cảm ứng", "Không có ứng dụng đồng hồ, danh bạ"], ans: 1, exp: "Hệ điều hành di động tối ưu cho cảm ứng, kết nối không dây (4G/5G, Wi-Fi, Bluetooth) và các cảm biến cá nhân." },
+                    { q: "Trong quản lí tệp trên Windows, thao tác nào mở hộp thoại thuộc tính của ổ đĩa?", options: ["Nháy đúp vào biểu tượng thư mục", "Nháy chuột phải vào ổ đĩa rồi chọn Properties", "Nhấn Ctrl + Z", "Kéo ổ đĩa vào thùng rác"], ans: 1, exp: "Nháy chuột phải vào ổ đĩa -> Properties mở bảng thuộc tính (xem dung lượng, kiểm tra lỗi, hợp mảnh)." },
+                    { q: "Phần mềm nào sau đây là hệ QTCSDL nguồn mở theo Bảng 3.1?", options: ["Oracle", "SQL Server", "MySQL", "MariaDB"], ans: 2, exp: "MySQL là hệ QTCSDL nguồn mở phổ biến nhất được nêu trong Bảng 3.1 SGK." },
+                    { q: "Phát biểu nào đúng về phần mềm nguồn đóng?", options: ["Luôn cung cấp mã nguồn miễn phí", "Chuyển giao dưới dạng mã máy để bảo vệ ý tưởng và chống sửa đổi", "Không thể bán thương mại", "Luôn không có tài liệu hỗ trợ"], ans: 1, exp: "Phần mềm nguồn đóng chỉ phân phối mã máy đã biên dịch để bảo mật thuật toán và ngăn sao chép, sửa đổi trái phép." },
+                    { q: "CPU đa lõi giúp tăng tốc độ xử lí vì:", options: ["Giảm dung lượng RAM", "Có thể thực hiện song song nhiều công việc", "Loại bỏ nhu cầu dùng bộ nhớ ngoài", "Không cần đồng hồ xung"], ans: 1, exp: "Nhiều lõi (nhân) cho phép CPU xử lí đồng thời nhiều luồng công việc khác nhau." },
+                    { q: "Trong mạch lôgic NOT (dùng rơ le thường đóng theo ví dụ SGK), khi cấp điện (mức 1) thì đầu ra là:", options: ["1", "0", "2", "Không xác định"], ans: 1, exp: "Cổng NOT đảo ngược trạng thái: đầu vào mức 1 thì đầu ra mức 0, đầu vào mức 0 thì đầu ra mức 1." },
+                    { q: "Thông số nào cho biết thời gian cần thiết để đổi màu một điểm ảnh trên màn hình?", options: ["Độ phân giải", "Thời gian phản hồi", "Kích thước", "Độ sâu màu"], ans: 1, exp: "Thời gian phản hồi (response time, tính bằng ms) đo tốc độ chuyển màu của điểm ảnh." },
+                    { q: "Cổng kết nối nào dùng cho mạng máy tính?", options: ["VGA", "HDMI", "RJ45", "USB-A"], ans: 2, exp: "Cổng RJ45 dùng để cắm cáp mạng Ethernet (cáp xoắn đôi) kết nối mạng LAN." },
+                    { q: "Trên Google Drive, chế độ chia sẻ Người nhận xét cho phép:", options: ["Chỉ xem, không được bình luận", "Xem và nhận xét, không sửa trực tiếp nội dung như quyền chỉnh sửa", "Xoá tệp của chủ sở hữu", "Thay đổi mật khẩu tài khoản"], ans: 1, exp: "Người nhận xét có thể xem và để lại bình luận/góp ý nhưng không được sửa trực tiếp hay xoá tệp." },
+                    { q: "Khi tìm thông báo tuyển sinh dạng tài liệu in ấn chính xác, nên kết hợp từ khoá với:", options: ["filetype:pdf", "is:spam", "no:cache", "drop:table"], ans: 0, exp: "Các tài liệu thông báo chính thức thường phát hành dưới dạng PDF, nên dùng toán tử filetype:pdf." },
+                    { q: "Trong Gmail, dấu quan trọng màu vàng có thể được xác định tự động dựa trên:", options: ["Màu nền màn hình", "Tần suất gửi/nhận, thư được mở/trả lời, gắn sao hoặc lưu trữ", "Dung lượng ổ cứng", "Tên trình duyệt"], ans: 1, exp: "Gmail dùng thuật toán học từ thói quen tương tác (mở, trả lời, gắn sao, người thường liên hệ) để gắn dấu quan trọng." },
+                    { q: "Nguyên tắc thứ ba trong ba nguyên tắc phòng tránh lừa đảo trên không gian số là:", options: ["Hãy chậm lại", "Kiểm tra ngay", "Dừng lại, không gửi", "Chia sẻ công khai"], ans: 2, exp: "Nếu phát hiện dấu hiệu đáng ngờ hoặc chưa xác minh được, nguyên tắc thứ 3 là: Dừng lại, không gửi." },
+                    { q: "Việc lập bảng điểm cuối học kì I từ các bảng điểm môn học theo danh sách lớp là ví dụ của:", options: ["Truy xuất dữ liệu", "Cài đặt driver", "Phân mảnh đĩa", "Định dạng ổ cứng"], ans: 0, exp: "Tổng hợp, thống kê báo cáo từ dữ liệu sẵn có thuộc nhóm thao tác truy xuất dữ liệu." },
+                    { q: "Vì sao cần phân tách CSDL âm nhạc thành 4 bảng (Nhạc sĩ, Ca sĩ, Bản nhạc, Bản thu âm) thay vì 1 bảng gộp?", options: ["Để tăng số lần gõ tên tác giả", "Để giảm dư thừa dữ liệu và hạn chế lỗi không nhất quán khi cập nhật", "Để không cần dùng khoá chính", "Để vô hiệu hoá SQL"], ans: 1, exp: "Tách bảng (chuẩn hoá) giúp mỗi thông tin chỉ lưu một nơi, tiết kiệm bộ nhớ và tránh mâu thuẫn khi cập nhật." },
+                    { q: "Hệ QTCSDL cung cấp tính năng nào để khôi phục dữ liệu khi gặp sự cố mất mát?", options: ["Sao lưu dự phòng (backup) và phục hồi", "Ẩn thanh trạng thái", "Tăng độ sáng màn hình", "Xoá bộ nhớ cache trình duyệt"], ans: 0, exp: "Sao lưu (backup) và phục hồi (restore) là chức năng cốt lõi đảm bảo an toàn dữ liệu khi có sự cố." },
+                    { q: "Trong CSDL quan hệ, mỗi cột của bảng thể hiện một thuộc tính của đối tượng gọi là:", options: ["Bản ghi", "Trường (field)", "Chỉ mục", "Cơ chế plug & play"], ans: 1, exp: "Cột của bảng gọi là trường (field) hoặc thuộc tính; hàng của bảng gọi là bản ghi (record)." },
+                    { q: "Câu lệnh SQL nào dùng để thu hồi quyền CREATE, ALTER trên bảng bannhac của music từ mod?", options: ["GRANT CREATE, ALTER ON music.bannhac TO mod;", "REVOKE CREATE, ALTER ON music.bannhac FROM mod;", "DROP TABLE music.bannhac;", "UPDATE music.bannhac;"], ans: 1, exp: "Cú pháp REVOKE <quyền> ON <đối tượng> FROM <người dùng> dùng để thu hồi quyền đã cấp." },
+                    { q: "Trong ví dụ Bài 15, tài khoản moderator có quyền nào trên các bảng?", options: ["SELECT, INSERT", "Chỉ DELETE", "Toàn quyền quản trị hệ thống", "Không có quyền gì"], ans: 0, exp: "moderator (điều phối viên) được phép xem (SELECT) và thêm mới (INSERT) dữ liệu vào bảng." }
                 ],
                 part2: [
                     { q: "Về hệ điều hành và phần mềm:", items: [
-                        { text: "Windows 1.0 phát hành năm 1985 với giao diện đồ hoạ.", ans: true },
-                        { text: "Phần mềm chạy trên Internet luôn lưu dữ liệu cục bộ và không cần mạng.", ans: false },
-                        { text: "PostgreSQL là một hệ QTCSDL nguồn mở.", ans: true },
-                        { text: "Mã nguồn là văn bản chương trình viết bằng ngôn ngữ lập trình bậc cao.", ans: true }
+                        { text: "Windows 1.0 phát hành năm 1985 với giao diện đồ hoạ.", ans: true, exp: "Microsoft ra mắt phiên bản Windows 1.0 đầu tiên với giao diện đồ hoạ vào năm 1985." },
+                        { text: "Phần mềm chạy trên Internet luôn lưu dữ liệu cục bộ và không cần mạng.", ans: false, exp: "Phần mềm chạy trên Internet lưu dữ liệu trên đám mây và cần kết nối mạng để hoạt động." },
+                        { text: "PostgreSQL là một hệ QTCSDL nguồn mở.", ans: true, exp: "PostgreSQL là hệ QTCSDL quan hệ nguồn mở rất mạnh và phổ biến." },
+                        { text: "Mã nguồn là văn bản chương trình viết bằng ngôn ngữ lập trình bậc cao.", ans: true, exp: "Mã nguồn là tập hợp các câu lệnh viết bằng ngôn ngữ lập trình để con người đọc hiểu và chỉnh sửa." }
                     ]},
                     { q: "Về thiết bị số và kết nối:", items: [
-                        { text: "Chuột là thiết bị vào thuộc nhóm thiết bị chỉ định (pointing device).", ans: true },
-                        { text: "Màn hình CRT, LCD, LED đều có thể có các thông số như kích thước và độ phân giải.", ans: true },
-                        { text: "Máy in kim có chất lượng ảnh rất thấp nhưng phù hợp in hoá đơn nhiều liên.", ans: true },
-                        { text: "Tại mỗi thời điểm, kết nối Bluetooth luôn cho phép một thiết bị truyền tệp đồng thời tới 100 thiết bị khác.", ans: false }
+                        { text: "Chuột là thiết bị vào thuộc nhóm thiết bị chỉ định (pointing device).", ans: true, exp: "Chuột dùng để điều khiển vị trí con trỏ trên màn hình nên là thiết bị chỉ định." },
+                        { text: "Màn hình CRT, LCD, LED đều có thể có các thông số như kích thước và độ phân giải.", ans: true, exp: "Đây là các thông số kĩ thuật chung để đánh giá mọi loại màn hình." },
+                        { text: "Máy in kim có chất lượng ảnh rất thấp nhưng phù hợp in hoá đơn nhiều liên.", ans: true, exp: "Cơ chế kim đập giúp in xuyên nhiều liên giấy than nhưng không phù hợp in ảnh chi tiết." },
+                        { text: "Tại mỗi thời điểm, kết nối Bluetooth luôn cho phép một thiết bị truyền tệp đồng thời tới 100 thiết bị khác.", ans: false, exp: "Bluetooth là chuẩn kết nối tầm gần, không thể truyền tệp đồng thời tới 100 thiết bị." }
                     ]},
                     { q: "Về CSDL và mô hình quan hệ:", items: [
-                        { text: "Tính bảo mật và an toàn yêu cầu ngăn chặn truy xuất trái phép và hỗ trợ khôi phục khi sự cố.", ans: true },
-                        { text: "Một bảng có thể có nhiều khoá ứng viên, nhưng thường chọn khoá ít trường nhất làm khoá chính.", ans: true },
-                        { text: "Trường diem có thể ràng buộc là số không âm và <= 10.", ans: true },
-                        { text: "Hệ QTCSDL không bao giờ cần kiểm soát quyền truy cập.", ans: false }
+                        { text: "Tính bảo mật và an toàn yêu cầu ngăn chặn truy xuất trái phép và hỗ trợ khôi phục khi sự cố.", ans: true, exp: "Bảo mật ngăn truy cập sai quyền, còn an toàn dữ liệu đảm bảo khả năng khôi phục khi mất mát." },
+                        { text: "Một bảng có thể có nhiều khoá ứng viên, nhưng thường chọn khoá ít trường nhất làm khoá chính.", ans: true, exp: "Chọn khoá chính gọn nhất (ít trường nhất) giúp tăng tốc độ truy vấn và tiết kiệm bộ nhớ liên kết." },
+                        { text: "Trường diem có thể ràng buộc là số không âm và <= 10.", ans: true, exp: "Ràng buộc miền giá trị 0 <= diem <= 10 giúp ngăn chặn nhập sai điểm số." },
+                        { text: "Hệ QTCSDL không bao giờ cần kiểm soát quyền truy cập.", ans: false, exp: "Kiểm soát quyền truy cập là yêu cầu bắt buộc để bảo vệ dữ liệu khỏi bị phá hoại hoặc rò rỉ." }
                     ]},
                     { q: "Về SQL và an toàn dữ liệu:", items: [
-                        { text: "VARCHAR(n) là kiểu xâu kí tự có độ dài thay đổi, tối đa n kí tự.", ans: true },
-                        { text: "SELECT AVG(tb) FROM diemtoan_11A; tính điểm trung bình cộng cột tb.", ans: true },
-                        { text: "Chính sách an toàn dữ liệu chỉ cần quan tâm phần cứng, không cần quy định trách nhiệm người vận hành.", ans: false },
-                        { text: "Dữ liệu cần được sao lưu định kì để có bản sao lưu gần nhất khi sự cố xảy ra.", ans: true }
+                        { text: "VARCHAR(n) là kiểu xâu kí tự có độ dài thay đổi, tối đa n kí tự.", ans: true, exp: "VARCHAR(n) chỉ chiếm đúng bộ nhớ theo độ dài chuỗi thực tế nhập vào (tối đa n kí tự)." },
+                        { text: "SELECT AVG(tb) FROM diemtoan_11A; tính điểm trung bình cộng cột tb.", ans: true, exp: "Hàm gộp AVG() trong SQL dùng để tính giá trị trung bình cộng của một cột số." },
+                        { text: "Chính sách an toàn dữ liệu chỉ cần quan tâm phần cứng, không cần quy định trách nhiệm người vận hành.", ans: false, exp: "Yếu tố con người (ý thức, trách nhiệm người vận hành và người dùng) là mắt xích cực kì quan trọng trong bảo mật." },
+                        { text: "Dữ liệu cần được sao lưu định kì để có bản sao lưu gần nhất khi sự cố xảy ra.", ans: true, exp: "Sao lưu định kì giúp giảm thiểu tối đa lượng dữ liệu bị mất khi gặp sự cố." }
                     ]}
                 ],
                 part3: [
-                    { q: "Tổng số lượng học sinh được thống kê trong Bảng 10.3 (8 + 16 + 16 + 0) là bao nhiêu?", ans: "40" },
-                    { q: "Theo SGK, Windows 7 được phát hành vào năm nào?", ans: "2009" },
-                    { q: "Số lượng bảng trong CSDL âm nhạc ở Hình 13.1 (Nhạc sĩ, Ca sĩ, Bản nhạc, Bản thu âm) là bao nhiêu?", ans: "4" },
-                    { q: "Giá trị thập phân của số nhị phân 111 (trong ví dụ Bài 4) là bao nhiêu?", ans: "7" }
+                    { q: "Tổng số lượng học sinh được thống kê trong Bảng 10.3 (8 + 16 + 16 + 0) là bao nhiêu?", ans: "40", exp: "Tổng số học sinh gồm: 8 (Tốt) + 16 (Khá) + 16 (Đạt) + 0 (Chưa đạt) = 40." },
+                    { q: "Theo SGK, Windows 7 được phát hành vào năm nào?", ans: "2009", exp: "Windows 7 chính thức phát hành vào năm 2009." },
+                    { q: "Số lượng bảng trong CSDL âm nhạc ở Hình 13.1 (Nhạc sĩ, Ca sĩ, Bản nhạc, Bản thu âm) là bao nhiêu?", ans: "4", exp: "CSDL âm nhạc được tách thành 4 bảng để hạn chế dư thừa dữ liệu." },
+                    { q: "Giá trị thập phân của số nhị phân 111 (trong ví dụ Bài 4) là bao nhiêu?", ans: "7", exp: "111₂ = 1×2² + 1×2¹ + 1×2⁰ = 4 + 2 + 1 = 7." }
                 ]
             }
         ];
@@ -737,6 +737,8 @@
                                 const userAns = ans.p1[qIdx];
                                 const hasAnswered = userAns !== undefined;
                                 const reveal = state.submitted || (isPractice && hasAnswered);
+                                const isCorrectP1 = userAns === q.ans;
+                                const explanationText = q.exp || `Đáp án đúng là ${letters[q.ans]}: "${q.options[q.ans]}".`;
 
                                 return `
                                     <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
@@ -773,6 +775,12 @@
                                                 `;
                                             }).join('')}
                                         </div>
+                                        ${reveal ? `
+                                            <div class="mt-3.5 p-3 rounded-xl border text-xs sm:text-sm leading-relaxed ${isCorrectP1 ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900' : 'bg-rose-50/80 border-rose-200 text-rose-900'}">
+                                                <span class="font-bold mr-1">${isCorrectP1 ? '✓ Chính xác!' : (hasAnswered ? '✗ Chưa đúng.' : 'Chưa trả lời.')}</span>
+                                                ${explanationText}
+                                            </div>
+                                        ` : ''}
                                     </div>
                                 `;
                             }).join('')}
@@ -795,6 +803,7 @@
                                                 const uVal = qAns[iIdx];
                                                 const reveal = state.submitted || (isPractice && uVal !== undefined);
                                                 const isCorrect = uVal === item.ans;
+                                                const itemExp = item.exp || `Khẳng định này là <strong>${item.ans ? 'Đúng' : 'Sai'}</strong> theo kiến thức SGK Tin học 11.`;
 
                                                 let rowCls = "bg-slate-50/70 border-slate-200/70";
                                                 if (reveal) {
@@ -803,15 +812,22 @@
                                                 }
 
                                                 return `
-                                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border ${rowCls}">
-                                                        <div class="text-sm text-slate-800 leading-snug pr-2">
-                                                            <span class="font-semibold text-slate-600 mr-1">${p2Letters[iIdx]})</span> ${item.text}
-                                                            ${reveal ? `<span class="ml-2 text-xs font-bold ${item.ans ? 'text-emerald-700' : 'text-rose-700'}">[Đáp án: ${item.ans ? 'Đúng' : 'Sai'}]</span>` : ''}
+                                                    <div class="rounded-xl border ${rowCls} p-3">
+                                                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                                            <div class="text-sm text-slate-800 leading-snug pr-2">
+                                                                <span class="font-semibold text-slate-600 mr-1">${p2Letters[iIdx]})</span> ${item.text}
+                                                                ${reveal ? `<span class="ml-2 text-xs font-bold ${item.ans ? 'text-emerald-700' : 'text-rose-700'}">[Đáp án: ${item.ans ? 'Đúng' : 'Sai'}]</span>` : ''}
+                                                            </div>
+                                                            <div class="flex shrink-0 gap-2">
+                                                                <button onclick="selectP2(${qIdx}, ${iIdx}, true)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${uVal === true ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">Đúng</button>
+                                                                <button onclick="selectP2(${qIdx}, ${iIdx}, false)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${uVal === false ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">Sai</button>
+                                                            </div>
                                                         </div>
-                                                        <div class="flex shrink-0 gap-2">
-                                                            <button onclick="selectP2(${qIdx}, ${iIdx}, true)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${uVal === true ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">Đúng</button>
-                                                            <button onclick="selectP2(${qIdx}, ${iIdx}, false)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${uVal === false ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">Sai</button>
-                                                        </div>
+                                                        ${reveal ? `
+                                                            <div class="mt-2 pt-2 border-t text-xs leading-relaxed ${isCorrect ? 'border-emerald-200/70 text-emerald-800' : 'border-rose-200/70 text-rose-800'}">
+                                                                <span class="font-bold mr-1">${isCorrect ? '✓ Đúng rồi:' : '✗ Giải thích:'}</span> ${itemExp}
+                                                            </div>
+                                                        ` : ''}
                                                     </div>
                                                 `;
                                             }).join('')}
@@ -831,6 +847,7 @@
                                 const normVal = uVal.trim().replace(',', '.');
                                 const reveal = state.submitted || (isPractice && normVal !== "");
                                 const isCorrect = normVal === q.ans;
+                                const p3Exp = q.exp || `Giá trị chính xác cần điền là <strong>${q.ans}</strong>.`;
 
                                 return `
                                     <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
@@ -852,8 +869,8 @@
                                             ` : ''}
                                         </div>
                                         ${reveal ? `
-                                            <div class="text-xs font-semibold ${isCorrect ? 'text-emerald-700' : 'text-rose-600'}">
-                                                ${isCorrect ? '✓ Chính xác!' : `✗ Chưa đúng. Đáp án đúng là: ${q.ans}`}
+                                            <div class="p-2.5 rounded-xl border text-xs leading-relaxed ${isCorrect ? 'bg-emerald-50/80 border-emerald-200 text-emerald-800' : 'bg-rose-50/80 border-rose-200 text-rose-800'}">
+                                                <span class="font-bold mr-1">${isCorrect ? '✓ Chính xác!' : `✗ Chưa đúng (Đáp án: ${q.ans}).`}</span> ${p3Exp}
                                             </div>
                                         ` : ''}
                                     </div>
