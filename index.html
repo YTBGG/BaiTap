@@ -1,1902 +1,876 @@
 <!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
+<html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thi Thử Online Lớp 11 — Vật Lý & Tin Học</title>
-
-  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-            }
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Tin học 11 - 5 Đề Trắc Nghiệm</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
         }
-      }
-    };
-  </script>
-
-  <!-- KaTeX CDN -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-  <!-- Highlight.js CDN -->
-  <link id="hljs-theme-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" />
-  <link id="hljs-theme-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" disabled />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-
-  <style>
-    :root {
-      --content-scale: 1rem;
-    }
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    }
-    .exam-content {
-      font-size: var(--content-scale);
-      line-height: 1.65;
-    }
-    .katex { font-size: 1.05em; }
-    .hljs {
-      border-radius: 0.75rem;
-      padding: 0.9rem 1rem !important;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9em;
-    }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
-    .dark ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.55); }
-    @keyframes gentlePulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
-    }
-    .timer-danger {
-      animation: gentlePulse 1s ease-in-out infinite;
-    }
-  </style>
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-brand-500/20">
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
 
-  <!-- ==================== GLOBAL TOP BAR (DASHBOARD & REVIEW) ==================== -->
-  <header id="top-header" class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand / Back -->
-      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center shadow-sm font-extrabold text-sm">
-          11
-        </div>
-        <div class="hidden sm:block leading-tight">
-          <div class="font-bold text-sm tracking-tight text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-            EduTest 11
-          </div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400">Vật lý & Tin học • 2026–2027</div>
-        </div>
-      </button>
-
-      <!-- Exam Active Timer (Visible only during Exam on Mobile/Desktop Header) -->
-      <div id="header-exam-center" class="hidden items-center gap-2 sm:gap-3">
-        <div id="mobile-timer" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-semibold text-sm text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">
-          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
-          <span id="mobile-timer-text">45:00</span>
-        </div>
-        <button onclick="toggleDrawer(true)" class="lg:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-600 text-white text-sm font-semibold shadow-sm active:scale-95 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
-          <span>Câu hỏi</span>
-        </button>
-      </div>
-
-      <!-- Controls: Font size + Theme toggle -->
-      <div class="flex items-center gap-2">
-        <div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-0.5 border border-slate-200 dark:border-slate-700">
-          <button onclick="changeFontSize(-1)" title="Giảm cỡ chữ" class="px-2 py-1 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700 transition">A-</button>
-          <button onclick="changeFontSize(0)" title="Cỡ chữ mặc định" class="px-2 py-1 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700 transition">A</button>
-          <button onclick="changeFontSize(1)" title="Tăng cỡ chữ" class="px-2 py-1 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700 transition">A+</button>
-        </div>
-
-        <button onclick="toggleTheme()" id="theme-btn" title="Chuyển chế độ Sáng/Tối" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-          <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== VIEW 1: DASHBOARD (EXAM SELECTOR) ==================== -->
-  <main id="view-dashboard" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-      <div>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300 border border-brand-200/60 dark:border-brand-500/20 mb-3">
-          Cấu trúc 3 phần chuẩn GDPT 2018
-        </span>
-        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          Phòng thi thử trực tuyến Lớp 11
-        </h1>
-        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
-          Chọn đề Vật lý 11 hoặc Tin học 11 để bắt đầu. Hỗ trợ chế độ <strong>Thi thật</strong> (đếm ngược, chấm tự động) và <strong>Luyện tập</strong> (xem lời giải tức thì).
-        </p>
-      </div>
-
-      <!-- Subject Filter -->
-      <div class="inline-flex p-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm self-start">
-        <button data-filter="all" onclick="setSubjectFilter('all')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">Tất cả</button>
-        <button data-filter="vatly" onclick="setSubjectFilter('vatly')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">Vật lý 11</button>
-        <button data-filter="tinhoc" onclick="setSubjectFilter('tinhoc')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">Tin học 11</button>
-      </div>
+    <!-- Main Container -->
+    <div id="app" class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
+        <!-- Views will be rendered dynamically here -->
     </div>
 
-    <!-- Resume Banner if saved progress exists -->
-    <div id="resume-banner" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-start gap-3">
-        <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </div>
-        <div>
-          <div class="font-bold text-sm text-amber-900 dark:text-amber-200">Bạn có một bài thi đang làm dở</div>
-          <div id="resume-banner-text" class="text-xs text-amber-700 dark:text-amber-300/90 mt-0.5"></div>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button onclick="discardSavedSession()" class="px-3 py-2 rounded-xl text-xs font-semibold text-amber-800 dark:text-amber-200 hover:bg-amber-200/50 dark:hover:bg-amber-900/40 transition">Làm lại từ đầu</button>
-        <button onclick="resumeSavedSession()" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white hover:bg-amber-700 shadow-sm transition">Tiếp tục làm</button>
-      </div>
-    </div>
-
-    <!-- Exam Cards Grid -->
-    <div id="exam-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-
-    <!-- Keyboard Shortcut Info -->
-    <div class="mt-10 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
-      <span class="font-semibold text-slate-800 dark:text-slate-200">Phím tắt khi thi trên PC:</span>
-      <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">→</kbd> Chuyển câu</span>
-      <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">A B C D</kbd> Chọn nhanh Phần I</span>
-      <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">F</kbd> Đánh dấu xem lại</span>
-      <span><span class="italic">Chuột phải / Click đúp</span> vào đáp án để gạch bỏ loại trừ</span>
-    </div>
-  </main>
-
-  <!-- ==================== VIEW 2: EXAM WORKSPACE ==================== -->
-  <section id="view-exam" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-5 lg:py-6 pb-24 lg:pb-10">
-    <!-- Top Info Strip -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-      <div class="min-w-0">
-        <div class="flex items-center gap-2">
-          <span id="exam-badge-subject" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300"></span>
-          <span id="exam-badge-mode" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"></span>
-        </div>
-        <h2 id="exam-title-heading" class="mt-1 text-lg sm:text-xl font-bold truncate text-slate-900 dark:text-white"></h2>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="confirmRestart()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Làm lại</button>
-        <button onclick="openSubmitModal()" class="lg:hidden px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition">Nộp bài</button>
-      </div>
-    </div>
-
-    <!-- 2-Column Responsive Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- LEFT: Question Card (70-75% -> 8/12 or 9/12) -->
-      <div class="lg:col-span-8 xl:col-span-9">
-        <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-          <!-- Question Card Header -->
-          <div class="px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span id="q-part-label" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Phần I</span>
-              <span id="q-number-label" class="text-sm sm:text-base font-extrabold text-brand-600 dark:text-brand-400">Câu 1</span>
+    <!-- Custom Modal for Confirmations / Notifications (No alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 fade-in border border-slate-100">
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Thông báo</h3>
+            <p id="modal-message" class="text-slate-600 text-sm leading-relaxed mb-6"></p>
+            <div class="flex justify-end gap-3">
+                <button id="modal-cancel" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">Hủy</button>
+                <button id="modal-confirm" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-sm">Xác nhận</button>
             </div>
-            <div class="flex items-center gap-2">
-              <button id="btn-flag" onclick="toggleFlag()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition">
-                <svg id="flag-icon" class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
-                <span id="flag-text">Đánh dấu</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Question Body -->
-          <div class="p-5 sm:p-7 exam-content">
-            <div id="q-prompt" class="text-slate-800 dark:text-slate-100 font-medium mb-6 space-y-3"></div>
-            <div id="q-code-block" class="hidden mb-6"></div>
-            <div id="q-options-area" class="space-y-3"></div>
-
-            <!-- Practice Mode: Instant Check & Explanation -->
-            <div id="practice-controls" class="hidden mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
-              <button onclick="checkCurrentPractice()" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">
-                Kiểm tra ngay
-              </button>
-              <div id="practice-feedback" class="hidden mt-4 p-4 rounded-xl border text-sm"></div>
-            </div>
-          </div>
-
-          <!-- Desktop Bottom Nav -->
-          <div class="hidden lg:flex items-center justify-between px-6 py-4 bg-slate-50/80 dark:bg-slate-900/80 border-t border-slate-100 dark:border-slate-800">
-            <button id="btn-prev-desktop" onclick="navigateQuestion(-1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-              Câu trước
-            </button>
-            <div class="text-xs text-slate-500 dark:text-slate-400">
-              Câu <span id="q-progress-idx" class="font-bold text-slate-800 dark:text-slate-200">1</span> / <span id="q-progress-total">18</span>
-            </div>
-            <button id="btn-next-desktop" onclick="navigateQuestion(1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-sm disabled:opacity-40 transition">
-              Câu tiếp theo
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </article>
-      </div>
-
-      <!-- RIGHT: Sticky Sidebar (Desktop 16:9 / 16:10) -->
-      <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-20">
-        <div id="sidebar-palette-container" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-5">
-          <!-- Timer -->
-          <div class="text-center p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
-            <div id="timer-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Thời gian còn lại</div>
-            <div id="desktop-timer-text" class="mt-1 font-mono text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">45:00</div>
-          </div>
-
-          <!-- Palette Filter -->
-          <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
-            <button data-pfilter="all" onclick="setPaletteFilter('all')" class="pfilter-btn flex-1 py-1.5 rounded-lg transition">Tất cả</button>
-            <button data-pfilter="unanswered" onclick="setPaletteFilter('unanswered')" class="pfilter-btn flex-1 py-1.5 rounded-lg transition">Chưa làm</button>
-            <button data-pfilter="flagged" onclick="setPaletteFilter('flagged')" class="pfilter-btn flex-1 py-1.5 rounded-lg transition">Đánh dấu</button>
-          </div>
-
-          <!-- Palette Grids -->
-          <div id="desktop-palette-groups" class="space-y-4 max-h-[45vh] overflow-y-auto pr-1"></div>
-
-          <!-- Legend -->
-          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700"></span> Chưa làm</div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span> Đã làm</div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-brand-500 bg-white dark:bg-slate-900"></span> Đang xem</div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Đánh dấu</div>
-          </div>
-
-          <!-- Submit Button -->
-          <button onclick="openSubmitModal()" class="w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-brand-600 to-indigo-600 text-white hover:from-brand-700 hover:to-indigo-700 shadow-md shadow-brand-500/20 active:scale-[0.98] transition">
-            Nộp bài & Chấm điểm
-          </button>
         </div>
-      </aside>
     </div>
 
-    <!-- MOBILE 9:16 Fixed Bottom Action Bar -->
-    <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 py-2.5 flex items-center justify-between gap-2">
-      <button id="btn-prev-mobile" onclick="navigateQuestion(-1)" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 disabled:opacity-40 transition">
-        ← Trước
-      </button>
-      <button id="btn-flag-mobile" onclick="toggleFlag()" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 transition">
-        Đánh dấu
-      </button>
-      <button id="btn-next-mobile" onclick="navigateQuestion(1)" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-brand-600 text-white disabled:opacity-40 transition">
-        Tiếp →
-      </button>
-    </div>
-  </section>
+    <script>
+        // ==========================================
+        // DỮ LIỆU 5 ĐỀ THI (Đã lọc Access -> MySQL)
+        // ==========================================
+        const EXAMS_DATA = [
+            {
+                id: 1,
+                title: "Đề số 1",
+                subtitle: "Kiến thức cốt lõi Bài 1 – Bài 15",
+                part1: [
+                    { q: "Cơ chế Plug & Play của hệ điều hành PC có tác dụng chính là gì?", options: ["Tự động nén dữ liệu trên ổ cứng", "Tự động nhận biết thiết bị ngoại vi và hỗ trợ cài đặt trình điều khiển", "Chuyển đổi giao diện đồ hoạ sang dòng lệnh", "Tăng dung lượng bộ nhớ RAM ảo"], ans: 1 },
+                    { q: "Phiên bản Windows nào đánh dấu việc tích hợp nhiều tính năng cơ bản trực tiếp vào hệ điều hành, có bảng chọn Start, Taskbar và lần đầu dùng Plug & Play?", options: ["Windows 1.0", "Windows 3.1", "Windows 95", "Windows XP"], ans: 2 },
+                    { q: "Trong cửa sổ Properties của ổ đĩa từ trên Windows, thẻ Tools có chức năng nào sau đây?", options: ["Đổi tên nhãn ổ đĩa", "Kiểm tra lỗi đĩa (Check) và tối ưu/hợp mảnh (Optimize)", "Chia sẻ quyền truy cập mạng", "Xem thông tin phần cứng BIOS"], ans: 1 },
+                    { q: "Phần mềm nào sau đây là phần mềm nguồn mở?", options: ["Microsoft Word", "Adobe Photoshop", "GIMP", "Oracle Database"], ans: 2 },
+                    { q: "Giấy phép GNU GPL 3.0 yêu cầu gì khi người dùng sửa đổi và phân phối bản sửa đổi của phần mềm nguồn mở?", options: ["Được giữ kín mã nguồn bản sửa đổi", "Phải công bố mã nguồn phần sửa đổi và áp dụng giấy phép GNU GPL cho phần thay đổi", "Không được phép thu phí chuyển giao trong mọi trường hợp", "Phải xin phép tác giả gốc trước khi cài đặt"], ans: 1 },
+                    { q: "Thành phần nào của CPU có nhiệm vụ phối hợp đồng bộ các thiết bị để đảm bảo máy tính thực hiện đúng chương trình?", options: ["ALU", "Control Unit (Bộ điều khiển)", "Cache", "Thanh ghi"], ans: 1 },
+                    { q: "Đặc điểm nào sau đây đúng với ROM so với RAM?", options: ["Dung lượng thường lớn hơn và mất dữ liệu khi tắt máy", "Không cần nguồn nuôi, lưu dữ liệu hệ thống cố định lâu dài", "Tốc độ truy cập trung bình luôn nhỏ hơn thanh ghi", "Dùng làm bộ nhớ làm việc chính cho mọi ứng dụng"], ans: 1 },
+                    { q: "Cổng kết nối nào truyền đồng thời cả tín hiệu số hình ảnh và âm thanh với băng thông lớn?", options: ["VGA", "PS/2", "HDMI", "COM"], ans: 2 },
+                    { q: "Trên Google Drive, quyền chia sẻ cao nhất cho phép người được chia sẻ xem, nhận xét, chỉnh sửa, xoá, tạo mới và đổi tên là?", options: ["Người xem", "Người nhận xét", "Người chỉnh sửa", "Chủ sở hữu phụ"], ans: 2 },
+                    { q: "Để thu hẹp phạm vi tìm kiếm cụm từ chính xác trên máy tìm kiếm, ta nên:", options: ["Viết toàn bộ bằng chữ in hoa", "Đặt cụm từ trong dấu nháy kép \"...\"", "Thêm từ khoá AND vào cuối câu", "Tắt chế độ lọc kết quả"], ans: 1 },
+                    { q: "Trong Gmail, từ khoá tìm kiếm nào hiển thị danh sách các thư điện tử quan trọng?", options: ["label:important", "is:important", "has:star", "type:doc"], ans: 1 },
+                    { q: "Nguyên tắc thứ nhất trong ba nguyên tắc phòng tránh lừa đảo trên không gian số là:", options: ["Dừng lại, không gửi", "Kiểm tra ngay", "Hãy chậm lại", "Báo cáo cơ quan thuế"], ans: 2 },
+                    { q: "Việc thêm, xoá và chỉnh sửa dữ liệu trong các bài toán quản lí được gọi chung là:", options: ["Truy xuất dữ liệu", "Cập nhật dữ liệu", "Sao lưu dữ liệu", "Mã hoá dữ liệu"], ans: 1 },
+                    { q: "Thuộc tính nào của CSDL đảm bảo các giá trị dữ liệu thoả mãn ràng buộc thực tế (ví dụ điểm nằm trong khoảng 0–10)?", options: ["Tính cấu trúc", "Tính toàn vẹn", "Tính độc lập", "Tính phân tán"], ans: 1 },
+                    { q: "Hệ thống gồm ba thành phần: CSDL, hệ QTCSDL và các phần mềm ứng dụng CSDL được gọi là:", options: ["CSDL phân tán", "Hệ CSDL", "Máy chủ tệp", "Kho dữ liệu"], ans: 1 },
+                    { q: "Trong mô hình CSDL quan hệ, mỗi hàng của bảng được gọi là:", options: ["Trường (field)", "Thuộc tính", "Bản ghi (record)", "Khoá ngoài"], ans: 2 },
+                    { q: "Câu lệnh SQL nào dùng để thay đổi giá trị của một trường trong bảng theo điều kiện?", options: ["INSERT INTO", "UPDATE ... SET ... WHERE ...", "ALTER TABLE", "GRANT"], ans: 1 },
+                    { q: "Trong ví dụ phân quyền website âm nhạc (Bài 15), tài khoản guest thường được cấp quyền nào trên các bảng?", options: ["SELECT", "INSERT", "UPDATE", "DELETE"], ans: 0 }
+                ],
+                part2: [
+                    { q: "Một học sinh tìm hiểu về hệ điều hành và phần mềm:", items: [
+                        { text: "Phần mềm chạy trên Internet không cần cài đặt vào máy tính cá nhân.", ans: true },
+                        { text: "Mọi phần mềm thương mại đều là phần mềm nguồn mở.", ans: false },
+                        { text: "Android được xây dựng trên lõi của LINUX.", ans: true },
+                        { text: "Phần mềm đặt hàng đáp ứng nhu cầu riêng của từng khách hàng và thường có bảo hành theo hợp đồng.", ans: true }
+                    ]},
+                    { q: "Khi thiết kế cấu hình và kết nối thiết bị cho máy tính:", items: [
+                        { text: "Độ phân giải chuột đo bằng đơn vị dpi.", ans: true },
+                        { text: "Tần số quét màn hình càng cao thì ảnh càng dễ bị giật và mỏi mắt.", ans: false },
+                        { text: "Kết nối Bluetooth yêu cầu ghép đôi (pairing) trước khi trao đổi tham số kết nối.", ans: true },
+                        { text: "Máy in laser thường dùng để in tài liệu với tốc độ nhanh.", ans: true }
+                    ]},
+                    { q: "Đánh giá về tổ chức lưu trữ và hệ CSDL:", items: [
+                        { text: "Tính không dư thừa giúp hạn chế trùng lặp dữ liệu.", ans: true },
+                        { text: "Hệ QTCSDL chỉ có chức năng lưu trữ, không cung cấp API cho lập trình viên.", ans: false },
+                        { text: "Hệ CSDL phân tán dễ mở rộng hơn hệ CSDL tập trung nhưng thiết kế phức tạp hơn.", ans: true },
+                        { text: "Trong CSDL tập trung, dữ liệu được lưu trữ tập trung trên một máy tính.", ans: true }
+                    ]},
+                    { q: "Về CSDL quan hệ, SQL và bảo mật CSDL:", items: [
+                        { text: "Khoá ngoài của bảng A là trường (hoặc nhóm trường) làm khoá chính ở bảng B.", ans: true },
+                        { text: "Câu lệnh REVOKE thuộc nhóm DDL dùng để tạo bảng mới.", ans: false },
+                        { text: "Lưu trữ log file giúp giám sát và kiểm tra, phân tích hoạt động truy xuất hệ thống.", ans: true },
+                        { text: "Bộ lưu điện (UPS) giúp khắc phục sự cố mất điện đột ngột cho máy chủ CSDL.", ans: true }
+                    ]}
+                ],
+                part3: [
+                    { q: "Giá trị thập phân của số nhị phân 10011 là bao nhiêu?", ans: "19" },
+                    { q: "Theo SGK, mỗi cung (sector) trên đĩa cứng HDD ghi bao nhiêu byte dữ liệu?", ans: "512" },
+                    { q: "Trong Bảng 10.3 (Thống kê kết quả trung bình năm học môn Toán), tỉ lệ xếp loại Khá là bao nhiêu phần trăm (chỉ ghi số)?", ans: "40" },
+                    { q: "Theo nội dung Bài 1, Windows 11 được phát hành vào năm nào?", ans: "2021" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Đề số 2",
+                subtitle: "Kiến thức cốt lõi Bài 1 – Bài 15",
+                part1: [
+                    { q: "Trong hệ điều hành DOS, lệnh nào dùng để xoá tệp danhsach.txt trong thư mục dulieu ở đĩa C?", options: ["dir C:\\dulieu\\danhsach.txt", "erase C:\\dulieu\\danhsach.txt", "mkdir C:\\dulieu\\danhsach.txt", "cd C:\\dulieu\\danhsach.txt"], ans: 1 },
+                    { q: "Đơn vị đọc, ghi dữ liệu trên đĩa cứng HDD thường gồm bao nhiêu cung (sector)?", options: ["2", "4", "8", "16"], ans: 2 },
+                    { q: "Phần mềm nào sau đây là phần mềm thương mại dạng \"đóng gói\"?", options: ["Phần mềm điều khiển dây chuyền lắp ráp riêng cho nhà máy", "Microsoft Word", "Phần mềm đặt xe riêng của một hãng", "GIMP"], ans: 1 },
+                    { q: "Lợi ích nổi bật của phần mềm chạy trên Internet là:", options: ["Bắt buộc cài đặt bộ nhớ 100 GB trên máy", "Sử dụng được ở bất cứ đâu có Internet, không cần cài đặt vào máy", "Không cần tài khoản khi dùng mọi dịch vụ trực tuyến", "Luôn có tốc độ cao hơn mọi phần mềm cài sẵn kể cả khi mất mạng"], ans: 1 },
+                    { q: "Thành phần nào của CPU thực hiện các phép tính số học và lôgic?", options: ["Bộ điều khiển", "ALU", "ROM", "Bus hệ thống"], ans: 1 },
+                    { q: "Trong mạch lôgic cơ bản, cổng AND cho đầu ra bằng 1 khi nào?", options: ["Ít nhất một đầu vào bằng 1", "Cả hai đầu vào đều bằng 1", "Hai đầu vào khác nhau", "Đầu vào bằng 0"], ans: 1 },
+                    { q: "Loại máy in nào thích hợp nhất để in hoá đơn nhiều liên?", options: ["Máy in laser", "Máy in phun", "Máy in kim", "Máy in nhiệt"], ans: 2 },
+                    { q: "Cổng kết nối nào truyền tín hiệu hình ảnh tương tự và không truyền âm thanh?", options: ["HDMI", "VGA", "USB-C", "RJ45"], ans: 1 },
+                    { q: "Trên Google Drive, khi tải tệp từ máy tính lên ổ đĩa trực tuyến, ta chọn lệnh nào trong bảng chọn của nút + Mới?", options: ["Thư mục", "Tải tệp lên", "Google Biểu mẫu", "Chia sẻ"], ans: 1 },
+                    { q: "Cú pháp tìm kiếm filetype:pdf dùng để:", options: ["Lọc kết quả chỉ là tệp PDF", "Dịch trang web sang tiếng Việt", "Tìm kiếm bằng giọng nói", "Xoá bộ nhớ đệm trình duyệt"], ans: 0 },
+                    { q: "Trong Gmail, khi xoá một thư điện tử thì điều gì xảy ra với các nhãn gắn cho thư đó?", options: ["Thư vẫn giữ nguyên ở mọi nhãn", "Thư bị xoá khỏi mọi nhãn đính kèm lẫn hộp thư đến", "Chỉ nhãn đầu tiên bị xoá", "Thư chuyển sang mục is:important"], ans: 1 },
+                    { q: "Theo Quyết định số 874/QĐ-BTTTT, đâu KHÔNG phải là một trong bốn quy tắc ứng xử chính trên mạng xã hội?", options: ["Tôn trọng, tuân thủ pháp luật", "Lành mạnh", "An toàn, bảo mật thông tin", "Cạnh tranh thương mại"], ans: 3 },
+                    { q: "Việc tìm kiếm, sắp xếp hoặc lọc dữ liệu theo tiêu chí từ dữ liệu đã có gọi là:", options: ["Cập nhật dữ liệu", "Truy xuất dữ liệu", "Sao lưu dữ liệu", "Nén dữ liệu"], ans: 1 },
+                    { q: "Khái niệm tính nhất quán của CSDL thể hiện ở việc:", options: ["Dữ liệu luôn được lưu trên nhiều đĩa quang", "Dữ liệu đảm bảo đúng đắn sau cập nhật, kể cả khi có sự cố", "Bảng dữ liệu chỉ có một cột khoá", "Mọi người dùng đều có quyền sửa dữ liệu"], ans: 1 },
+                    { q: "Mô hình CSDL tập trung lưu trữ CSDL trên:", options: ["Nhiều máy chủ ở các quốc gia khác nhau", "Một máy tính", "Trình duyệt của người dùng", "Thẻ nhớ gắn ngoài"], ans: 1 },
+                    { q: "Trong CSDL âm nhạc (Bài 13), trường Aid trong bảng Bản nhạc là:", options: ["Khoá chính của Bản nhạc", "Khoá ngoài tham chiếu tới Nhạc sĩ", "Thuộc tính tên ca sĩ", "Kiểu dữ liệu ngày tháng"], ans: 1 },
+                    { q: "Câu lệnh SQL nào dùng để thêm dữ liệu mới vào bảng?", options: ["SELECT", "DELETE", "INSERT INTO", "REVOKE"], ans: 2 },
+                    { q: "Giải pháp nào giúp hạn chế mất dữ liệu khi đĩa cứng gặp sự cố bất ngờ?", options: ["Tắt kiểm tra lỗi đĩa", "Sao lưu dữ liệu định kì", "Chia sẻ mật khẩu quản trị", "Tăng xung nhịp CPU"], ans: 1 }
+                ],
+                part2: [
+                    { q: "Phân tích về hệ điều hành và tiện ích:", items: [
+                        { text: "Hệ điều hành là môi trường trung gian giúp phần mềm ứng dụng khai thác phần cứng.", ans: true },
+                        { text: "Hợp mảnh (Defragment) luôn cần thiết và có tác dụng tương tự trên mọi loại ổ đĩa từ.", ans: false },
+                        { text: "Tốc độ CPU thường được đo bằng tần số xung nhịp (GHz).", ans: true },
+                        { text: "Thiết bị chuyên dụng như lò vi sóng bắt buộc phải có hệ điều hành đa năng mới hoạt động được.", ans: false }
+                    ]},
+                    { q: "Khi sử dụng mạng xã hội và tìm kiếm thông tin:", items: [
+                        { text: "Dùng dấu nháy kép giúp thu hẹp phạm vi tìm kiếm cụm từ.", ans: true },
+                        { text: "Trên Facebook, ta có thể xét duyệt bài viết có gắn thẻ trước khi xuất hiện trên trang cá nhân.", ans: true },
+                        { text: "Mọi tin nhắn, hình ảnh đăng lên mạng xã hội đều có thể thu hồi hoàn toàn khỏi mọi người.", ans: false },
+                        { text: "Nên chia sẻ thông tin chính thống, tích cực.", ans: true }
+                    ]},
+                    { q: "Về CSDL và hệ QTCSDL:", items: [
+                        { text: "Phần mềm ứng dụng CSDL tương tác với hệ QTCSDL để hỗ trợ người dùng khai thác thông tin.", ans: true },
+                        { text: "Dữ liệu lưu trữ độc lập với phần mềm giúp giảm công sức bảo trì khi đổi cấu trúc lưu trữ.", ans: true },
+                        { text: "Ứng dụng cục bộ trong CSDL phân tán sử dụng dữ liệu của ít nhất hai trạm.", ans: false },
+                        { text: "MySQL là hệ QTCSDL nguồn mở phù hợp cho các hệ thống nhỏ và vừa, còn hệ thống trực tuyến quy mô rất lớn thường cần kiến trúc phân tán chuyên biệt.", ans: false }
+                    ]},
+                    { q: "Về SQL và bảo mật CSDL:", items: [
+                        { text: "CREATE TABLE thuộc nhóm DDL.", ans: true },
+                        { text: "WHERE dùng để chỉ định điều kiện chọn các dòng trong câu truy vấn.", ans: true },
+                        { text: "master_mod trong ví dụ Bài 15 có quyền can thiệp vào mọi CSDL khác trên máy chủ.", ans: false },
+                        { text: "Quản lí tuổi thọ thiết bị lưu trữ giúp thay thế trước khi hỏng.", ans: true }
+                    ]}
+                ],
+                part3: [
+                    { q: "Phép cộng nhị phân 111 + 110 trong hệ thập phân tương ứng tổng bằng bao nhiêu?", ans: "13" },
+                    { q: "Theo SGK, màn hình 24 bit có thể thể hiện khoảng bao nhiêu triệu sắc màu (chỉ ghi số nguyên gần đúng)?", ans: "17" },
+                    { q: "Theo Bảng 10.3, tỉ lệ xếp loại Tốt môn Toán là bao nhiêu phần trăm (chỉ ghi số)?", ans: "20" },
+                    { q: "Trong CSDL âm nhạc (Hình 13.1a), bảng Nhạc sĩ có bao nhiêu bản ghi?", ans: "4" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Đề số 3",
+                subtitle: "Kiến thức cốt lõi Bài 1 – Bài 15",
+                part1: [
+                    { q: "Ưu điểm lớn nhất của giao diện đồ hoạ so với giao diện dòng lệnh là:", options: ["Không cần bộ nhớ", "Trực quan, dễ giao tiếp hơn cho người dùng phổ thông", "Không cần chuột hoặc bàn phím", "Chỉ chạy trên máy chủ"], ans: 1 },
+                    { q: "Tiện ích nào sau đây là tiện ích được cài đặt thêm từ bên ngoài theo ví dụ SGK?", options: ["File Explorer", "Unikey", "Properties của ổ đĩa", "Taskbar"], ans: 1 },
+                    { q: "Sự khác biệt cơ bản giữa phần mềm tự do và phần mềm nguồn mở là:", options: ["Phần mềm tự do luôn có phí", "Phần mềm nguồn mở cung cấp cả mã nguồn để sửa đổi, cải tiến, phân phối lại theo giấy phép", "Phần mềm nguồn mở không được phân phối lại", "Phần mềm tự do không thể ở dạng mã máy"], ans: 1 },
+                    { q: "Phần mềm nào sau đây là phần mềm trực tuyến của Google dùng để tạo bảng tính?", options: ["Google Docs", "Google Sheets", "Google Slides", "Google Keep"], ans: 1 },
+                    { q: "Bộ nhớ đệm (cache) trong CPU có tác dụng chính là:", options: ["Lưu trữ dữ liệu vĩnh viễn khi mất điện", "Chứa dữ liệu nạp trước từ bộ nhớ trong để giảm thời gian đọc", "Điều khiển máy in", "Thay thế hoàn toàn đĩa cứng"], ans: 1 },
+                    { q: "Cổng XOR của hai bit p, q cho kết quả bằng 1 khi nào?", options: ["p và q bằng nhau", "p và q khác nhau", "Cả hai bằng 0", "Cả hai bằng 1"], ans: 1 },
+                    { q: "Thông số nào đo kích thước màn hình máy tính?", options: ["Độ dài đường chéo tính theo inch", "Số lượng cổng USB", "Trọng lượng chân đế", "Dung lượng RAM"], ans: 0 },
+                    { q: "Cổng nào thuộc họ cổng USB?", options: ["VGA", "HDMI", "USB-C", "RJ45"], ans: 2 },
+                    { q: "Trên Google Drive, khu vực hiển thị loại tệp, kích thước và người có quyền truy cập của tệp đang chọn là:", options: ["Thanh tìm kiếm", "Khu vực thông tin chi tiết", "Thùng rác", "Nút + Mới"], ans: 1 },
+                    { q: "Khi tìm kiếm bằng giọng nói trên máy tìm kiếm, ta cần có thiết bị nào?", options: ["Máy in", "Micro", "Máy quét", "Đĩa quang"], ans: 1 },
+                    { q: "Trong Gmail, tác dụng chính của việc dùng Nhãn (Label) là:", options: ["Tăng dung lượng lưu trữ miễn phí vô hạn", "Sắp xếp, phân loại thư giúp tìm kiếm nhanh và tránh thất lạc", "Tự động xoá thư rác sau 1 giây", "Chặn mọi email từ nước ngoài"], ans: 1 },
+                    { q: "Dạng lừa đảo \"thông báo tin tốt\" thường có đặc điểm nào?", options: ["Yêu cầu trả phí trước để nhận thưởng hoặc phiếu mua hàng giá trị cao", "Gửi hoá đơn tiền điện đúng hạn", "Hướng dẫn cập nhật hệ điều hành miễn phí", "Không bao giờ nhắc đến tiền bạc"], ans: 0 },
+                    { q: "Thu thập dữ liệu tự động bằng đầu đọc mã vạch tại siêu thị giúp:", options: ["Tăng tắc nghẽn quầy thanh toán", "Giảm công sức nhập liệu và cung cấp dữ liệu phục vụ báo cáo, tồn kho", "Bỏ qua việc lưu trữ doanh thu", "Không cần máy tính"], ans: 1 },
+                    { q: "Thuộc tính tính độc lập dữ liệu có ý nghĩa gì?", options: ["Dữ liệu không cần lưu trên đĩa", "Các mô đun ứng dụng không cần sửa khi thay đổi cách tổ chức/lưu trữ dữ liệu", "Mọi bảng đều không có khoá chính", "Chỉ có một người dùng được xem"], ans: 1 },
+                    { q: "Ưu điểm của hệ CSDL phân tán so với hệ CSDL tập trung là:", options: ["Không cần mạng máy tính", "Dễ mở rộng, nâng cao tính sẵn sàng và độ tin cậy", "Không tốn chi phí duy trì", "Không cần kiểm soát tính nhất quán"], ans: 1 },
+                    { q: "Khoá chính của một bảng có vai trò:", options: ["Cho phép trùng lặp mọi bản ghi", "Xác định duy nhất một bản ghi trong bảng", "Thay thế toàn bộ câu lệnh SQL", "Lưu tệp hình ảnh"], ans: 1 },
+                    { q: "Mệnh đề ORDER BY trong câu truy vấn SQL dùng để:", options: ["Xoá bảng", "Sắp xếp các dòng kết quả theo thứ tự chỉ định", "Cấp quyền người dùng", "Khai báo khoá ngoài"], ans: 1 },
+                    { q: "Khi xây dựng chính sách bảo mật CSDL, yếu tố nào KHÔNG thể bỏ qua?", options: ["Ý thức và trách nhiệm của người dùng", "Phân quyền tài khoản truy xuất", "Giám sát hệ thống và kế hoạch xử lí sự cố", "Tắt tường lửa để tăng tốc độ"], ans: 3 }
+                ],
+                part2: [
+                    { q: "Về lịch sử hệ điều hành và phần mềm:", items: [
+                        { text: "LINUX do Linus Torvalds viết năm 1991 và phiên bản 1.0 công bố năm 1994.", ans: true },
+                        { text: "Phần mềm nguồn mở luôn được nhà sản xuất bảo hành toàn diện như phần mềm đặt hàng.", ans: false },
+                        { text: "sheets.google.com là địa chỉ truy cập Google Trang tính.", ans: true },
+                        { text: "Windows 3.0 (1990) bắt đầu có khả năng đa nhiệm.", ans: true }
+                    ]},
+                    { q: "Về thiết bị vào – ra và kết nối:", items: [
+                        { text: "Thẻ nhớ USB kết nối qua cổng USB có thể coi là thiết bị vừa vào vừa ra.", ans: true },
+                        { text: "Khi chỉnh sửa ảnh cần di chuyển rất nhỏ, tốc độ chuột quá cao có thể gây khó thao tác.", ans: true },
+                        { text: "Máy in phun thường có độ phân giải cao hơn hẳn máy in laser trong mọi trường hợp.", ans: false },
+                        { text: "Khi kết nối máy ảnh qua USB, thư mục DCIM thường chứa các tệp ảnh.", ans: true }
+                    ]},
+                    { q: "Về CSDL và mô hình quan hệ:", items: [
+                        { text: "Liên kết (join) dữ liệu cho phép ghép nối dữ liệu giữa các bảng theo khoá.", ans: true },
+                        { text: "Xác định kiểu dữ liệu cho trường giúp kiểm soát tính đúng đắn lôgic khi nhập.", ans: true },
+                        { text: "Bảng Ca sĩ (Hình 13.1b) có khoá chính là Sid.", ans: true },
+                        { text: "Việc trùng lặp tên nhạc sĩ ở nhiều dòng không gây nguy cơ mất nhất quán.", ans: false }
+                    ]},
+                    { q: "Về SQL và an toàn dữ liệu:", items: [
+                        { text: "DELETE FROM dùng để xoá các dòng thoả mãn điều kiện.", ans: true },
+                        { text: "Kiểu dữ liệu DATE trong SQL có dạng 'YYYY-MM-DD'.", ans: true },
+                        { text: "Hư hỏng ổ cứng do quá tuổi thọ có thể hạn chế bằng cách quản lí thời gian sử dụng.", ans: true },
+                        { text: "Không cần sao lưu định kì nếu hệ thống có người vận hành.", ans: false }
+                    ]}
+                ],
+                part3: [
+                    { q: "Phép cộng nhị phân 1010 + 101 chuyển sang hệ thập phân bằng bao nhiêu?", ans: "15" },
+                    { q: "Theo SGK, một inch tương đương bao nhiêu cm (làm tròn 2 chữ số thập phân)?", ans: "2.54" },
+                    { q: "Theo Bảng 10.3, tỉ lệ xếp loại Đạt môn Toán là bao nhiêu phần trăm (chỉ ghi số)?", ans: "40" },
+                    { q: "Trong CSDL âm nhạc (Hình 13.1c), bảng Bản nhạc có bao nhiêu bản ghi?", ans: "6" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Đề số 4",
+                subtitle: "Kiến thức cốt lõi Bài 1 – Bài 15",
+                part1: [
+                    { q: "Nhóm chức năng nào của hệ điều hành liên quan trực tiếp đến việc quản lí tệp và thư mục?", options: ["Quản lí thiết bị", "Quản lí việc lưu trữ dữ liệu", "Cung cấp tiện ích nén tệp", "Điều phối xung nhịp"], ans: 1 },
+                    { q: "Trên Ubuntu, thao tác nháy nút phải chuột vào một đối tượng giúp:", options: ["Tắt nguồn máy tính", "Mở bảng chọn các lệnh có thể thực hiện với đối tượng", "Format toàn bộ ổ đĩa", "Đổi độ phân giải màn hình"], ans: 1 },
+                    { q: "Nhược điểm thường gặp của phần mềm thương mại nguồn đóng là:", options: ["Không có hỗ trợ kĩ thuật", "Dễ bị phụ thuộc vào nhà cung cấp về giải pháp và hỗ trợ", "Không thể cài đặt tự động", "Luôn miễn phí"], ans: 1 },
+                    { q: "Một trong những lý do phần mềm nguồn mở không thể thay thế hoàn toàn phần mềm thương mại là:", options: ["Không chạy được trên máy tính cá nhân", "Khó đáp ứng các nhu cầu riêng đặc thù và không phải nguồn thu chính duy trì tổ chức phần mềm", "Không có cộng đồng phát triển", "Không mở được tệp văn bản"], ans: 1 },
+                    { q: "Tham số đo hiệu năng của bộ nhớ trong gồm:", options: ["Tốc độ in và khổ giấy", "Dung lượng nhớ và thời gian truy cập trung bình", "Độ phân giải dpi và tần số quét", "Số cổng USB"], ans: 1 },
+                    { q: "Trong phép cộng 2 bit x + y = zt (với z là số nhớ, t là kết quả), z tương ứng với phép toán:", options: ["x OR y", "x AND y", "NOT x", "x XOR y"], ans: 1 },
+                    { q: "Máy in nhiệt thường được sử dụng phổ biến nhất để:", options: ["In ảnh nghệ thuật khổ lớn", "In hoá đơn bán hàng", "In bản vẽ kĩ thuật A0", "In tài liệu dày trên giấy thường"], ans: 1 },
+                    { q: "Khi kết nối điện thoại/máy tính qua Bluetooth, phạm vi kết nối gần thường dưới:", options: ["1 m", "10 m", "100 m", "1000 m"], ans: 1 },
+                    { q: "Trên Google Drive, để dừng hoặc đổi chế độ chia sẻ tệp, chủ sở hữu thực hiện:", options: ["Xoá vĩnh viễn tài khoản", "Quản lí quyền truy cập / thay đổi chế độ chia sẻ", "Đổi tên trình duyệt", "Tải lại trang"], ans: 1 },
+                    { q: "Khi đọc kết quả tìm kiếm không như ý, bước hợp lí nhất là:", options: ["Đóng máy tính", "Điều chỉnh từ khoá hoặc tiêu chí tìm kiếm rồi tìm lại", "Chuyển sang dùng ổ đĩa khác", "Xoá lịch sử mạng"], ans: 1 },
+                    { q: "Trên Facebook, tạo Fanpage của lớp phù hợp để:", options: ["Đăng tải bài viết, ảnh, video, sự kiện của lớp/trường", "Hack tài khoản người khác", "Thay thế hệ điều hành", "Định dạng ổ cứng"], ans: 0 },
+                    { q: "Gặp cuộc gọi tự xưng cơ quan chức năng yêu cầu chuyển tiền gấp, hành động đúng là:", options: ["Chuyển ngay để tránh rắc rối", "Chậm lại, xác minh qua kênh chính thức, không gửi tiền vội", "Cung cấp mã OTP để kiểm tra", "Gửi số tài khoản ngân hàng của bạn bè"], ans: 1 },
+                    { q: "Trong Bảng 10.1, việc sửa Dương Hồng Anh thành Dương Hoàng Anh là ví dụ của:", options: ["Xoá dữ liệu", "Chỉnh sửa dữ liệu", "Sao lưu dữ liệu", "Mã hoá dữ liệu"], ans: 1 },
+                    { q: "Ví dụ nào sau đây thể hiện vi phạm tính nhất quán dữ liệu?", options: ["Số tiền đã trừ ở tài khoản gửi nhưng chưa vào tài khoản nhận do lỗi cập nhật", "Lưu bảng điểm dưới dạng bảng", "Đặt khoá chính cho bảng", "Sao lưu ra đĩa dự phòng"], ans: 0 },
+                    { q: "Hệ QTCSDL cung cấp chức năng nào để xử lí khi nhiều người cùng sửa/xoá một bản ghi?", options: ["Kiểm soát giao dịch", "Chỉnh sửa ảnh", "Nén video", "Dò tìm Bluetooth"], ans: 0 },
+                    { q: "Trong CSDL quan hệ, trường Mid trong bảng Bản thu âm đóng vai trò gì khi tham chiếu tới Bản nhạc?", options: ["Khoá ngoài", "Kiểu số thực", "Nhãn thư", "Địa chỉ IP"], ans: 0 },
+                    { q: "Câu lệnh SQL nào dùng để cấp quyền SELECT trên mọi bảng của CSDL music cho guest?", options: ["REVOKE SELECT ON music.* FROM guest;", "GRANT SELECT ON music.* TO guest;", "DELETE FROM music;", "ALTER TABLE music;"], ans: 1 },
+                    { q: "Trong Bài 15, nhóm người dùng có toàn quyền đối với các bảng trong CSDL music dùng tài khoản:", options: ["guest", "moderator", "master_mod", "admin"], ans: 3 }
+                ],
+                part2: [
+                    { q: "Về hệ điều hành và phần mềm:", items: [
+                        { text: "Windows XP phát hành năm 2001 có nâng cấp quan trọng cho bộ xử lí 64 bit.", ans: true },
+                        { text: "Phần mềm tự do bắt buộc phải là phần mềm nguồn mở.", ans: false },
+                        { text: "Google Docs tự động lưu văn bản trên đám mây của Google.", ans: true },
+                        { text: "Ubuntu là một biến thể của LINUX.", ans: true }
+                    ]},
+                    { q: "Về thiết bị số và giao tiếp:", items: [
+                        { text: "Độ phân giải Full HD là 1920 x 1080 pixel.", ans: true },
+                        { text: "Trong Settings > Devices > Mouse, ta có thể đổi nút ưu tiên sang Right cho người thuận tay trái.", ans: true },
+                        { text: "Cổng mạng là cổng thuộc họ USB.", ans: false },
+                        { text: "Khi ghép đôi thiết bị Bluetooth mới, có thể cần nhập mã xác thực.", ans: true }
+                    ]},
+                    { q: "Về CSDL và hệ QTCSDL:", items: [
+                        { text: "Tính cấu trúc dễ hình dung nhất qua dạng bảng gồm hàng và cột.", ans: true },
+                        { text: "CSDL phân tán không bao giờ gặp khó khăn trong việc đảm bảo tính nhất quán.", ans: false },
+                        { text: "Trong mô hình hai thành phần của hệ QTCSDL, phần \"chủ\" xử lí dữ liệu còn phần \"khách\" giao tiếp người dùng.", ans: true },
+                        { text: "Công tơ điện tử là ví dụ của thu thập dữ liệu tự động.", ans: true }
+                    ]},
+                    { q: "Về SQL và bảo mật CSDL:", items: [
+                        { text: "CREATE DATABASE dùng để khởi tạo CSDL.", ans: true },
+                        { text: "INNER JOIN dùng để liên kết các bảng theo điều kiện.", ans: true },
+                        { text: "Nếu người dùng nhóm quản trị để lộ tài khoản, phân quyền vẫn bảo vệ tuyệt đối dữ liệu.", ans: false },
+                        { text: "Sự cố quá tải nguồn điện có thể hạn chế bằng kiểm tra định kì.", ans: true }
+                    ]}
+                ],
+                part3: [
+                    { q: "Phép cộng nhị phân 1001 + 1011 chuyển sang hệ thập phân bằng bao nhiêu?", ans: "20" },
+                    { q: "Theo SGK, Windows 95 được phát hành vào năm nào?", ans: "1995" },
+                    { q: "Theo Bảng 10.3, tỉ lệ xếp loại Chưa đạt môn Toán là bao nhiêu phần trăm (chỉ ghi số)?", ans: "0" },
+                    { q: "Trong CSDL âm nhạc (Hình 13.1d), bảng Bản thu âm có bao nhiêu bản ghi?", ans: "6" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Đề số 5",
+                subtitle: "Kiến thức cốt lõi Bài 1 – Bài 15",
+                part1: [
+                    { q: "Đặc điểm nào nổi bật ở hệ điều hành thiết bị di động so với PC?", options: ["Chỉ dùng giao diện dòng lệnh", "Chú trọng kết nối không dây, cảm biến nhận dạng hành vi và tiện ích cá nhân", "Không hỗ trợ màn hình cảm ứng", "Không có ứng dụng đồng hồ, danh bạ"], ans: 1 },
+                    { q: "Trong quản lí tệp trên Windows, thao tác nào mở hộp thoại thuộc tính của ổ đĩa?", options: ["Nháy đúp vào biểu tượng thư mục", "Nháy chuột phải vào ổ đĩa rồi chọn Properties", "Nhấn Ctrl + Z", "Kéo ổ đĩa vào thùng rác"], ans: 1 },
+                    { q: "Phần mềm nào sau đây là hệ QTCSDL nguồn mở theo Bảng 3.1?", options: ["Oracle", "SQL Server", "MySQL", "MariaDB"], ans: 2 },
+                    { q: "Phát biểu nào đúng về phần mềm nguồn đóng?", options: ["Luôn cung cấp mã nguồn miễn phí", "Chuyển giao dưới dạng mã máy để bảo vệ ý tưởng và chống sửa đổi", "Không thể bán thương mại", "Luôn không có tài liệu hỗ trợ"], ans: 1 },
+                    { q: "CPU đa lõi giúp tăng tốc độ xử lí vì:", options: ["Giảm dung lượng RAM", "Có thể thực hiện song song nhiều công việc", "Loại bỏ nhu cầu dùng bộ nhớ ngoài", "Không cần đồng hồ xung"], ans: 1 },
+                    { q: "Trong mạch lôgic NOT (dùng rơ le thường đóng theo ví dụ SGK), khi cấp điện (mức 1) thì đầu ra là:", options: ["1", "0", "2", "Không xác định"], ans: 1 },
+                    { q: "Thông số nào cho biết thời gian cần thiết để đổi màu một điểm ảnh trên màn hình?", options: ["Độ phân giải", "Thời gian phản hồi", "Kích thước", "Độ sâu màu"], ans: 1 },
+                    { q: "Cổng kết nối nào dùng cho mạng máy tính?", options: ["VGA", "HDMI", "RJ45", "USB-A"], ans: 2 },
+                    { q: "Trên Google Drive, chế độ chia sẻ Người nhận xét cho phép:", options: ["Chỉ xem, không được bình luận", "Xem và nhận xét, không sửa trực tiếp nội dung như quyền chỉnh sửa", "Xoá tệp của chủ sở hữu", "Thay đổi mật khẩu tài khoản"], ans: 1 },
+                    { q: "Khi tìm thông báo tuyển sinh dạng tài liệu in ấn chính xác, nên kết hợp từ khoá với:", options: ["filetype:pdf", "is:spam", "no:cache", "drop:table"], ans: 0 },
+                    { q: "Trong Gmail, dấu quan trọng màu vàng có thể được xác định tự động dựa trên:", options: ["Màu nền màn hình", "Tần suất gửi/nhận, thư được mở/trả lời, gắn sao hoặc lưu trữ", "Dung lượng ổ cứng", "Tên trình duyệt"], ans: 1 },
+                    { q: "Nguyên tắc thứ ba trong ba nguyên tắc phòng tránh lừa đảo trên không gian số là:", options: ["Hãy chậm lại", "Kiểm tra ngay", "Dừng lại, không gửi", "Chia sẻ công khai"], ans: 2 },
+                    { q: "Việc lập bảng điểm cuối học kì I từ các bảng điểm môn học theo danh sách lớp là ví dụ của:", options: ["Truy xuất dữ liệu", "Cài đặt driver", "Phân mảnh đĩa", "Định dạng ổ cứng"], ans: 0 },
+                    { q: "Vì sao cần phân tách CSDL âm nhạc thành 4 bảng (Nhạc sĩ, Ca sĩ, Bản nhạc, Bản thu âm) thay vì 1 bảng gộp?", options: ["Để tăng số lần gõ tên tác giả", "Để giảm dư thừa dữ liệu và hạn chế lỗi không nhất quán khi cập nhật", "Để không cần dùng khoá chính", "Để vô hiệu hoá SQL"], ans: 1 },
+                    { q: "Hệ QTCSDL cung cấp tính năng nào để khôi phục dữ liệu khi gặp sự cố mất mát?", options: ["Sao lưu dự phòng (backup) và phục hồi", "Ẩn thanh trạng thái", "Tăng độ sáng màn hình", "Xoá bộ nhớ cache trình duyệt"], ans: 0 },
+                    { q: "Trong CSDL quan hệ, mỗi cột của bảng thể hiện một thuộc tính của đối tượng gọi là:", options: ["Bản ghi", "Trường (field)", "Chỉ mục", "Cơ chế plug & play"], ans: 1 },
+                    { q: "Câu lệnh SQL nào dùng để thu hồi quyền CREATE, ALTER trên bảng bannhac của music từ mod?", options: ["GRANT CREATE, ALTER ON music.bannhac TO mod;", "REVOKE CREATE, ALTER ON music.bannhac FROM mod;", "DROP TABLE music.bannhac;", "UPDATE music.bannhac;"], ans: 1 },
+                    { q: "Trong ví dụ Bài 15, tài khoản moderator có quyền nào trên các bảng?", options: ["SELECT, INSERT", "Chỉ DELETE", "Toàn quyền quản trị hệ thống", "Không có quyền gì"], ans: 0 }
+                ],
+                part2: [
+                    { q: "Về hệ điều hành và phần mềm:", items: [
+                        { text: "Windows 1.0 phát hành năm 1985 với giao diện đồ hoạ.", ans: true },
+                        { text: "Phần mềm chạy trên Internet luôn lưu dữ liệu cục bộ và không cần mạng.", ans: false },
+                        { text: "PostgreSQL là một hệ QTCSDL nguồn mở.", ans: true },
+                        { text: "Mã nguồn là văn bản chương trình viết bằng ngôn ngữ lập trình bậc cao.", ans: true }
+                    ]},
+                    { q: "Về thiết bị số và kết nối:", items: [
+                        { text: "Chuột là thiết bị vào thuộc nhóm thiết bị chỉ định (pointing device).", ans: true },
+                        { text: "Màn hình CRT, LCD, LED đều có thể có các thông số như kích thước và độ phân giải.", ans: true },
+                        { text: "Máy in kim có chất lượng ảnh rất thấp nhưng phù hợp in hoá đơn nhiều liên.", ans: true },
+                        { text: "Tại mỗi thời điểm, kết nối Bluetooth luôn cho phép một thiết bị truyền tệp đồng thời tới 100 thiết bị khác.", ans: false }
+                    ]},
+                    { q: "Về CSDL và mô hình quan hệ:", items: [
+                        { text: "Tính bảo mật và an toàn yêu cầu ngăn chặn truy xuất trái phép và hỗ trợ khôi phục khi sự cố.", ans: true },
+                        { text: "Một bảng có thể có nhiều khoá ứng viên, nhưng thường chọn khoá ít trường nhất làm khoá chính.", ans: true },
+                        { text: "Trường diem có thể ràng buộc là số không âm và <= 10.", ans: true },
+                        { text: "Hệ QTCSDL không bao giờ cần kiểm soát quyền truy cập.", ans: false }
+                    ]},
+                    { q: "Về SQL và an toàn dữ liệu:", items: [
+                        { text: "VARCHAR(n) là kiểu xâu kí tự có độ dài thay đổi, tối đa n kí tự.", ans: true },
+                        { text: "SELECT AVG(tb) FROM diemtoan_11A; tính điểm trung bình cộng cột tb.", ans: true },
+                        { text: "Chính sách an toàn dữ liệu chỉ cần quan tâm phần cứng, không cần quy định trách nhiệm người vận hành.", ans: false },
+                        { text: "Dữ liệu cần được sao lưu định kì để có bản sao lưu gần nhất khi sự cố xảy ra.", ans: true }
+                    ]}
+                ],
+                part3: [
+                    { q: "Tổng số lượng học sinh được thống kê trong Bảng 10.3 (8 + 16 + 16 + 0) là bao nhiêu?", ans: "40" },
+                    { q: "Theo SGK, Windows 7 được phát hành vào năm nào?", ans: "2009" },
+                    { q: "Số lượng bảng trong CSDL âm nhạc ở Hình 13.1 (Nhạc sĩ, Ca sĩ, Bản nhạc, Bản thu âm) là bao nhiêu?", ans: "4" },
+                    { q: "Giá trị thập phân của số nhị phân 111 (trong ví dụ Bài 4) là bao nhiêu?", ans: "7" }
+                ]
+            }
+        ];
 
-  <!-- ==================== MOBILE DRAWER (QUESTION PALETTE) ==================== -->
-  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
-    <div onclick="toggleDrawer(false)" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
-    <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 shadow-2xl flex flex-col">
-      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 class="font-bold text-base">Bảng điều hướng câu hỏi</h3>
-        <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="p-4 overflow-y-auto flex-1 space-y-4">
-        <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
-          <button data-pfilter="all" onclick="setPaletteFilter('all')" class="pfilter-btn flex-1 py-1.5 rounded-lg transition">Tất cả</button>
-          <button data-pfilter="unanswered" onclick="setPaletteFilter('unanswered')" class="pfilter-btn flex-1 py-1.5 rounded-lg transition">Chưa làm</button>
-          <button data-pfilter="flagged" onclick="setPaletteFilter('flagged')" class="pfilter-btn flex-1 py-1.5 rounded-lg transition">Đánh dấu</button>
-        </div>
-        <div id="mobile-palette-groups" class="space-y-4"></div>
-      </div>
-      <div class="p-4 border-t border-slate-200 dark:border-slate-800">
-        <button onclick="toggleDrawer(false); openSubmitModal();" class="w-full py-3 rounded-xl font-bold text-sm bg-brand-600 text-white shadow-sm">
-          Nộp bài & Chấm điểm
-        </button>
-      </div>
-    </div>
-  </div>
+        // ==========================================
+        // QUẢN LÝ TRẠNG THÁI & LOCALSTORAGE
+        // ==========================================
+        const STORAGE_KEY = 'tinhoc11_quiz_state_v1';
+        const DEFAULT_TIME = 45 * 60; // 45 phút
 
-  <!-- ==================== VIEW 3: RESULTS & REVIEW SCREEN ==================== -->
-  <section id="view-review" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8">
-    <!-- Score Summary Card -->
-    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 mb-8">
-      <div class="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-        <!-- Circular Score Progress -->
-        <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
-          <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="10" fill="none" class="text-slate-100 dark:text-slate-800" />
-            <circle id="score-ring" cx="60" cy="60" r="52" stroke="currentColor" stroke-width="10" fill="none" stroke-linecap="round"
-              stroke-dasharray="326.72" stroke-dashoffset="326.72" class="text-brand-600 dark:text-brand-500 transition-all duration-700" />
-          </svg>
-          <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <span id="res-total-score" class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">0.0</span>
-            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">trên 10 điểm</span>
-          </div>
-        </div>
+        let state = {
+            view: 'home', // 'home' | 'quiz'
+            examId: 1,
+            mode: 'practice', // 'practice' (xem đáp án ngay) | 'exam' (thi 45p)
+            submitted: false,
+            timeLeft: DEFAULT_TIME,
+            answers: {
+                // examId: { p1: {0: 1}, p2: {0: {0: true}}, p3: {0: "19"} }
+            },
+            bestScores: {
+                // examId: score
+            }
+        };
 
-        <!-- Score Details -->
-        <div class="flex-1 w-full text-center md:text-left">
-          <div id="res-exam-name" class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400"></div>
-          <h2 id="res-verdict" class="text-2xl font-extrabold mt-1 text-slate-900 dark:text-white">Hoàn thành bài thi!</h2>
-          <p id="res-time-spent" class="text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+        let timerInterval = null;
 
-          <div class="grid grid-cols-3 gap-3 mt-5">
-            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
-              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Phần I (4 chọn)</div>
-              <div id="res-p1-score" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">0.00</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
-              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Phần II (Đúng/Sai)</div>
-              <div id="res-p2-score" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">0.00</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
-              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Phần III (Ngắn)</div>
-              <div id="res-p3-score" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">0.00</div>
-            </div>
-          </div>
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                }
+            } catch (e) {
+                console.error("Không thể tải localStorage:", e);
+            }
+        }
 
-          <div class="flex flex-wrap justify-center md:justify-start gap-3 mt-6">
-            <button onclick="retakeCurrentExam()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition">
-              Thi lại đề này
-            </button>
-            <button onclick="goHome()" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-              Quay về chọn đề
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error("Không thể lưu localStorage:", e);
+            }
+        }
 
-    <!-- Review Filter Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Chi tiết bài làm & Lời giải</h3>
-      <div class="inline-flex flex-wrap p-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
-        <button data-rfilter="all" onclick="setReviewFilter('all')" class="rfilter-btn px-3 py-1.5 rounded-xl transition">Tất cả</button>
-        <button data-rfilter="wrong" onclick="setReviewFilter('wrong')" class="rfilter-btn px-3 py-1.5 rounded-xl transition">Chỉ câu sai</button>
-        <button data-rfilter="unanswered" onclick="setReviewFilter('unanswered')" class="rfilter-btn px-3 py-1.5 rounded-xl transition">Chưa làm</button>
-        <button data-rfilter="flagged" onclick="setReviewFilter('flagged')" class="rfilter-btn px-3 py-1.5 rounded-xl transition">Đã đánh dấu</button>
-      </div>
-    </div>
+        function getExamAnswers(examId) {
+            if (!state.answers[examId]) {
+                state.answers[examId] = { p1: {}, p2: {}, p3: {} };
+            }
+            return state.answers[examId];
+        }
 
-    <!-- Review List -->
-    <div id="review-list" class="space-y-4"></div>
-  </section>
+        // ==========================================
+        // MODAL TIỆN ÍCH (THAY THẾ ALERT/CONFIRM)
+        // ==========================================
+        function showModal(title, message, onConfirm, confirmText = "Xác nhận", cancelText = "Hủy") {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const btnConfirm = document.getElementById('modal-confirm');
+            const btnCancel = document.getElementById('modal-cancel');
 
-  <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
-  <div id="submit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div onclick="closeSubmitModal()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
-    <div class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
-      <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Xác nhận nộp bài?</h3>
-      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Hãy kiểm tra nhanh tiến độ trước khi chấm điểm:</p>
-      <div id="submit-stats" class="mt-4 space-y-2 text-sm"></div>
-      <div class="mt-6 flex items-center justify-end gap-3">
-        <button onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Làm tiếp</button>
-        <button onclick="submitExam()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition">Nộp bài ngay</button>
-      </div>
-    </div>
-  </div>
+            btnConfirm.textContent = confirmText;
+            btnCancel.textContent = cancelText;
+            btnCancel.style.display = cancelText ? 'inline-flex' : 'none';
 
-  <!-- ==================== JAVASCRIPT ==================== -->
-  <script>
-    /* =====================================================================
-       1. DỮ LIỆU ĐỀ THI TÁCH RIÊNG (EXAMS_DATA) - LỚP 11 (2026-2027)
-       ===================================================================== */
-    const EXAMS_DATA = [
-      {
-        id: 'vatly11-de8',
-        subject: 'vatly',
-        subjectName: 'Vật lý 11',
-        title: 'Đề ôn tập cuối HK1 — Đề số 8',
-        durationMinutes: 45,
-        description: 'Dao động điều hòa, sóng cơ, sóng điện từ, giao thoa và sóng dừng.',
-        part1: [
-          {
-            q: 'Hình đồ thị li độ – thời gian của hai vật dao động điều hòa cùng tần số: đường (1) nét liền bắt đầu từ biên dương, đường (2) nét đứt bắt đầu từ VTCB đi theo chiều dương. Phát biểu nào sau đây đúng?',
-            options: [
-              'Dao động (1) sớm pha $\\pi/2$ so với dao động (2).',
-              'Dao động (2) sớm pha $\\pi/2$ so với dao động (1) vì đường (2) đạt cực đại sau đường (1).',
-              'Hai dao động ngược pha vì khi vật (1) ở biên dương thì vật (2) ở vị trí cân bằng.',
-              'Hai dao động cùng pha vì có cùng chu kì.'
-            ],
-            answer: 0,
-            explain: 'Tại $t=0$, vật (1) ở biên dương (pha $0$), vật (2) qua VTCB theo chiều dương (pha $-\\pi/2$). Vật (1) đạt cực đại trước vật (2) một khoảng $T/4$ nên sớm pha $\\pi/2$.'
-          },
-          {
-            q: 'Khi nói về các đại lượng đặc trưng của dao động điều hòa, phát biểu nào sau đây <strong>sai</strong>?',
-            options: [
-              'Tần số góc $\\omega$ cho biết tốc độ biến thiên của pha dao động, có đơn vị rad/s.',
-              'Pha dao động $(\\omega t + \\varphi)$ cho biết vị trí và chiều chuyển động của vật tại thời điểm $t$.',
-              'Hai dao động cùng tần số có độ lệch pha bằng $2k\\pi$ thì dao động cùng pha.',
-              'Chu kì dao động là khoảng thời gian ngắn nhất để vật trở lại vị trí cũ.'
-            ],
-            answer: 3,
-            explain: 'Chu kì là khoảng thời gian ngắn nhất để vật trở lại <strong>trạng thái cũ</strong> (cùng vị trí và cùng chiều chuyển động), không chỉ là vị trí cũ.'
-          },
-          {
-            q: 'Trong dao động điều hòa của một vật, vectơ gia tốc của vật:',
-            options: [
-              'luôn cùng chiều với vectơ vận tốc.',
-              'luôn hướng về vị trí cân bằng và có độ lớn tỉ lệ với độ lớn của li độ.',
-              'đổi chiều khi vật tới vị trí biên.',
-              'có độ lớn cực đại khi vật đi qua vị trí cân bằng.'
-            ],
-            answer: 1,
-            explain: 'Vì $a = -\\omega^2 x$ nên gia tốc luôn ngược dấu với li độ (hướng về VTCB) và có độ lớn tỉ lệ với $|x|$.'
-          },
-          {
-            q: 'Một con lắc có tần số dao động riêng $3\\text{ Hz}$ chịu tác dụng của ngoại lực cưỡng bức tuần hoàn có biên độ không đổi. Cho tần số của ngoại lực tăng dần từ $1\\text{ Hz}$ đến $5\\text{ Hz}$. Biên độ dao động cưỡng bức của con lắc:',
-            options: [
-              'tăng liên tục.',
-              'giảm liên tục.',
-              'tăng rồi giảm.',
-              'không đổi vì biên độ ngoại lực không đổi.'
-            ],
-            answer: 2,
-            explain: 'Biên độ đạt cực đại khi cộng hưởng tại $f = 3\\text{ Hz}$ nên tăng từ $1 \\to 3\\text{ Hz}$ rồi giảm từ $3 \\to 5\\text{ Hz}$.'
-          },
-          {
-            q: 'Một sóng ngang truyền theo chiều dương của trục $Ox$. $P$ là một đỉnh sóng, $Q$ là một đáy sóng; $M$ nằm ở sườn sau đỉnh sóng $P$, $N$ nằm ở sườn trước đỉnh sóng $P$. Tại thời điểm này, phát biểu nào đúng?',
-            options: [
-              'Phần tử tại $M$ đang đi lên.',
-              'Phần tử tại $P$ đang có tốc độ cực đại.',
-              'Phần tử tại $N$ đang đi lên.',
-              'Phần tử tại $M$ và phần tử tại $N$ dao động cùng pha.'
-            ],
-            answer: 2,
-            explain: 'Sóng truyền theo chiều dương nên phần tử ở sườn phía trước đỉnh sóng ($N$) sắp được nâng lên (đang đi lên), phần tử $M$ đang đi xuống.'
-          },
-          {
-            q: 'Hiện tượng nào sau đây là bằng chứng cho thấy ánh sáng có tính chất sóng?',
-            options: [
-              'Ánh sáng truyền thẳng trong môi trường trong suốt và đồng tính.',
-              'Ánh sáng từ hai khe hẹp được chiếu bởi cùng một nguồn chồng lên nhau, tạo thành các vạch sáng, tối xen kẽ trên màn.',
-              'Phía sau vật chắn sáng có vùng bóng tối.',
-              'Ánh sáng Mặt Trời làm nóng các vật được chiếu sáng.'
-            ],
-            answer: 1,
-            explain: 'Giao thoa (tạo vạch sáng, tối xen kẽ) là hiện tượng đặc trưng riêng của sóng.'
-          },
-          {
-            q: 'Khi sóng âm (sóng dọc) truyền trong không khí, phát biểu nào sau đây đúng?',
-            options: [
-              'Khoảng cách giữa một vùng nén và vùng dãn liền kề bằng một bước sóng.',
-              'Trong không khí hình thành các vùng nén và vùng dãn xen kẽ; khoảng cách giữa hai vùng nén liên tiếp bằng một bước sóng.',
-              'Các phần tử không khí di chuyển theo sóng từ nguồn âm đến tai người nghe.',
-              'Các phần tử không khí dao động theo phương vuông góc với phương truyền sóng.'
-            ],
-            answer: 1,
-            explain: 'Sóng dọc tạo các vùng nén và vùng dãn xen kẽ; khoảng cách giữa hai vùng nén liên tiếp bằng $\\lambda$.'
-          },
-          {
-            q: 'Khi một chùm sáng đơn sắc (sóng điện từ) truyền từ chân không vào thủy tinh thì:',
-            options: [
-              'tần số giảm, tốc độ giảm.',
-              'tần số không đổi, tốc độ tăng và bước sóng tăng.',
-              'tần số không đổi, tốc độ giảm và bước sóng giảm.',
-              'bước sóng không đổi, tần số giảm.'
-            ],
-            answer: 2,
-            explain: 'Tần số $f$ do nguồn quyết định nên không đổi; tốc độ $v$ giảm khi vào thủy tinh nên $\\lambda = v/f$ giảm.'
-          },
-          {
-            q: 'Các bức xạ điện từ có bước sóng trong chân không cỡ $10^{-10}\\text{ m}$; $10^{-7}\\text{ m}$; $10^{-5}\\text{ m}$ và $1\\text{ m}$ lần lượt thuộc các vùng:',
-            options: [
-              'tia X; tia tử ngoại; tia hồng ngoại; sóng vô tuyến.',
-              'tia tử ngoại; tia X; tia hồng ngoại; sóng vô tuyến.',
-              'tia X; ánh sáng nhìn thấy; tia tử ngoại; sóng vô tuyến.',
-              'tia gamma; tia tử ngoại; ánh sáng nhìn thấy; tia hồng ngoại.'
-            ],
-            answer: 0,
-            explain: 'Tia X cỡ $10^{-10}\\text{ m}$, tử ngoại cỡ $10^{-7}\\text{ m}$, hồng ngoại cỡ $10^{-5}\\text{ m}$, sóng vô tuyến cỡ $1\\text{ m}$.'
-          },
-          {
-            q: 'Trong thí nghiệm giao thoa sóng ở mặt nước với hai nguồn kết hợp dao động cùng pha, nếu tăng tần số dao động của hai nguồn (tốc độ truyền sóng không đổi) thì:',
-            options: [
-              'các vân cực đại trở thành vân cực tiểu và ngược lại.',
-              'đường trung trực của đoạn nối hai nguồn trở thành vân cực tiểu.',
-              'hệ vân giao thoa không thay đổi.',
-              'các vân cực đại nằm sít nhau hơn và số vân cực đại tăng lên.'
-            ],
-            answer: 3,
-            explain: '$f$ tăng $\\Rightarrow \\lambda = v/f$ giảm. Hai cực đại liên tiếp cách nhau $\\lambda/2$ nên các vân sít nhau hơn và số vân cực đại tăng lên.'
-          },
-          {
-            q: 'Trong thí nghiệm Young về giao thoa ánh sáng, người ta đồng thời tăng khoảng cách giữa hai khe lên 2 lần, tăng khoảng cách từ mặt phẳng chứa hai khe đến màn lên 2 lần và thay ánh sáng đỏ bằng ánh sáng tím. Khoảng vân trên màn sẽ:',
-            options: ['tăng lên.', 'không đổi.', 'giảm đi.', 'tăng lên 4 lần.'],
-            answer: 2,
-            explain: '$i = \\frac{\\lambda D}{a}$. Tỉ số $D/a$ không đổi nhưng $\\lambda_{\\text{tím}} < \\lambda_{\\text{đỏ}}$ nên khoảng vân $i$ giảm.'
-          },
-          {
-            q: 'Khi có sóng dừng ổn định trên một sợi dây đàn hồi, phát biểu nào sau đây <strong>sai</strong>?',
-            options: [
-              'Khoảng thời gian giữa hai lần liên tiếp sợi dây duỗi thẳng bằng một chu kì sóng.',
-              'Các phần tử dây nằm giữa hai nút liền kề dao động cùng pha với nhau.',
-              'Khoảng cách giữa một nút và một bụng liền kề bằng một phần tư bước sóng.',
-              'Các phần tử tại bụng sóng dao động với biên độ lớn nhất.'
-            ],
-            answer: 0,
-            explain: 'Trong 1 chu kì, sợi dây duỗi thẳng 2 lần nên khoảng thời gian giữa hai lần liên tiếp là $T/2$.'
-          }
-        ],
-        part2: [
-          {
-            q: 'Một con lắc lò xo nằm ngang dao động điều hòa; bỏ qua mọi ma sát, chọn gốc thế năng tại vị trí cân bằng.',
-            items: [
-              { text: 'Dao động của con lắc là dao động tự do, có tần số chỉ phụ thuộc vào đặc tính của hệ.', answer: true, explain: 'Đúng. Không có ngoại lực tuần hoàn và ma sát nên dao động tự do với tần số riêng.' },
-              { text: 'Động năng và thế năng của con lắc biến thiên tuần hoàn với tần số gấp đôi tần số dao động.', answer: true, explain: 'Đúng. Động năng và thế năng biến thiên với chu kì $T/2$, tần số $2f$.' },
-              { text: 'Nếu kích thích để biên độ dao động tăng lên 2 lần thì chu kì dao động cũng tăng lên 2 lần.', answer: false, explain: 'Sai. Chu kì dao động điều hòa không phụ thuộc vào biên độ.' },
-              { text: 'Khi vật đi từ vị trí cân bằng ra vị trí biên, động năng giảm và cơ năng của con lắc cũng giảm theo.', answer: false, explain: 'Sai. Bỏ qua ma sát nên cơ năng luôn được bảo toàn.' }
-            ]
-          },
-          {
-            q: 'Sóng dừng ổn định trên sợi dây $AB$ hai đầu cố định có 4 bó sóng. $M$ ở bụng bó 1, $N$ ở bó 2 (giữa nút và bụng), $P$ ở bụng bó 3.',
-            items: [
-              { text: 'Phần tử tại $M$ và phần tử tại $P$ dao động ngược pha nhau.', answer: false, explain: 'Sai. $M$ ở bó 1, $P$ ở bó 3 (cách nhau 2 nút) nên dao động cùng pha.' },
-              { text: 'Phần tử tại $M$ và phần tử tại $N$ dao động ngược pha nhau.', answer: true, explain: 'Đúng. Hai bó liền kề dao động ngược pha nhau.' },
-              { text: 'Phần tử tại $N$ dao động với biên độ nhỏ hơn biên độ của phần tử tại $M$.', answer: true, explain: 'Đúng. $M$ ở bụng sóng có biên độ lớn nhất.' },
-              { text: 'Nếu tăng tần số của nguồn lên gấp đôi (tốc độ truyền sóng không đổi) thì trên dây vẫn có sóng dừng và số nút sóng tăng gấp đôi.', answer: false, explain: 'Sai. Số bó tăng từ 4 lên 8, nên số nút tăng từ 5 lên 9 (không phải gấp đôi).' }
-            ]
-          }
-        ],
-        part3: [
-          {
-            q: 'Một vật dao động điều hòa với phương trình $x = 6\\cos\\left(\\pi t - \\frac{\\pi}{3}\\right)$ (cm), $t$ tính bằng s. Kể từ $t = 0$, thời điểm đầu tiên vật đi qua vị trí $x = -3\\text{ cm}$ theo chiều dương là bao nhiêu giây? <em>(Làm tròn đến chữ số hàng phần trăm)</em>',
-            answer: '1.67',
-            explain: 'Pha ban đầu $-\\pi/3$. Vị trí $x=-A/2$ theo chiều dương ứng pha $4\\pi/3$. Góc quét $\\Delta\\varphi = 5\\pi/3 \\Rightarrow t = \\frac{5\\pi/3}{\\pi} = \\frac{5}{3} \\approx 1{,}67\\text{ s}$.'
-          },
-          {
-            q: 'Một nguồn âm điểm phát âm đẳng hướng; bỏ qua hấp thụ âm. Hai điểm $A, B$ nằm trên cùng một tia từ nguồn, $B$ xa nguồn hơn $A$ đoạn $30\\text{ m}$. Cường độ âm tại $B$ bằng $1/4$ cường độ âm tại $A$. Khoảng cách từ nguồn đến $A$ là bao nhiêu mét?',
-            answer: '30',
-            explain: '$I = \\frac{P}{4\\pi r^2} \\Rightarrow \\frac{I_A}{I_B} = \\left(\\frac{r_B}{r_A}\\right)^2 = 4 \\Rightarrow r_B = 2r_A$. Với $r_B = r_A + 30 \\Rightarrow r_A = 30\\text{ m}$.'
-          },
-          {
-            q: 'Một sóng cơ tần số $50\\text{ Hz}$ truyền trên dây đàn hồi dài. Hai điểm gần nhau nhất dao động ngược pha cách nhau $15\\text{ cm}$. Tốc độ truyền sóng trên dây là bao nhiêu m/s?',
-            answer: '15',
-            explain: 'Hai điểm gần nhất ngược pha cách nhau $\\lambda/2 = 15\\text{ cm} \\Rightarrow \\lambda = 0{,}3\\text{ m} \\Rightarrow v = \\lambda f = 0{,}3 \\times 50 = 15\\text{ m/s}$.'
-          },
-          {
-            q: 'Thực hành đo tốc độ truyền âm bằng âm thoa $f = 512\\text{ Hz}$: các vị trí pit-tông nghe âm to nhất là $L_1 = 16{,}5\\text{ cm}$, $L_2 = 50{,}0\\text{ cm}$, $L_3 = 83{,}5\\text{ cm}$. Tốc độ truyền âm đo được là bao nhiêu m/s? <em>(Làm tròn đến chữ số hàng đơn vị)</em>',
-            answer: '343',
-            explain: '$\\lambda/2 = L_2 - L_1 = 33{,}5\\text{ cm} \\Rightarrow \\lambda = 0{,}67\\text{ m} \\Rightarrow v = 0{,}67 \\times 512 \\approx 343\\text{ m/s}$.'
-          }
-        ]
-      },
-      {
-        id: 'vatly11-de9',
-        subject: 'vatly',
-        subjectName: 'Vật lý 11',
-        title: 'Đề ôn tập cuối HK1 — Đề số 9',
-        durationMinutes: 45,
-        description: 'Đồ thị dao động, cộng hưởng, phản xạ sóng âm, giao thoa và sóng dừng.',
-        part1: [
-          {
-            q: 'Trên đồ thị li độ – thời gian của một vật dao động điều hòa, điểm nào biểu diễn trạng thái vật có li độ âm và đang chuyển động theo chiều dương?',
-            options: ['Điểm M (li độ dương, đi xuống).', 'Điểm N (li độ âm, đi xuống).', 'Điểm P (li độ âm, đi lên).', 'Điểm Q (li độ dương, đi lên).'],
-            answer: 2,
-            explain: 'Li độ âm nằm dưới trục $t$, đang chuyển động theo chiều dương tức đồ thị đang đi lên $\\Rightarrow$ điểm P.'
-          },
-          {
-            q: 'Hai vật dao động điều hòa cùng tần số. Khi vật 1 ở biên dương thì vật 2 đi qua vị trí cân bằng theo chiều âm. Kết luận nào đúng?',
-            options: [
-              'Dao động của vật 2 sớm pha $\\pi/2$ so với dao động của vật 1.',
-              'Dao động của vật 1 sớm pha $\\pi/2$ so với dao động của vật 2.',
-              'Hai dao động ngược pha.',
-              'Hai dao động cùng pha.'
-            ],
-            answer: 0,
-            explain: 'Vật 1 ở biên dương (pha $0$), vật 2 qua VTCB theo chiều âm (pha $+\\pi/2$) $\\Rightarrow$ vật 2 sớm pha $\\pi/2$.'
-          },
-          {
-            q: 'Trong dao động điều hòa, gia tốc của vật biến thiên điều hòa:',
-            options: ['cùng pha với li độ.', 'ngược pha với li độ.', 'sớm pha $\\pi/2$ so với li độ.', 'trễ pha $\\pi/2$ so với li độ.'],
-            answer: 1,
-            explain: '$a = -\\omega^2 x$ nên gia tốc luôn ngược pha với li độ.'
-          },
-          {
-            q: 'Trường hợp nào sau đây là ứng dụng có lợi của hiện tượng cộng hưởng?',
-            options: [
-              'Hộp đàn ghi-ta làm cho âm do dây đàn phát ra to hơn.',
-              'Bệ máy bị rung mạnh khi động cơ chạy ở một tốc độ nhất định.',
-              'Khung xe máy rung mạnh khi xe chạy ở một tốc độ nhất định.',
-              'Cây cầu dao động mạnh khi có gió thổi theo từng đợt đúng nhịp.'
-            ],
-            answer: 0,
-            explain: 'Hộp đàn ghi-ta cộng hưởng với dây đàn để khuếch đại âm là ứng dụng có lợi.'
-          },
-          {
-            q: 'Khi nói về sóng cơ, phát biểu nào sau đây <strong>sai</strong>?',
-            options: [
-              'Bước sóng là quãng đường sóng truyền được trong một chu kì.',
-              'Tần số của sóng bằng tần số dao động của các phần tử môi trường có sóng truyền qua.',
-              'Biên độ sóng tại một điểm là biên độ dao động của phần tử môi trường tại điểm đó.',
-              'Tốc độ truyền sóng bằng tốc độ dao động của các phần tử môi trường.'
-            ],
-            answer: 3,
-            explain: 'Tốc độ truyền sóng do môi trường quyết định, khác với tốc độ dao động của phần tử thay đổi từ $0$ đến $v_{\\max}$.'
-          },
-          {
-            q: 'Một người đứng trong hang động hét to và sau đó nghe được tiếng vọng lại của chính mình. Hiện tượng này được giải thích dựa trên:',
-            options: ['sự giao thoa của sóng âm.', 'sóng dừng của sóng âm.', 'sự phản xạ của sóng âm.', 'sự truyền thẳng của ánh sáng.'],
-            answer: 2,
-            explain: 'Sóng âm gặp vách hang bị phản xạ trở lại tai người tạo tiếng vọng.'
-          },
-          {
-            q: 'Khi nói về sóng cơ, phát biểu nào sau đây đúng?',
-            options: [
-              'Sóng ngang truyền được trong chân không.',
-              'Sóng dọc truyền được trong chân không.',
-              'Cả sóng dọc và sóng ngang đều không truyền được trong chân không.',
-              'Sóng cơ truyền trong chất rắn luôn là sóng dọc.'
-            ],
-            answer: 2,
-            explain: 'Sóng cơ cần môi trường vật chất để truyền đi nên không truyền được trong chân không.'
-          },
-          {
-            q: 'Trong chân không, sóng điện từ đài FM có tần số $100\\text{ MHz}$ và sóng wifi có tần số $2{,}4\\text{ GHz}$. So với sóng wifi thì sóng FM:',
-            options: [
-              'truyền nhanh hơn 24 lần.',
-              'truyền chậm hơn 24 lần.',
-              'có bước sóng nhỏ hơn 24 lần và truyền với cùng tốc độ.',
-              'có bước sóng lớn hơn 24 lần và truyền với cùng tốc độ.'
-            ],
-            answer: 3,
-            explain: 'Trong chân không mọi sóng điện từ có tốc độ $c$. $\\frac{\\lambda_{FM}}{\\lambda_{wifi}} = \\frac{2400}{100} = 24$.'
-          },
-          {
-            q: 'Bức xạ điện từ nào sau đây có bước sóng trong chân không gần với kích thước nguyên tử (cỡ $10^{-10}\\text{ m}$) nhất?',
-            options: ['Tia tử ngoại.', 'Tia hồng ngoại.', 'Tia X.', 'Sóng vi ba.'],
-            answer: 2,
-            explain: 'Tia X có bước sóng từ $10^{-11}\\text{ m}$ đến $10^{-8}\\text{ m}$, chứa cỡ $10^{-10}\\text{ m}$.'
-          },
-          {
-            q: 'Trong thí nghiệm giao thoa sóng ở mặt nước với hai nguồn kết hợp cùng pha, bước sóng $\\lambda$. Điểm $M$ thuộc vân cực tiểu gần đường trung trực nhất có hiệu khoảng cách đến hai nguồn bằng:',
-            options: ['$\\lambda/2$', '$\\lambda/4$', '$\\lambda$', '$3\\lambda/2$'],
-            answer: 0,
-            explain: 'Cực tiểu gần trung trực nhất ứng với $k = 0 \\Rightarrow |d_2 - d_1| = \\lambda/2$.'
-          },
-          {
-            q: 'Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc, nếu dịch màn quan sát ra xa mặt phẳng chứa hai khe thì:',
-            options: [
-              'khoảng vân tăng, vị trí vân sáng trung tâm không đổi.',
-              'khoảng vân giảm, vị trí vân sáng trung tâm không đổi.',
-              'khoảng vân không đổi, vân sáng trung tâm dịch chuyển.',
-              'các vân sáng trở thành vân tối.'
-            ],
-            answer: 0,
-            explain: '$i = \\frac{\\lambda D}{a}$, tăng $D$ thì $i$ tăng; vân trung tâm luôn ở vị trí hiệu đường đi bằng 0.'
-          },
-          {
-            q: 'Trên một sợi dây có sóng dừng ổn định với đầu $A$ cố định và đầu $B$ tự do. Phát biểu nào sau đây đúng?',
-            options: [
-              'Đầu $B$ luôn là một nút sóng.',
-              'Chiều dài sợi dây bằng một số lẻ lần một phần tư bước sóng.',
-              'Chiều dài sợi dây bằng một số nguyên lần nửa bước sóng.',
-              'Số nút sóng trên dây luôn lớn hơn số bụng sóng một đơn vị.'
-            ],
-            answer: 1,
-            explain: 'Điều kiện sóng dừng một đầu cố định, một đầu tự do: $l = (2k+1)\\frac{\\lambda}{4}$.'
-          }
-        ],
-        part2: [
-          {
-            q: 'Một vật dao động điều hòa với phương trình $x = A\\cos(\\omega t + \\varphi)$ có thể coi là hình chiếu của một chất điểm chuyển động tròn đều lên đường kính quỹ đạo.',
-            items: [
-              { text: 'Tốc độ góc của chất điểm chuyển động tròn đều bằng tần số $f$ của dao động.', answer: false, explain: 'Sai. Tốc độ góc bằng tần số góc $\\omega = 2\\pi f$.' },
-              { text: 'Bán kính quỹ đạo tròn bằng biên độ $A$ của dao động.', answer: true, explain: 'Đúng. Hình chiếu chạy từ $-R$ đến $+R$ nên $A = R$.' },
-              { text: 'Khi vật ở vị trí biên, gia tốc của vật bằng 0 và thế năng của vật cực đại.', answer: false, explain: 'Sai. Ở biên thế năng cực đại và $|a| = \\omega^2 A$ cũng cực đại.' },
-              { text: 'Khi vật đi qua vị trí cân bằng, tốc độ của vật bằng tốc độ dài của chất điểm chuyển động tròn đều.', answer: true, explain: 'Đúng. $v_{\\max} = \\omega A$.' }
-            ]
-          },
-          {
-            q: 'Trên một sợi dây đàn hồi có hai đầu cố định đang có sóng dừng ổn định với tần số $f$, tốc độ truyền sóng là $v$.',
-            items: [
-              { text: 'Sóng dừng trên dây là kết quả giao thoa giữa sóng tới và sóng phản xạ truyền ngược chiều nhau.', answer: true, explain: 'Đúng.' },
-              { text: 'Hai phần tử dây nằm đối xứng nhau qua một nút sóng luôn dao động cùng pha.', answer: false, explain: 'Sai. Hai phần tử ở hai bên một nút thuộc hai bó liền kề nên ngược pha.' },
-              { text: 'Khoảng cách giữa hai bụng sóng liền kề bằng nửa bước sóng.', answer: true, explain: 'Đúng. Bằng $\\lambda/2$.' },
-              { text: 'Nếu tăng lực căng dây để tốc độ truyền sóng tăng lên, giữ nguyên tần số $f$ thì (khi vẫn có sóng dừng) số bụng sóng trên dây giảm đi.', answer: true, explain: 'Đúng. $k = \\frac{2lf}{v}$, $v$ tăng thì $k$ giảm.' }
-            ]
-          }
-        ],
-        part3: [
-          {
-            q: 'Một vật dao động điều hòa với phương trình $x = 10\\cos\\left(2\\pi t + \\frac{\\pi}{6}\\right)$ (cm), $t$ tính bằng s. Tốc độ trung bình của vật từ $t = 0$ đến khi qua vị trí cân bằng lần đầu tiên là bao nhiêu cm/s? <em>(Làm tròn đến chữ số hàng phần chục)</em>',
-            answer: '52.0',
-            explain: 'Tại $t=0$: $x_0 = 5\\sqrt{3}\\text{ cm}$, đi về VTCB. Góc quét $\\Delta\\varphi = \\frac{\\pi}{2} - \\frac{\\pi}{6} = \\frac{\\pi}{3} \\Rightarrow t = 1/6\\text{ s}$. $v_{tb} = \\frac{5\\sqrt{3}}{1/6} \\approx 52{,}0\\text{ cm/s}$.'
-          },
-          {
-            q: 'Một loa nhỏ được coi là nguồn âm điểm, phát âm đẳng hướng. Tại điểm cách loa $2\\text{ m}$ đo được cường độ âm là $0{,}25\\text{ W/m}^2$. Công suất phát âm của loa là bao nhiêu W? <em>(Làm tròn đến hàng phần chục)</em>',
-            answer: '12.6',
-            explain: '$P = I \\cdot 4\\pi r^2 = 0{,}25 \\times 4\\pi \\times 2^2 = 4\\pi \\approx 12{,}6\\text{ W}$.'
-          },
-          {
-            q: 'Một người ngồi trên thuyền neo đậu thấy thuyền nhô lên cao 7 lần trong $15\\text{ s}$ và đo được khoảng cách giữa 5 đỉnh sóng liên tiếp là $12\\text{ m}$. Tốc độ truyền sóng trên mặt nước là bao nhiêu m/s?',
-            answer: '1.2',
-            explain: '7 lần nhô lên là $6T = 15\\text{ s} \\Rightarrow T = 2{,}5\\text{ s}$; 5 đỉnh liên tiếp là $4\\lambda = 12\\text{ m} \\Rightarrow \\lambda = 3\\text{ m}$; $v = \\lambda/T = 1{,}2\\text{ m/s}$.'
-          },
-          {
-            q: 'Tạo sóng dừng trên sợi dây đàn hồi dài $1{,}2\\text{ m}$ có hai đầu cố định: với $f = 20\\text{ Hz}$ có 2 bụng sóng; với $f = 40\\text{ Hz}$ có 4 bụng sóng. Tốc độ truyền sóng trên dây là bao nhiêu m/s?',
-            answer: '24',
-            explain: '$l = k\\frac{v}{2f} \\Rightarrow v = \\frac{2lf}{k} = \\frac{2 \\times 1{,}2 \\times 20}{2} = 24\\text{ m/s}$.'
-          }
-        ]
-      },
-      {
-        id: 'tinhoc11-de1',
-        subject: 'tinhoc',
-        subjectName: 'Tin học 11',
-        title: 'Đề thi Học kì 1 — Đề số 1',
-        durationMinutes: 45,
-        description: 'Hệ điều hành, phần cứng, an toàn thông tin, Cơ sở dữ liệu và SQL.',
-        part1: [
-          {
-            q: 'Dịch vụ nào sau đây cho phép người dùng lưu trữ tệp trực tuyến trên đám mây và đồng bộ dữ liệu giữa nhiều thiết bị?',
-            options: ['Google Drive.', 'Windows Media Player.', 'Unikey.', 'Paint.'],
-            answer: 0,
-            explain: 'Google Drive là dịch vụ lưu trữ đám mây và đồng bộ dữ liệu đa thiết bị.'
-          },
-          {
-            q: 'Hệ điều hành mã nguồn mở phổ biến dành cho thiết bị di động được phát triển chủ yếu bởi Google có tên là gì?',
-            options: ['iOS.', 'Android.', 'Windows Phone.', 'macOS.'],
-            answer: 1,
-            explain: 'Android là hệ điều hành di động mã nguồn mở do Google phát triển.'
-          },
-          {
-            q: 'Quy tắc ứng xử trên mạng khuyến khích người dùng thực hiện điều gì?',
-            options: [
-              'Chia sẻ thông tin giật gân chưa được kiểm chứng.',
-              'Sử dụng ngôn từ công kích cá nhân trên diễn đàn.',
-              'Chia sẻ thông tin có nguồn gốc chính thống, đáng tin cậy và tôn trọng pháp luật.',
-              'Đăng tải công khai thông tin nhạy cảm của người khác.'
-            ],
-            answer: 2,
-            explain: 'Cần chia sẻ thông tin chính thống, đáng tin cậy và tuân thủ pháp luật.'
-          },
-          {
-            q: 'Thiết bị nào sau đây là cổng kết nối phổ biến dùng để truyền cả hình ảnh độ phân giải cao và âm thanh từ máy tính sang màn hình ngoài?',
-            options: ['Cổng RJ45.', 'Cổng HDMI.', 'Cổng PS/2.', 'Khe cắm thẻ nhớ SD.'],
-            answer: 1,
-            explain: 'Cổng HDMI truyền đồng thời cả hình ảnh chất lượng cao và âm thanh.'
-          },
-          {
-            q: 'Trong tài liệu hướng dẫn sử dụng thiết bị số, mục <em>Troubleshooting</em> thường cung cấp nội dung gì?',
-            options: [
-              'Danh sách các phụ kiện đi kèm.',
-              'Hướng dẫn chẩn đoán và khắc phục một số lỗi thường gặp khi vận hành thiết bị.',
-              'Quy định về chế độ bảo hành.',
-              'Sơ đồ mạch điện tử chi tiết.'
-            ],
-            answer: 1,
-            explain: 'Troubleshooting là phần hướng dẫn tìm nguyên nhân và xử lí sự cố thường gặp.'
-          },
-          {
-            q: 'Bộ nhớ nào lưu trữ tạm thời các chương trình và dữ liệu đang chạy để CPU truy xuất nhanh, và sẽ mất dữ liệu khi tắt nguồn?',
-            options: ['ROM.', 'RAM.', 'Đĩa cứng HDD.', 'Thẻ nhớ flash.'],
-            answer: 1,
-            explain: 'RAM là bộ nhớ khả biến, dữ liệu sẽ mất khi ngắt điện.'
-          },
-          {
-            q: 'Khi so sánh hiệu năng của hai bộ vi xử lí (CPU), hai thông số cơ bản thường được quan tâm đầu tiên là gì?',
-            options: [
-              'Kích thước màn hình và độ sáng tối đa.',
-              'Tốc độ xung nhịp (GHz) và số lượng nhân xử lí (Core).',
-              'Dung lượng pin và trọng lượng vỏ máy.',
-              'Số lượng cổng USB và chuẩn Wi-Fi.'
-            ],
-            answer: 1,
-            explain: 'Hai thông số quan trọng hàng đầu của CPU là tốc độ xung nhịp và số nhân.'
-          },
-          {
-            q: 'Một cảm biến máy ảnh kỹ thuật số có thông số 12 Megapixel nghĩa là bức ảnh chụp được có khoảng bao nhiêu điểm ảnh?',
-            options: ['12 nghìn điểm ảnh.', '120 nghìn điểm ảnh.', '1,2 triệu điểm ảnh.', '12 triệu điểm ảnh.'],
-            answer: 3,
-            explain: '1 Megapixel = 1 triệu điểm ảnh $\\Rightarrow$ 12 Megapixel = 12 triệu điểm ảnh.'
-          },
-          {
-            q: 'Điểm khác biệt nổi bật về giao diện của hệ điều hành Windows so với MS-DOS trước đây là gì?',
-            options: [
-              'Chỉ hoạt động bằng cách gõ dòng lệnh văn bản thuần túy.',
-              'Sử dụng giao diện đồ họa người dùng (GUI) trực quan với cửa sổ, biểu tượng và chuột.',
-              'Không hỗ trợ quản lí tệp tin và thư mục.',
-              'Chỉ chạy được trên siêu máy tính.'
-            ],
-            answer: 1,
-            explain: 'Windows nổi bật với giao diện đồ họa (GUI) thân thiện hơn giao diện dòng lệnh CLI của MS-DOS.'
-          },
-          {
-            q: 'Khi thiết kế bảng quản lí điểm học sinh, trường lưu điểm trung bình môn (ví dụ: 7.5; 8.25) nên chọn kiểu dữ liệu nào trong Access?',
-            options: ['Yes/No.', 'Number.', 'Date/Time.', 'AutoNumber.'],
-            answer: 1,
-            explain: 'Điểm số thực dùng để tính toán nên chọn kiểu Number.'
-          },
-          {
-            q: 'Khi thiết kế bảng quản lí nhân sự, trường <code>MaCanBo</code> (ví dụ: "CB001", "CB015") nên chọn kiểu dữ liệu nào?',
-            options: ['Number.', 'Short Text.', 'Currency.', 'Yes/No.'],
-            answer: 1,
-            explain: 'Vì giá trị chứa cả chữ cái và chữ số nên dùng kiểu Short Text.'
-          },
-          {
-            q: 'Cho đoạn mã truy vấn sau. Ngôn ngữ truy vấn có cấu trúc tiêu chuẩn dùng để tạo lập, cập nhật và khai thác CSDL quan hệ là gì?',
-            code: 'SELECT HoTen, DiemTB\nFROM HocSinh\nWHERE DiemTB >= 8.0\nORDER BY DiemTB DESC;',
-            codeLang: 'sql',
-            options: ['HTML.', 'SQL.', 'CSS.', 'Pascal.'],
-            answer: 1,
-            explain: 'SQL (Structured Query Language) là ngôn ngữ truy vấn tiêu chuẩn cho CSDL quan hệ.'
-          }
-        ],
-        part2: [
-          {
-            q: 'Khi tìm hiểu về lịch sử phát triển của hệ điều hành dành cho máy tính cá nhân:',
-            items: [
-              { text: 'Các máy tính thế hệ thứ nhất chưa có hệ điều hành; người lập trình thao tác trực tiếp với phần cứng.', answer: true, explain: 'Đúng.' },
-              { text: 'Hệ điều hành đa nhiệm cho phép máy tính thực hiện đồng thời (luân phiên rất nhanh) nhiều chương trình.', answer: true, explain: 'Đúng.' },
-              { text: 'Sự phát triển của giao diện đồ họa (GUI) giúp người dùng phổ thông dễ dàng thao tác với máy tính hơn.', answer: true, explain: 'Đúng.' },
-              { text: 'Hệ điều hành không có vai trò gì trong việc quản lí bộ nhớ và điều phối thiết bị vào-ra.', answer: false, explain: 'Sai. Quản lí bộ nhớ và thiết bị I/O là chức năng cốt lõi của hệ điều hành.' }
-            ]
-          },
-          {
-            q: 'Khi tìm hiểu về Cơ sở dữ liệu (CSDL) và Hệ quản trị Cơ sở dữ liệu (Hệ QTCSDL):',
-            items: [
-              { text: 'CSDL là tập hợp dữ liệu có liên quan với nhau, được lưu trữ có tổ chức trên máy tính.', answer: true, explain: 'Đúng.' },
-              { text: 'Hệ QTCSDL là phần mềm hỗ trợ tạo lập, lưu trữ, cập nhật và khai thác CSDL.', answer: true, explain: 'Đúng.' },
-              { text: 'Khi sử dụng CSDL tập trung, dữ liệu nhất quán hơn và giảm thiểu tình trạng dư thừa dữ liệu.', answer: true, explain: 'Đúng.' },
-              { text: 'Mọi người dùng khi truy cập vào CSDL của trường học đều tự động có quyền xóa hoặc sửa toàn bộ điểm số.', answer: false, explain: 'Sai. Hệ QTCSDL có cơ chế phân quyền chặt chẽ.' }
-            ]
-          }
-        ],
-        part3: [
-          {
-            q: 'Nếu một bức ảnh có độ phân giải <code>1920 x 1080</code> pixel, tổng số điểm ảnh làm tròn theo đơn vị Megapixel (lấy 1 chữ số thập phân) là bao nhiêu?',
-            answer: '2.1',
-            explain: '$1920 \\times 1080 = 2\\,073\\,600$ điểm ảnh $\\approx 2{,}1\\text{ Megapixel}$.'
-          },
-          {
-            q: 'Phần mềm bảng tính mã nguồn mở trong bộ LibreOffice / OpenOffice có tên là gì?',
-            answer: 'Calc',
-            explain: 'LibreOffice Calc là phần mềm bảng tính mã nguồn mở tương đương Microsoft Excel.'
-          }
-        ]
-      },
-      {
-        id: 'tinhoc11-de2',
-        subject: 'tinhoc',
-        subjectName: 'Tin học 11',
-        title: 'Đề thi Học kì 1 — Đề số 2',
-        durationMinutes: 45,
-        description: 'Kiến trúc CPU, lưu trữ đám mây, Microsoft Access, giấy phép GPL và SQL.',
-        part1: [
-          {
-            q: 'Nền tảng lưu trữ đám mây nào sau đây tích hợp sẵn với tài khoản Microsoft và thường dùng để đồng bộ tệp trên Windows?',
-            options: ['OneDrive.', 'WinRAR.', 'Notepad.', 'Adobe Reader.'],
-            answer: 0,
-            explain: 'OneDrive được Microsoft tích hợp sẵn trên Windows.'
-          },
-          {
-            q: 'Hai hệ điều hành di động phổ biến nhất hiện nay là:',
-            options: ['Windows XP và MS-DOS.', 'Android và iOS.', 'Ubuntu và Fedora.', 'macOS và Solaris.'],
-            answer: 1,
-            explain: 'Android (Google) và iOS (Apple) chiếm thị phần áp đảo trên thiết bị di động.'
-          },
-          {
-            q: 'Trong cấu trúc của CPU, bộ phận nào trực tiếp thực hiện các phép cộng, trừ, nhân, chia và so sánh logic?',
-            options: ['Bộ số học và logic (ALU).', 'Bộ nhớ ngoài (SSD).', 'Card mạng (NIC).', 'Cổng USB.'],
-            answer: 0,
-            explain: 'ALU (Arithmetic Logic Unit) đảm nhiệm tính toán số học và logic.'
-          },
-          {
-            q: 'Thiết bị nào dưới đây là thiết bị vào (Input device) dùng để số hóa văn bản hoặc hình ảnh từ bản in trên giấy đưa vào máy tính?',
-            options: ['Máy in laser.', 'Máy quét (Scanner).', 'Loa ngoài.', 'Máy chiếu.'],
-            answer: 1,
-            explain: 'Máy quét (Scanner) chuyển bản in giấy thành dữ liệu số trong máy tính.'
-          },
-          {
-            q: 'Trong tài liệu hướng dẫn sử dụng thiết bị điện tử, mục <em>Safety Instructions</em> nhằm mục đích gì?',
-            options: [
-              'Hướng dẫn nâng cấp dung lượng ổ cứng.',
-              'Cảnh báo các nguy cơ về điện, nhiệt độ và quy tắc vận hành an toàn.',
-              'Giới thiệu các phần mềm giải trí miễn phí.',
-              'Hướng dẫn khôi phục cài đặt gốc.'
-            ],
-            answer: 1,
-            explain: 'Safety Instructions cung cấp quy tắc và cảnh báo an toàn khi dùng thiết bị.'
-          },
-          {
-            q: 'Khi chỉnh sửa hoặc xuất tệp ảnh kỹ thuật số, đơn vị <code>dpi</code> (dots per inch) dùng để đo thông số nào?',
-            options: [
-              'Dung lượng RAM của máy tính.',
-              'Mật độ điểm ảnh / độ phân giải khi in ấn hoặc quét ảnh.',
-              'Tốc độ truyền tải mạng Wi-Fi.',
-              'Thời lượng sử dụng pin.'
-            ],
-            answer: 1,
-            explain: 'dpi là số chấm/điểm ảnh trên mỗi inch khi in hoặc quét.'
-          },
-          {
-            q: 'Thành phần nào giữ vai trò làm cầu nối giao tiếp trực tiếp giữa phần cứng máy tính với người dùng và các phần mềm ứng dụng?',
-            options: ['Hệ điều hành.', 'Ổ đĩa quang.', 'Cáp mạng LAN.', 'Bộ nguồn máy tính.'],
-            answer: 0,
-            explain: 'Hệ điều hành quản lí phần cứng và cung cấp môi trường chạy ứng dụng.'
-          },
-          {
-            q: 'Hai thông số tốc độ xung nhịp <code>3.2 GHz</code> và <code>8 nhân (8 Cores)</code> là đặc trưng của linh kiện nào?',
-            options: ['Màn hình hiển thị.', 'Bộ xử lí trung tâm (CPU).', 'Bàn phím cơ.', 'Chuột quang không dây.'],
-            answer: 1,
-            explain: 'Xung nhịp (GHz) và số nhân (Cores) là thông số cơ bản của CPU.'
-          },
-          {
-            q: 'Trong Microsoft Access, để trích xuất và lọc dữ liệu từ một hoặc nhiều bảng theo các điều kiện cho trước, người dùng tạo đối tượng nào?',
-            options: ['Query (Mẫu hỏi).', 'Table (Bảng).', 'Macro.', 'Module.'],
-            answer: 0,
-            explain: 'Query dùng để truy vấn, lọc và tổng hợp dữ liệu từ các bảng.'
-          },
-          {
-            q: 'Trong Table Design của Access, việc chọn một trường làm Khóa chính (Primary Key) nhằm đảm bảo điều kiện gì?',
-            options: [
-              'Giá trị của mỗi bản ghi phải là duy nhất và không được để trống (Null).',
-              'Tất cả các bản ghi đều phải nhập cùng một giá trị.',
-              'Trường đó chỉ chứa kí tự đặc biệt.',
-              'Dữ liệu trong trường sẽ tự động bị ẩn đi.'
-            ],
-            answer: 0,
-            explain: 'Khóa chính giúp định danh duy nhất mỗi bản ghi và không được để trống.'
-          },
-          {
-            q: 'Giấy phép công cộng GNU GPL thường được áp dụng cho loại phần mềm nào sau đây?',
-            options: [
-              'Phần mềm thương mại đóng mã nguồn hoàn toàn.',
-              'Phần mềm tự do nguồn mở.',
-              'Phần mềm gián điệp.',
-              'Trình điều khiển phần cứng độc quyền.'
-            ],
-            answer: 1,
-            explain: 'GNU GPL là giấy phép phổ biến của phần mềm tự do nguồn mở.'
-          },
-          {
-            q: 'Câu lệnh nào sau đây thuộc ngôn ngữ truy vấn SQL thường dùng để lấy dữ liệu từ một bảng trong CSDL?',
-            code: '-- Lấy toàn bộ danh sách sách trong thư viện\n______ * FROM Sach WHERE TinhTrang = "Con";',
-            codeLang: 'sql',
-            options: ['SELECT', 'PRINT', 'INPUT', 'DRAW'],
-            answer: 0,
-            explain: 'Câu lệnh SELECT dùng để truy vấn và lấy dữ liệu từ bảng.'
-          }
-        ],
-        part2: [
-          {
-            q: 'Khi tìm hiểu về chức năng của hệ điều hành trên máy tính cá nhân và thiết bị di động:',
-            items: [
-              { text: 'Hệ điều hành quản lí việc cấp phát bộ nhớ RAM và thời gian xử lí của CPU cho các chương trình.', answer: true, explain: 'Đúng.' },
-              { text: 'Hệ điều hành tổ chức lưu trữ và quản lí dữ liệu trên bộ nhớ ngoài thông qua hệ thống tệp và thư mục.', answer: true, explain: 'Đúng.' },
-              { text: 'Người dùng có thể chạy trực tiếp trình duyệt web hay phần mềm soạn thảo mà không cần cài đặt hệ điều hành.', answer: false, explain: 'Sai. Phần mềm ứng dụng cần có hệ điều hành làm nền tảng.' },
-              { text: 'Hệ điều hành cung cấp các cơ chế kiểm soát truy cập (mật khẩu, PIN, vân tay, khuôn mặt).', answer: true, explain: 'Đúng.' }
-            ]
-          },
-          {
-            q: 'Khi tìm hiểu về ưu điểm của Hệ quản trị Cơ sở dữ liệu (Hệ QTCSDL):',
-            items: [
-              { text: 'Hệ QTCSDL hỗ trợ kiểm soát tính toàn vẹn và ràng buộc dữ liệu.', answer: true, explain: 'Đúng.' },
-              { text: 'Nhiều người dùng có thể đồng thời truy xuất dữ liệu một cách an toàn nhờ phân quyền.', answer: true, explain: 'Đúng.' },
-              { text: 'Khi dùng Hệ QTCSDL, dữ liệu không bao giờ có thể sao lưu hay khôi phục nếu mất điện.', answer: false, explain: 'Sai. Sao lưu và phục hồi là tính năng quan trọng của Hệ QTCSDL.' },
-              { text: 'Hệ QTCSDL tách biệt mô tả cấu trúc dữ liệu với chương trình ứng dụng, giúp dễ bảo trì.', answer: true, explain: 'Đúng.' }
-            ]
-          }
-        ],
-        part3: [
-          {
-            q: 'Một bức ảnh kỹ thuật số kích thước <code>2000 x 1500</code> pixel thì tổng số điểm ảnh bằng bao nhiêu Megapixel?',
-            answer: '3',
-            explain: '$2000 \\times 1500 = 3\\,000\\,000$ điểm ảnh $= 3\\text{ Megapixel}$.'
-          },
-          {
-            q: 'Phần mềm soạn thảo văn bản thuộc bộ phần mềm nguồn mở OpenOffice / LibreOffice có tên là gì?',
-            answer: 'Writer',
-            explain: 'LibreOffice Writer là phần mềm soạn thảo văn bản mã nguồn mở.'
-          }
-        ]
-      }
-    ];
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
 
-    /* =====================================================================
-       2. TRẠNG THÁI ỨNG DỤNG (STATE) & LƯU TRỮ LOCALSTORAGE
-       ===================================================================== */
-    const STORAGE_KEY = 'edutest11_session_v1';
-    const THEME_KEY = 'edutest11_theme';
-    const FONT_KEY = 'edutest11_font_step';
+            const close = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                btnConfirm.onclick = null;
+                btnCancel.onclick = null;
+            };
 
-    let state = {
-      view: 'dashboard', // 'dashboard' | 'exam' | 'review'
-      subjectFilter: 'all',
-      paletteFilter: 'all',
-      reviewFilter: 'all',
-      fontStep: 0, // -1, 0, 1
-      currentExamId: null,
-      mode: 'exam', // 'exam' | 'practice'
-      currentIndex: 0,
-      questions: [], // flattened list with meta
-      answers: {}, // { [flatIndex]: number | {0:bool,1:bool,2:bool,3:bool} | string }
-      eliminated: {}, // { [flatIndex]: number[] }
-      flags: {}, // { [flatIndex]: boolean }
-      practiceChecked: {}, // { [flatIndex]: boolean }
-      remainingSeconds: 0,
-      elapsedSeconds: 0,
-      timerInterval: null
-    };
+            btnCancel.onclick = close;
+            btnConfirm.onclick = () => {
+                close();
+                if (onConfirm) onConfirm();
+            };
+        }
 
-    /* =====================================================================
-       3. KHỞI TẠO & TIỆN ÍCH (THEME, FONT, MATH, CODE)
-       ===================================================================== */
-    function initApp() {
-      // Theme
-      const savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-        setHljsTheme(true);
-      } else {
-        setHljsTheme(false);
-      }
+        // ==========================================
+        // TÍNH ĐIỂM & ĐỊNH DẠNG THỜI GIAN
+        // ==========================================
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
 
-      // Font step
-      const savedFont = parseInt(localStorage.getItem(FONT_KEY) || '0', 10);
-      applyFontStep(isNaN(savedFont) ? 0 : savedFont);
+        function calculateScore(exam) {
+            const ans = getExamAnswers(exam.id);
+            let p1Correct = 0;
+            let p2Score = 0;
+            let p3Correct = 0;
 
-      renderDashboard();
-      checkSavedSession();
-      bindKeyboardShortcuts();
-    }
+            // Phần I: 18 câu, mỗi câu 0.25đ (tối đa 4.5đ)
+            exam.part1.forEach((q, idx) => {
+                if (ans.p1[idx] === q.ans) p1Correct++;
+            });
+            const p1Score = p1Correct * 0.25;
 
-    function setHljsTheme(isDark) {
-      document.getElementById('hljs-theme-light').disabled = isDark;
-      document.getElementById('hljs-theme-dark').disabled = !isDark;
-    }
+            // Phần II: 4 câu (thang chuẩn 2025: 1 đúng=0.1, 2 đúng=0.25, 3 đúng=0.5, 4 đúng=1.0)
+            exam.part2.forEach((q, qIdx) => {
+                let c = 0;
+                q.items.forEach((item, iIdx) => {
+                    if (ans.p2[qIdx] && ans.p2[qIdx][iIdx] === item.ans) c++;
+                });
+                if (c === 1) p2Score += 0.1;
+                else if (c === 2) p2Score += 0.25;
+                else if (c === 3) p2Score += 0.5;
+                else if (c === 4) p2Score += 1.0;
+            });
 
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-      setHljsTheme(isDark);
-    }
+            // Phần III: 4 câu (tối đa 1.5đ -> mỗi câu 0.375đ)
+            exam.part3.forEach((q, idx) => {
+                const userVal = (ans.p3[idx] || "").toString().trim().replace(',', '.');
+                if (userVal !== "" && userVal === q.ans) p3Correct++;
+            });
+            const p3Score = p3Correct * 0.375;
 
-    function changeFontSize(dir) {
-      let next = dir === 0 ? 0 : Math.max(-1, Math.min(2, state.fontStep + dir));
-      applyFontStep(next);
-      localStorage.setItem(FONT_KEY, String(next));
-    }
+            const total = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+            return { p1Correct, p1Score, p2Score, p3Correct, p3Score, total };
+        }
 
-    function applyFontStep(step) {
-      state.fontStep = step;
-      const map = { '-1': '0.92rem', '0': '1rem', '1': '1.1rem', '2': '1.22rem' };
-      document.documentElement.style.setProperty('--content-scale', map[step] || '1rem');
-    }
-
-    function enhanceRichContent(container) {
-      if (!container) return;
-      // Highlight.js
-      if (window.hljs) {
-        container.querySelectorAll('pre code').forEach(el => {
-          hljs.highlightElement(el);
-        });
-      }
-      // KaTeX auto-render
-      if (window.renderMathInElement) {
-        renderMathInElement(container, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          throwOnError: false
-        });
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    /* =====================================================================
-       4. DASHBOARD & BỘ CHỌN ĐỀ THI
-       ===================================================================== */
-    function setSubjectFilter(filter) {
-      state.subjectFilter = filter;
-      renderDashboard();
-    }
-
-    function renderDashboard() {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        const active = btn.dataset.filter === state.subjectFilter;
-        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ' +
-          (active ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800');
-      });
-
-      const grid = document.getElementById('exam-grid');
-      const filtered = EXAMS_DATA.filter(e => state.subjectFilter === 'all' || e.subject === state.subjectFilter);
-
-      grid.innerHTML = filtered.map(exam => {
-        const isPhys = exam.subject === 'vatly';
-        const badgeCls = isPhys
-          ? 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 border-sky-200/70 dark:border-sky-500/20'
-          : 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300 border-violet-200/70 dark:border-violet-500/20';
-
-        return `
-          <div class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:border-brand-300 dark:hover:border-brand-500/50 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${badgeCls}">${exam.subjectName}</span>
-                <span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
-                  ${exam.durationMinutes} phút
-                </span>
-              </div>
-              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                ${exam.title}
-              </h3>
-              <p class="mt-1.5 text-sm text-slate-500 dark:text-slate-400">${exam.description}</p>
-
-              <div class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">P.I: ${exam.part1.length} câu</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">P.II: ${exam.part2.length} câu Đ/S</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">P.III: ${exam.part3.length} câu ngắn</span>
-              </div>
-            </div>
-
-            <div class="mt-6 grid grid-cols-2 gap-2.5">
-              <button onclick="startExam('${exam.id}', 'exam')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-sm active:scale-[0.98] transition">
-                Thi thật
-              </button>
-              <button onclick="startExam('${exam.id}', 'practice')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-[0.98] transition">
-                Luyện tập
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function checkSavedSession() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const saved = JSON.parse(raw);
-        const exam = EXAMS_DATA.find(e => e.id === saved.currentExamId);
-        if (!exam) return;
-        document.getElementById('resume-banner').classList.remove('hidden');
-        document.getElementById('resume-banner-text').textContent =
-          `${exam.subjectName} — ${exam.title} • Chế độ ${saved.mode === 'exam' ? 'Thi thật' : 'Luyện tập'}`;
-      } catch (e) {
-        localStorage.removeItem(STORAGE_KEY);
-      }
-    }
-
-    function discardSavedSession() {
-      localStorage.removeItem(STORAGE_KEY);
-      document.getElementById('resume-banner').classList.add('hidden');
-    }
-
-    function resumeSavedSession() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        const exam = EXAMS_DATA.find(e => e.id === saved.currentExamId);
-        if (!exam) return;
-        state.currentExamId = exam.id;
-        state.mode = saved.mode;
-        state.questions = flattenExamQuestions(exam);
-        state.currentIndex = saved.currentIndex || 0;
-        state.answers = saved.answers || {};
-        state.eliminated = saved.eliminated || {};
-        state.flags = saved.flags || {};
-        state.practiceChecked = saved.practiceChecked || {};
-        state.remainingSeconds = saved.remainingSeconds ?? exam.durationMinutes * 60;
-        state.elapsedSeconds = saved.elapsedSeconds || 0;
-        enterExamView(exam);
-      } catch (e) {
-        discardSavedSession();
-      }
-    }
-
-    function saveSession() {
-      if (state.view !== 'exam' || !state.currentExamId) return;
-      const payload = {
-        currentExamId: state.currentExamId,
-        mode: state.mode,
-        currentIndex: state.currentIndex,
-        answers: state.answers,
-        eliminated: state.eliminated,
-        flags: state.flags,
-        practiceChecked: state.practiceChecked,
-        remainingSeconds: state.remainingSeconds,
-        elapsedSeconds: state.elapsedSeconds
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    }
-
-    /* =====================================================================
-       5. KHỞI ĐỘNG & CHUYỂN VIEW
-       ===================================================================== */
-    function flattenExamQuestions(exam) {
-      const list = [];
-      exam.part1.forEach((item, i) => list.push({ part: 1, num: i + 1, ...item }));
-      exam.part2.forEach((item, i) => list.push({ part: 2, num: i + 1, ...item }));
-      exam.part3.forEach((item, i) => list.push({ part: 3, num: i + 1, ...item }));
-      return list;
-    }
-
-    function startExam(examId, mode) {
-      const exam = EXAMS_DATA.find(e => e.id === examId);
-      if (!exam) return;
-      state.currentExamId = exam.id;
-      state.mode = mode;
-      state.questions = flattenExamQuestions(exam);
-      state.currentIndex = 0;
-      state.answers = {};
-      state.eliminated = {};
-      state.flags = {};
-      state.practiceChecked = {};
-      state.remainingSeconds = exam.durationMinutes * 60;
-      state.elapsedSeconds = 0;
-      saveSession();
-      enterExamView(exam);
-    }
-
-    function enterExamView(exam) {
-      state.view = 'exam';
-      document.getElementById('view-dashboard').classList.add('hidden');
-      document.getElementById('view-review').classList.add('hidden');
-      document.getElementById('view-exam').classList.remove('hidden');
-      document.getElementById('header-exam-center').classList.remove('hidden');
-      document.getElementById('header-exam-center').classList.add('flex');
-
-      document.getElementById('exam-badge-subject').textContent = exam.subjectName;
-      const modeBadge = document.getElementById('exam-badge-mode');
-      modeBadge.textContent = state.mode === 'exam' ? 'Chế độ Thi thật' : 'Chế độ Luyện tập';
-      modeBadge.className = 'px-2.5 py-0.5 rounded-lg text-[11px] font-bold uppercase tracking-wider ' +
-        (state.mode === 'exam'
-          ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'
-          : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300');
-
-      document.getElementById('exam-title-heading').textContent = exam.title;
-      document.getElementById('timer-label').textContent = state.mode === 'exam' ? 'Thời gian còn lại' : 'Thời gian luyện tập';
-      document.getElementById('q-progress-total').textContent = state.questions.length;
-
-      startTimer();
-      renderCurrentQuestion();
-      renderPalettes();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function goHome() {
-      stopTimer();
-      state.view = 'dashboard';
-      document.getElementById('view-exam').classList.add('hidden');
-      document.getElementById('view-review').classList.add('hidden');
-      document.getElementById('view-dashboard').classList.remove('hidden');
-      document.getElementById('header-exam-center').classList.add('hidden');
-      document.getElementById('header-exam-center').classList.remove('flex');
-      checkSavedSession();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function confirmRestart() {
-      if (confirm('Bạn có chắc muốn làm lại đề này từ đầu? Mọi đáp án hiện tại sẽ bị xóa.')) {
-        startExam(state.currentExamId, state.mode);
-      }
-    }
-
-    /* =====================================================================
-       6. ĐỒNG HỒ (COUNTDOWN / COUNTUP)
-       ===================================================================== */
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function startTimer() {
-      stopTimer();
-      updateTimerUI();
-      state.timerInterval = setInterval(() => {
-        if (state.mode === 'exam') {
-          state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
-          state.elapsedSeconds += 1;
-          updateTimerUI();
-          if (state.remainingSeconds === 0) {
+        function startTimer() {
             stopTimer();
-            submitExam();
-            return;
-          }
-        } else {
-          state.elapsedSeconds += 1;
-          updateTimerUI();
+            if (state.mode !== 'exam' || state.submitted || state.view !== 'quiz') return;
+            timerInterval = setInterval(() => {
+                state.timeLeft--;
+                saveState();
+                const timerEl = document.getElementById('exam-timer');
+                if (timerEl) {
+                    timerEl.textContent = formatTime(state.timeLeft);
+                    if (state.timeLeft <= 300) {
+                        timerEl.classList.add('text-red-600', 'bg-red-50', 'border-red-200');
+                    }
+                }
+                if (state.timeLeft <= 0) {
+                    stopTimer();
+                    submitExam(true);
+                }
+            }, 1000);
         }
-        if (state.elapsedSeconds % 5 === 0) saveSession();
-      }, 1000);
-    }
 
-    function stopTimer() {
-      if (state.timerInterval) {
-        clearInterval(state.timerInterval);
-        state.timerInterval = null;
-      }
-    }
-
-    function updateTimerUI() {
-      const text = state.mode === 'exam' ? formatTime(state.remainingSeconds) : formatTime(state.elapsedSeconds);
-      const desktopEl = document.getElementById('desktop-timer-text');
-      const mobileEl = document.getElementById('mobile-timer-text');
-      desktopEl.textContent = text;
-      mobileEl.textContent = text;
-
-      const baseD = 'mt-1 font-mono text-3xl font-extrabold tracking-tight ';
-      const baseM = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono font-semibold text-sm border ';
-
-      if (state.mode === 'exam' && state.remainingSeconds < 180) {
-        desktopEl.className = baseD + 'text-rose-600 dark:text-rose-400 timer-danger';
-        document.getElementById('mobile-timer').className = baseM + 'bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-700 text-rose-600 dark:text-rose-300 timer-danger';
-      } else if (state.mode === 'exam' && state.remainingSeconds < 600) {
-        desktopEl.className = baseD + 'text-amber-600 dark:text-amber-400';
-        document.getElementById('mobile-timer').className = baseM + 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300';
-      } else {
-        desktopEl.className = baseD + 'text-slate-900 dark:text-white';
-        document.getElementById('mobile-timer').className = baseM + 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
-      }
-    }
-
-    /* =====================================================================
-       7. HIỂN THỊ CÂU HỎI HIỆN TẠI
-       ===================================================================== */
-    function isQuestionAnswered(idx) {
-      const q = state.questions[idx];
-      const ans = state.answers[idx];
-      if (!q) return false;
-      if (q.part === 1) return typeof ans === 'number';
-      if (q.part === 2) return ans && Object.keys(ans).length > 0;
-      if (q.part === 3) return typeof ans === 'string' && ans.trim().length > 0;
-      return false;
-    }
-
-    function renderCurrentQuestion() {
-      const idx = state.currentIndex;
-      const q = state.questions[idx];
-      if (!q) return;
-
-      const partLabels = { 1: 'Phần I • Trắc nghiệm 4 lựa chọn', 2: 'Phần II • Đúng / Sai', 3: 'Phần III • Trả lời ngắn' };
-      document.getElementById('q-part-label').textContent = partLabels[q.part];
-      document.getElementById('q-number-label').textContent = `Câu ${q.num}`;
-      document.getElementById('q-progress-idx').textContent = idx + 1;
-
-      // Prompt
-      const promptEl = document.getElementById('q-prompt');
-      promptEl.innerHTML = q.q;
-
-      // Code block
-      const codeWrap = document.getElementById('q-code-block');
-      if (q.code) {
-        codeWrap.classList.remove('hidden');
-        codeWrap.innerHTML = `<pre><code class="language-${q.codeLang || 'sql'}">${escapeHtml(q.code)}</code></pre>`;
-      } else {
-        codeWrap.classList.add('hidden');
-        codeWrap.innerHTML = '';
-      }
-
-      // Flag button state
-      const flagged = !!state.flags[idx];
-      const flagIcon = document.getElementById('flag-icon');
-      const flagText = document.getElementById('flag-text');
-      const flagBtn = document.getElementById('btn-flag');
-      const flagMobile = document.getElementById('btn-flag-mobile');
-      if (flagged) {
-        flagIcon.classList.add('text-amber-500', 'fill-amber-400');
-        flagIcon.classList.remove('text-slate-400');
-        flagText.textContent = 'Đã đánh dấu';
-        flagBtn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-700', 'dark:bg-amber-950/40', 'dark:border-amber-700', 'dark:text-amber-300');
-        flagMobile.className = 'px-4 py-2.5 rounded-xl text-xs font-bold border border-amber-400 bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 transition';
-      } else {
-        flagIcon.classList.remove('text-amber-500', 'fill-amber-400');
-        flagIcon.classList.add('text-slate-400');
-        flagText.textContent = 'Đánh dấu';
-        flagBtn.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-700', 'dark:bg-amber-950/40', 'dark:border-amber-700', 'dark:text-amber-300');
-        flagMobile.className = 'px-4 py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 transition';
-      }
-
-      // Options Area
-      const area = document.getElementById('q-options-area');
-      const letters = ['A', 'B', 'C', 'D'];
-
-      if (q.part === 1) {
-        const selected = state.answers[idx];
-        const elim = state.eliminated[idx] || [];
-        area.innerHTML = q.options.map((opt, oIdx) => {
-          const isSel = selected === oIdx;
-          const isElim = elim.includes(oIdx);
-          return `
-            <div ondblclick="toggleEliminate(${idx}, ${oIdx})" oncontextmenu="event.preventDefault(); toggleEliminate(${idx}, ${oIdx})"
-              class="group flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 cursor-pointer transition-all select-none
-                ${isSel
-                  ? 'border-brand-600 bg-brand-50/70 dark:bg-brand-500/15 dark:border-brand-500'
-                  : 'border-slate-200 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-900'}
-                ${isElim ? 'opacity-45' : ''}"
-              onclick="selectPart1(${idx}, ${oIdx})">
-              <span class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center font-bold text-sm transition
-                ${isSel ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-slate-200 dark:group-hover:bg-slate-700'}">
-                ${letters[oIdx]}
-              </span>
-              <span class="flex-1 text-slate-800 dark:text-slate-100 ${isElim ? 'line-through' : ''}">${opt}</span>
-              <button type="button" onclick="event.stopPropagation(); toggleEliminate(${idx}, ${oIdx})" title="Gạch bỏ phương án"
-                class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 opacity-70 sm:opacity-0 sm:group-hover:opacity-100 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
-              </button>
-            </div>
-          `;
-        }).join('');
-      } else if (q.part === 2) {
-        const subLetters = ['a', 'b', 'c', 'd'];
-        const ansObj = state.answers[idx] || {};
-        area.innerHTML = q.items.map((sub, sIdx) => {
-          const val = ansObj[sIdx];
-          return `
-            <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex gap-2.5 flex-1">
-                <span class="font-bold text-brand-600 dark:text-brand-400 shrink-0">${subLetters[sIdx]})</span>
-                <span class="text-slate-800 dark:text-slate-100">${sub.text}</span>
-              </div>
-              <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                <button type="button" onclick="selectPart2(${idx}, ${sIdx}, true)"
-                  class="px-4 py-2 rounded-xl text-xs font-bold border-2 transition
-                    ${val === true ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-400'}">
-                  Đúng
-                </button>
-                <button type="button" onclick="selectPart2(${idx}, ${sIdx}, false)"
-                  class="px-4 py-2 rounded-xl text-xs font-bold border-2 transition
-                    ${val === false ? 'bg-rose-600 border-rose-600 text-white shadow-sm' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-rose-400'}">
-                  Sai
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } else if (q.part === 3) {
-        const val = state.answers[idx] || '';
-        area.innerHTML = `
-          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-              Nhập câu trả lời của bạn (không phân biệt dấu phẩy hoặc dấu chấm)
-            </label>
-            <input type="text" inputmode="decimal" value="${escapeHtml(val)}" oninput="inputPart3(${idx}, this.value)"
-              placeholder="Ví dụ: 1.67 hoặc 30..."
-              class="w-full sm:max-w-xs px-4 py-3 rounded-xl font-mono text-lg font-bold bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 focus:border-brand-600 focus:outline-none transition" />
-          </div>
-        `;
-      }
-
-      // Practice Mode Controls
-      const pCtrl = document.getElementById('practice-controls');
-      const pFb = document.getElementById('practice-feedback');
-      if (state.mode === 'practice') {
-        pCtrl.classList.remove('hidden');
-        if (state.practiceChecked[idx]) {
-          showPracticeFeedback(idx);
-        } else {
-          pFb.classList.add('hidden');
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
         }
-      } else {
-        pCtrl.classList.add('hidden');
-      }
 
-      // Prev / Next disabled states
-      const isFirst = idx === 0;
-      const isLast = idx === state.questions.length - 1;
-      ['btn-prev-desktop', 'btn-prev-mobile'].forEach(id => document.getElementById(id).disabled = isFirst);
-      ['btn-next-desktop', 'btn-next-mobile'].forEach(id => document.getElementById(id).disabled = isLast);
-
-      enhanceRichContent(document.getElementById('view-exam'));
-    }
-
-    function selectPart1(idx, optIdx) {
-      state.answers[idx] = optIdx;
-      saveSession();
-      renderCurrentQuestion();
-      renderPalettes();
-    }
-
-    function toggleEliminate(idx, optIdx) {
-      if (!state.eliminated[idx]) state.eliminated[idx] = [];
-      const pos = state.eliminated[idx].indexOf(optIdx);
-      if (pos >= 0) state.eliminated[idx].splice(pos, 1);
-      else state.eliminated[idx].push(optIdx);
-      saveSession();
-      renderCurrentQuestion();
-    }
-
-    function selectPart2(idx, subIdx, val) {
-      if (!state.answers[idx]) state.answers[idx] = {};
-      state.answers[idx][subIdx] = val;
-      saveSession();
-      renderCurrentQuestion();
-      renderPalettes();
-    }
-
-    function inputPart3(idx, val) {
-      state.answers[idx] = val;
-      saveSession();
-      renderPalettes();
-    }
-
-    function toggleFlag() {
-      state.flags[state.currentIndex] = !state.flags[state.currentIndex];
-      saveSession();
-      renderCurrentQuestion();
-      renderPalettes();
-    }
-
-    function navigateQuestion(delta) {
-      const next = state.currentIndex + delta;
-      if (next >= 0 && next < state.questions.length) {
-        state.currentIndex = next;
-        saveSession();
-        renderCurrentQuestion();
-        renderPalettes();
-      }
-    }
-
-    function jumpToQuestion(idx) {
-      state.currentIndex = idx;
-      saveSession();
-      renderCurrentQuestion();
-      renderPalettes();
-      toggleDrawer(false);
-    }
-
-    function checkCurrentPractice() {
-      state.practiceChecked[state.currentIndex] = true;
-      saveSession();
-      showPracticeFeedback(state.currentIndex);
-    }
-
-    function showPracticeFeedback(idx) {
-      const q = state.questions[idx];
-      const fb = document.getElementById('practice-feedback');
-      fb.classList.remove('hidden');
-
-      let html = '';
-      if (q.part === 1) {
-        const letters = ['A', 'B', 'C', 'D'];
-        const ok = state.answers[idx] === q.answer;
-        fb.className = 'mt-4 p-4 rounded-xl border text-sm ' + (ok
-          ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200'
-          : 'bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200');
-        html = `<div class="font-bold mb-1">${ok ? 'Chính xác!' : `Chưa đúng. Đáp án đúng là ${letters[q.answer]}.`}</div><div>${q.explain || ''}</div>`;
-      } else if (q.part === 2) {
-        const ansObj = state.answers[idx] || {};
-        const subLetters = ['a', 'b', 'c', 'd'];
-        const rows = q.items.map((sub, sIdx) => {
-          const ok = ansObj[sIdx] === sub.answer;
-          return `<div class="text-xs mt-1.5"><strong>${subLetters[sIdx]}) ${sub.answer ? 'Đúng' : 'Sai'}</strong> — <span class="${ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">${ok ? 'Bạn chọn đúng' : 'Bạn chọn sai/chưa chọn'}</span>. ${sub.explain || ''}</div>`;
-        }).join('');
-        fb.className = 'mt-4 p-4 rounded-xl border text-sm bg-slate-50 border-slate-200 dark:bg-slate-800/60 dark:border-slate-700';
-        html = `<div class="font-bold mb-1">Đáp án & Giải thích từng ý:</div>${rows}`;
-      } else if (q.part === 3) {
-        const ok = normalizeShortAnswer(state.answers[idx]) === normalizeShortAnswer(q.answer);
-        fb.className = 'mt-4 p-4 rounded-xl border text-sm ' + (ok
-          ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200'
-          : 'bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200');
-        html = `<div class="font-bold mb-1">${ok ? 'Chính xác!' : `Đáp án đúng: <code>${q.answer}</code>`}</div><div>${q.explain || ''}</div>`;
-      }
-      fb.innerHTML = html;
-      enhanceRichContent(fb);
-    }
-
-    /* =====================================================================
-       8. BẢNG ĐIỀU HƯỚNG CÂU HỎI (PALETTE & MOBILE DRAWER)
-       ===================================================================== */
-    function setPaletteFilter(filter) {
-      state.paletteFilter = filter;
-      renderPalettes();
-    }
-
-    function toggleDrawer(open) {
-      const el = document.getElementById('mobile-drawer');
-      if (open) el.classList.remove('hidden');
-      else el.classList.add('hidden');
-    }
-
-    function renderPalettes() {
-      document.querySelectorAll('.pfilter-btn').forEach(btn => {
-        const active = btn.dataset.pfilter === state.paletteFilter;
-        btn.className = 'pfilter-btn flex-1 py-1.5 rounded-lg transition ' +
-          (active ? 'bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm' : 'text-slate-500 dark:text-slate-400');
-      });
-
-      const partTitles = { 1: 'Phần I (4 lựa chọn)', 2: 'Phần II (Đúng / Sai)', 3: 'Phần III (Trả lời ngắn)' };
-      let html = '';
-
-      [1, 2, 3].forEach(part => {
-        const group = state.questions.map((q, idx) => ({ ...q, idx })).filter(q => {
-          if (q.part !== part) return false;
-          if (state.paletteFilter === 'unanswered') return !isQuestionAnswered(q.idx);
-          if (state.paletteFilter === 'flagged') return !!state.flags[q.idx];
-          return true;
-        });
-
-        if (group.length === 0) return;
-
-        html += `
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">${partTitles[part]}</div>
-            <div class="grid grid-cols-5 gap-1.5">
-              ${group.map(q => {
-                const answered = isQuestionAnswered(q.idx);
-                const flagged = !!state.flags[q.idx];
-                const current = q.idx === state.currentIndex;
-
-                let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
-                if (flagged) cls = 'bg-amber-400 text-amber-950';
-                else if (answered) cls = 'bg-brand-600 text-white';
-
-                if (current) cls += ' ring-2 ring-offset-1 ring-brand-500 dark:ring-offset-slate-900';
-
-                return `<button onclick="jumpToQuestion(${q.idx})" class="h-9 rounded-lg font-bold text-xs transition hover:scale-105 ${cls}">${q.num}</button>`;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      });
-
-      if (!html) {
-        html = `<div class="text-xs text-center text-slate-400 py-4">Không có câu hỏi phù hợp bộ lọc.</div>`;
-      }
-
-      document.getElementById('desktop-palette-groups').innerHTML = html;
-      document.getElementById('mobile-palette-groups').innerHTML = html;
-    }
-
-    /* =====================================================================
-       9. NỘP BÀI, CHẤM ĐIỂM CHUẨN & MÀN HÌNH REVIEW
-       ===================================================================== */
-    function openSubmitModal() {
-      const total = state.questions.length;
-      const answered = state.questions.filter((_, i) => isQuestionAnswered(i)).length;
-      const flagged = Object.values(state.flags).filter(Boolean).length;
-      const unanswered = total - answered;
-
-      document.getElementById('submit-stats').innerHTML = `
-        <div class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800"><span>Đã trả lời</span><strong class="text-brand-600 dark:text-brand-400">${answered} / ${total} câu</strong></div>
-        <div class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800"><span>Chưa làm</span><strong class="${unanswered > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600'}">${unanswered} câu</strong></div>
-        <div class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800"><span>Đang đánh dấu xem lại</span><strong class="text-amber-600 dark:text-amber-400">${flagged} câu</strong></div>
-      `;
-      const modal = document.getElementById('submit-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeSubmitModal() {
-      const modal = document.getElementById('submit-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function normalizeShortAnswer(val) {
-      if (val === undefined || val === null) return '';
-      return String(val).trim().toLowerCase().replace(/\s+/g, '').replace(',', '.');
-    }
-
-    function calcPart2Score(correctCount) {
-      // Chuẩn lũy tiến Bộ GD&ĐT
-      if (correctCount === 1) return 0.1;
-      if (correctCount === 2) return 0.25;
-      if (correctCount === 3) return 0.5;
-      if (correctCount === 4) return 1.0;
-      return 0;
-    }
-
-    function submitExam() {
-      closeSubmitModal();
-      stopTimer();
-      localStorage.removeItem(STORAGE_KEY);
-
-      const exam = EXAMS_DATA.find(e => e.id === state.currentExamId);
-      let p1Raw = 0, p2Raw = 0, p3Raw = 0;
-      const p1Max = exam.part1.length * 0.25;
-      const p2Max = exam.part2.length * 1.0;
-      const p3Max = exam.part3.length * 0.5;
-      const rawMax = p1Max + p2Max + p3Max;
-
-      state.questions.forEach((q, idx) => {
-        if (q.part === 1) {
-          if (state.answers[idx] === q.answer) p1Raw += 0.25;
-        } else if (q.part === 2) {
-          const ansObj = state.answers[idx] || {};
-          let cnt = 0;
-          q.items.forEach((sub, sIdx) => { if (ansObj[sIdx] === sub.answer) cnt++; });
-          p2Raw += calcPart2Score(cnt);
-        } else if (q.part === 3) {
-          if (normalizeShortAnswer(state.answers[idx]) === normalizeShortAnswer(q.answer)) p3Raw += 0.5;
+        // ==========================================
+        // CÁC HÀNH ĐỘNG NGƯỜI DÙNG
+        // ==========================================
+        function openExam(examId, mode) {
+            state.examId = examId;
+            state.mode = mode;
+            state.view = 'quiz';
+            state.submitted = false;
+            if (mode === 'exam') {
+                state.timeLeft = DEFAULT_TIME;
+                // Xóa đáp án cũ của đề này khi bắt đầu thi mới
+                state.answers[examId] = { p1: {}, p2: {}, p3: {} };
+            }
+            saveState();
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            startTimer();
         }
-      });
 
-      const total10 = rawMax > 0 ? ((p1Raw + p2Raw + p3Raw) / rawMax) * 10 : 0;
-
-      state.view = 'review';
-      document.getElementById('view-exam').classList.add('hidden');
-      document.getElementById('view-review').classList.remove('hidden');
-      document.getElementById('header-exam-center').classList.add('hidden');
-      document.getElementById('header-exam-center').classList.remove('flex');
-
-      document.getElementById('res-exam-name').textContent = `${exam.subjectName} — ${exam.title}`;
-      document.getElementById('res-total-score').textContent = total10.toFixed(2);
-      document.getElementById('res-time-spent').textContent = `Thời gian hoàn thành: ${formatTime(state.elapsedSeconds)}`;
-      document.getElementById('res-p1-score').textContent = `${p1Raw.toFixed(2)} / ${p1Max.toFixed(2)}`;
-      document.getElementById('res-p2-score').textContent = `${p2Raw.toFixed(2)} / ${p2Max.toFixed(2)}`;
-      document.getElementById('res-p3-score').textContent = `${p3Raw.toFixed(2)} / ${p3Max.toFixed(2)}`;
-
-      let verdict = 'Cần ôn tập thêm!';
-      if (total10 >= 8.5) verdict = 'Xuất sắc! Rất vững kiến thức.';
-      else if (total10 >= 7) verdict = 'Khá tốt! Tiếp tục phát huy nhé.';
-      else if (total10 >= 5) verdict = 'Đạt yêu cầu, hãy xem kỹ các câu sai.';
-      document.getElementById('res-verdict').textContent = verdict;
-
-      // Animate SVG ring
-      const circumference = 326.72;
-      const offset = circumference * (1 - Math.min(1, total10 / 10));
-      setTimeout(() => {
-        document.getElementById('score-ring').style.strokeDashoffset = offset;
-      }, 60);
-
-      state.reviewFilter = 'all';
-      renderReviewList();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function setReviewFilter(filter) {
-      state.reviewFilter = filter;
-      renderReviewList();
-    }
-
-    function renderReviewList() {
-      document.querySelectorAll('.rfilter-btn').forEach(btn => {
-        const active = btn.dataset.rfilter === state.reviewFilter;
-        btn.className = 'rfilter-btn px-3 py-1.5 rounded-xl transition ' +
-          (active ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800');
-      });
-
-      const letters = ['A', 'B', 'C', 'D'];
-      const subLetters = ['a', 'b', 'c', 'd'];
-
-      const items = state.questions.map((q, idx) => {
-        const answered = isQuestionAnswered(idx);
-        let isCorrect = false;
-        if (q.part === 1) isCorrect = state.answers[idx] === q.answer;
-        else if (q.part === 2) {
-          const obj = state.answers[idx] || {};
-          isCorrect = q.items.every((s, si) => obj[si] === s.answer);
-        } else if (q.part === 3) {
-          isCorrect = normalizeShortAnswer(state.answers[idx]) === normalizeShortAnswer(q.answer);
+        function goHome() {
+            stopTimer();
+            state.view = 'home';
+            saveState();
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        return { q, idx, answered, isCorrect, flagged: !!state.flags[idx] };
-      }).filter(item => {
-        if (state.reviewFilter === 'wrong') return item.answered && !item.isCorrect;
-        if (state.reviewFilter === 'unanswered') return !item.answered;
-        if (state.reviewFilter === 'flagged') return item.flagged;
-        return true;
-      });
 
-      const container = document.getElementById('review-list');
-      if (items.length === 0) {
-        container.innerHTML = `<div class="p-8 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500">Không có câu hỏi nào trong mục lọc này.</div>`;
-        return;
-      }
+        function selectP1(qIdx, optIdx) {
+            if (state.submitted) return;
+            const ans = getExamAnswers(state.examId);
+            ans.p1[qIdx] = optIdx;
+            saveState();
+            render();
+        }
 
-      container.innerHTML = items.map(({ q, idx, answered, isCorrect }) => {
-        const statusBadge = isCorrect
-          ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">Đúng</span>`
-          : (!answered
-            ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">Chưa làm</span>`
-            : `<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">Chưa đúng</span>`);
+        function selectP2(qIdx, iIdx, val) {
+            if (state.submitted) return;
+            const ans = getExamAnswers(state.examId);
+            if (!ans.p2[qIdx]) ans.p2[qIdx] = {};
+            ans.p2[qIdx][iIdx] = val;
+            saveState();
+            render();
+        }
 
-        let bodyHtml = '';
-        if (q.part === 1) {
-          const userAns = state.answers[idx];
-          bodyHtml = `
-            <div class="mt-3 text-sm space-y-1.5">
-              <div>Đáp án của bạn: <strong>${typeof userAns === 'number' ? letters[userAns] : 'Chưa chọn'}</strong> • Đáp án đúng: <strong class="text-emerald-600 dark:text-emerald-400">${letters[q.answer]}</strong></div>
-              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300"><strong>Giải thích:</strong> ${q.explain || ''}</div>
-            </div>
-          `;
-        } else if (q.part === 2) {
-          const obj = state.answers[idx] || {};
-          bodyHtml = `
-            <div class="mt-3 space-y-2 text-sm">
-              ${q.items.map((sub, si) => {
-                const u = obj[si];
-                const ok = u === sub.answer;
-                return `
-                  <div class="p-3 rounded-xl border ${ok ? 'bg-emerald-50/50 border-emerald-200 dark:bg-emerald-950/20 dark:border-emerald-800/50' : 'bg-rose-50/50 border-rose-200 dark:bg-rose-950/20 dark:border-rose-800/50'}">
-                    <div><strong>${subLetters[si]})</strong> ${sub.text}</div>
-                    <div class="text-xs mt-1 text-slate-600 dark:text-slate-300">
-                      Bạn chọn: <strong>${u === undefined ? 'Chưa chọn' : (u ? 'Đúng' : 'Sai')}</strong> • Đáp án: <strong>${sub.answer ? 'Đúng' : 'Sai'}</strong>. ${sub.explain || ''}
+        function inputP3(qIdx, val) {
+            if (state.submitted) return;
+            const ans = getExamAnswers(state.examId);
+            ans.p3[qIdx] = val;
+            saveState();
+        }
+
+        function checkP3(qIdx) {
+            saveState();
+            render();
+        }
+
+        function confirmResetExam() {
+            showModal(
+                "Làm lại đề này?",
+                "Toàn bộ đáp án bạn đã chọn cho đề hiện tại sẽ được xoá để làm lại từ đầu.",
+                () => {
+                    state.answers[state.examId] = { p1: {}, p2: {}, p3: {} };
+                    state.submitted = false;
+                    if (state.mode === 'exam') state.timeLeft = DEFAULT_TIME;
+                    saveState();
+                    render();
+                    startTimer();
+                },
+                "Làm lại"
+            );
+        }
+
+        function submitExam(auto = false) {
+            const doSubmit = () => {
+                stopTimer();
+                state.submitted = true;
+                const exam = EXAMS_DATA.find(e => e.id === state.examId);
+                const result = calculateScore(exam);
+                if (!state.bestScores[exam.id] || result.total > state.bestScores[exam.id]) {
+                    state.bestScores[exam.id] = result.total;
+                }
+                saveState();
+                render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            if (auto) {
+                showModal("Hết giờ làm bài!", "Hệ thống đã tự động nộp bài của bạn.", doSubmit, "Xem kết quả", "");
+            } else {
+                showModal("Nộp bài thi?", "Bạn có chắc chắn muốn nộp bài và xem điểm số ngay bây giờ?", doSubmit, "Nộp bài");
+            }
+        }
+
+        // ==========================================
+        // GIAO DIỆN CHÍNH (RENDER)
+        // ==========================================
+        function render() {
+            const app = document.getElementById('app');
+            if (state.view === 'home') {
+                app.innerHTML = renderHome();
+            } else {
+                app.innerHTML = renderQuiz();
+            }
+        }
+
+        function renderHome() {
+            return `
+                <div class="fade-in max-w-4xl mx-auto pt-4 sm:pt-10 pb-12">
+                    <div class="text-center mb-10">
+                        <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
+                            Ôn tập Tin học 11
+                        </h1>
+                        <p class="text-slate-500 text-sm sm:text-base max-w-xl mx-auto">
+                            Bộ 5 đề trắc nghiệm chuẩn cấu trúc mới (Phần I, II, III). Chọn chế độ <span class="font-medium text-slate-700">Ôn tập</span> để xem đáp án ngay hoặc <span class="font-medium text-slate-700">Thi thử 45 phút</span>.
+                        </p>
                     </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `;
-        } else if (q.part === 3) {
-          const u = state.answers[idx] || '';
-          bodyHtml = `
-            <div class="mt-3 text-sm space-y-1.5">
-              <div>Bạn nhập: <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">${escapeHtml(u || '—')}</code> • Đáp án đúng: <code class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 font-mono font-bold">${q.answer}</code></div>
-              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300"><strong>Giải thích:</strong> ${q.explain || ''}</div>
-            </div>
-          `;
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                        ${EXAMS_DATA.map(exam => {
+                            const ans = getExamAnswers(exam.id);
+                            const doneP1 = Object.keys(ans.p1 || {}).length;
+                            const doneP2 = Object.keys(ans.p2 || {}).length;
+                            const doneP3 = Object.values(ans.p3 || {}).filter(v => String(v).trim() !== "").length;
+                            const totalDone = doneP1 + doneP2 + doneP3;
+                            const best = state.bestScores[exam.id];
+
+                            return `
+                                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h2 class="text-lg font-bold text-slate-900">${exam.title}</h2>
+                                            ${best !== undefined ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Cao nhất: ${best}đ</span>` : ''}
+                                        </div>
+                                        <p class="text-xs text-slate-500 mb-4">${exam.subtitle} • 26 câu</p>
+                                        <div class="w-full bg-slate-100 rounded-full h-1.5 mb-5 overflow-hidden">
+                                            <div class="bg-blue-600 h-1.5 rounded-full transition-all" style="width: ${Math.min(100, Math.round((totalDone / 26) * 100))}%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col gap-2">
+                                        <button onclick="openExam(${exam.id}, 'practice')" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors">
+                                            Ôn tập (Xem đáp án ngay)
+                                        </button>
+                                        <button onclick="openExam(${exam.id}, 'exam')" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 transition-colors">
+                                            Thi thử 45 phút
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
         }
 
-        return `
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <div class="text-xs font-bold text-slate-500 dark:text-slate-400">Phần ${q.part === 1 ? 'I' : q.part === 2 ? 'II' : 'III'} — <span class="text-brand-600 dark:text-brand-400">Câu ${q.num}</span></div>
-              ${statusBadge}
-            </div>
-            <div class="font-medium text-slate-900 dark:text-slate-100">${q.q}</div>
-            ${q.code ? `<div class="mt-3"><pre><code class="language-${q.codeLang || 'sql'}">${escapeHtml(q.code)}</code></pre></div>` : ''}
-            ${bodyHtml}
-          </div>
-        `;
-      }).join('');
+        function renderQuiz() {
+            const exam = EXAMS_DATA.find(e => e.id === state.examId);
+            const ans = getExamAnswers(exam.id);
+            const isPractice = state.mode === 'practice';
+            const showResult = isPractice || state.submitted;
+            const score = state.submitted ? calculateScore(exam) : null;
 
-      enhanceRichContent(container);
-    }
+            const letters = ['A', 'B', 'C', 'D'];
+            const p2Letters = ['a', 'b', 'c', 'd'];
 
-    function retakeCurrentExam() {
-      startExam(state.currentExamId, state.mode);
-    }
+            return `
+                <div class="fade-in pb-16">
+                    <!-- Minimal Sticky Action Bar (Không có logo topbar) -->
+                    <div class="sticky top-2 z-30 bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-sm px-3 sm:px-5 py-3 mb-6 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2 sm:gap-3">
+                            <button onclick="goHome()" class="px-3 py-1.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                                ← Chọn đề
+                            </button>
+                            <div class="flex flex-col">
+                                <span class="text-sm font-bold text-slate-900 leading-tight">${exam.title}</span>
+                                <span class="text-xs text-slate-500">${isPractice ? 'Chế độ ôn tập' : 'Thi thử 45 phút'}</span>
+                            </div>
+                        </div>
 
-    /* =====================================================================
-       10. PHÍM TẮT DESKTOP
-       ===================================================================== */
-    function bindKeyboardShortcuts() {
-      document.addEventListener('keydown', (e) => {
-        if (state.view !== 'exam') return;
-        const tag = (e.target.tagName || '').toLowerCase();
-        if (tag === 'input' || tag === 'textarea') return;
+                        <div class="flex items-center gap-2 sm:gap-3">
+                            ${state.mode === 'exam' && !state.submitted ? `
+                                <div id="exam-timer" class="px-3 py-1.5 rounded-xl text-sm font-bold font-mono border border-slate-200 bg-slate-50 text-slate-800">
+                                    ${formatTime(state.timeLeft)}
+                                </div>
+                            ` : ''}
+                            <button onclick="confirmResetExam()" class="px-3 py-1.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors">
+                                Làm lại
+                            </button>
+                            ${!state.submitted ? `
+                                <button onclick="submitExam(false)" class="px-4 py-1.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-sm">
+                                    Nộp bài
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
 
-        if (e.key === 'ArrowRight') { e.preventDefault(); navigateQuestion(1); }
-        else if (e.key === 'ArrowLeft') { e.preventDefault(); navigateQuestion(-1); }
-        else if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFlag(); }
-        else {
-          const q = state.questions[state.currentIndex];
-          if (q && q.part === 1) {
-            const k = e.key.toLowerCase();
-            const map = { a: 0, b: 1, c: 2, d: 3 };
-            if (k in map) { e.preventDefault(); selectPart1(state.currentIndex, map[k]); }
-          }
+                    <!-- Bảng điểm sau khi nộp bài -->
+                    ${state.submitted && score ? `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 mb-8 shadow-sm fade-in">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <h2 class="text-xl font-bold text-slate-900 mb-1">Kết quả ${exam.title}</h2>
+                                    <p class="text-sm text-slate-500">Bạn có thể xem lại chi tiết đáp án đúng/sai bên dưới.</p>
+                                </div>
+                                <div class="flex items-baseline gap-2 bg-blue-50 border border-blue-100 px-5 py-3 rounded-2xl">
+                                    <span class="text-3xl font-extrabold text-blue-700">${score.total}</span>
+                                    <span class="text-sm font-semibold text-blue-600">/ 10 điểm</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-slate-100 text-center">
+                                <div class="bg-slate-50 rounded-xl p-3">
+                                    <div class="text-xs text-slate-500 mb-1">Phần I</div>
+                                    <div class="font-bold text-slate-900">${score.p1Correct}/18 <span class="text-xs font-normal text-slate-500">(${score.p1Score.toFixed(2)}đ)</span></div>
+                                </div>
+                                <div class="bg-slate-50 rounded-xl p-3">
+                                    <div class="text-xs text-slate-500 mb-1">Phần II</div>
+                                    <div class="font-bold text-slate-900">${score.p2Score.toFixed(2)} / 4.0đ</div>
+                                </div>
+                                <div class="bg-slate-50 rounded-xl p-3">
+                                    <div class="text-xs text-slate-500 mb-1">Phần III</div>
+                                    <div class="font-bold text-slate-900">${score.p3Correct}/4 <span class="text-xs font-normal text-slate-500">(${score.p3Score.toFixed(2)}đ)</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <!-- PHẦN I -->
+                    <section class="mb-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">PHẦN I. Câu trắc nghiệm nhiều lựa chọn (18 câu)</h3>
+                        </div>
+                        <div class="space-y-4">
+                            ${exam.part1.map((q, qIdx) => {
+                                const userAns = ans.p1[qIdx];
+                                const hasAnswered = userAns !== undefined;
+                                const reveal = state.submitted || (isPractice && hasAnswered);
+
+                                return `
+                                    <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+                                        <p class="font-semibold text-slate-900 text-sm sm:text-base mb-3.5 leading-relaxed">
+                                            <span class="text-blue-600 mr-1">Câu ${qIdx + 1}.</span> ${q.q}
+                                        </p>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                            ${q.options.map((opt, oIdx) => {
+                                                let cls = "border-slate-200 bg-slate-50/60 hover:bg-slate-100 text-slate-700";
+                                                let badgeCls = "bg-white text-slate-600 border-slate-200";
+
+                                                if (reveal) {
+                                                    if (oIdx === q.ans) {
+                                                        cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-medium";
+                                                        badgeCls = "bg-emerald-500 text-white border-emerald-500";
+                                                    } else if (oIdx === userAns && userAns !== q.ans) {
+                                                        cls = "border-rose-400 bg-rose-50 text-rose-900";
+                                                        badgeCls = "bg-rose-500 text-white border-rose-500";
+                                                    } else {
+                                                        cls = "border-slate-100 bg-slate-50/40 text-slate-400";
+                                                    }
+                                                } else if (oIdx === userAns) {
+                                                    cls = "border-blue-500 bg-blue-50 text-blue-900 font-medium";
+                                                    badgeCls = "bg-blue-600 text-white border-blue-600";
+                                                }
+
+                                                return `
+                                                    <button onclick="selectP1(${qIdx}, ${oIdx})" class="flex items-start gap-3 text-left p-3 rounded-xl border transition-all text-sm ${cls}">
+                                                        <span class="shrink-0 w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-bold ${badgeCls}">
+                                                            ${letters[oIdx]}
+                                                        </span>
+                                                        <span class="leading-snug pt-0.5">${opt}</span>
+                                                    </button>
+                                                `;
+                                            }).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+
+                    <!-- PHẦN II -->
+                    <section class="mb-10">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4">PHẦN II. Câu trắc nghiệm đúng/sai (4 câu)</h3>
+                        <div class="space-y-4">
+                            ${exam.part2.map((q, qIdx) => {
+                                const qAns = ans.p2[qIdx] || {};
+                                return `
+                                    <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+                                        <p class="font-semibold text-slate-900 text-sm sm:text-base mb-4">
+                                            <span class="text-blue-600 mr-1">Câu ${qIdx + 1}.</span> ${q.q}
+                                        </p>
+                                        <div class="space-y-2.5">
+                                            ${q.items.map((item, iIdx) => {
+                                                const uVal = qAns[iIdx];
+                                                const reveal = state.submitted || (isPractice && uVal !== undefined);
+                                                const isCorrect = uVal === item.ans;
+
+                                                let rowCls = "bg-slate-50/70 border-slate-200/70";
+                                                if (reveal) {
+                                                    if (isCorrect) rowCls = "bg-emerald-50/70 border-emerald-200";
+                                                    else if (uVal !== undefined) rowCls = "bg-rose-50/70 border-rose-200";
+                                                }
+
+                                                return `
+                                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border ${rowCls}">
+                                                        <div class="text-sm text-slate-800 leading-snug pr-2">
+                                                            <span class="font-semibold text-slate-600 mr-1">${p2Letters[iIdx]})</span> ${item.text}
+                                                            ${reveal ? `<span class="ml-2 text-xs font-bold ${item.ans ? 'text-emerald-700' : 'text-rose-700'}">[Đáp án: ${item.ans ? 'Đúng' : 'Sai'}]</span>` : ''}
+                                                        </div>
+                                                        <div class="flex shrink-0 gap-2">
+                                                            <button onclick="selectP2(${qIdx}, ${iIdx}, true)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${uVal === true ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">Đúng</button>
+                                                            <button onclick="selectP2(${qIdx}, ${iIdx}, false)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${uVal === false ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">Sai</button>
+                                                        </div>
+                                                    </div>
+                                                `;
+                                            }).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+
+                    <!-- PHẦN III -->
+                    <section>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4">PHẦN III. Câu trắc nghiệm trả lời ngắn (4 câu)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${exam.part3.map((q, qIdx) => {
+                                const uVal = (ans.p3[qIdx] || "").toString();
+                                const normVal = uVal.trim().replace(',', '.');
+                                const reveal = state.submitted || (isPractice && normVal !== "");
+                                const isCorrect = normVal === q.ans;
+
+                                return `
+                                    <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
+                                        <p class="font-semibold text-slate-900 text-sm leading-relaxed">
+                                            <span class="text-blue-600 mr-1">Câu ${qIdx + 1}.</span> ${q.q}
+                                        </p>
+                                        <div class="flex items-center gap-2">
+                                            <input type="text"
+                                                value="${uVal.replace(/"/g, '&quot;')}"
+                                                oninput="inputP3(${qIdx}, this.value)"
+                                                ${state.submitted ? 'disabled' : ''}
+                                                placeholder="Nhập đáp án..."
+                                                class="w-full px-3.5 py-2 rounded-xl border text-sm font-medium outline-none transition-all ${reveal ? (isCorrect ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900') : 'border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100'}"
+                                            />
+                                            ${isPractice && !state.submitted ? `
+                                                <button onclick="checkP3(${qIdx})" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">
+                                                    Kiểm tra
+                                                </button>
+                                            ` : ''}
+                                        </div>
+                                        ${reveal ? `
+                                            <div class="text-xs font-semibold ${isCorrect ? 'text-emerald-700' : 'text-rose-600'}">
+                                                ${isCorrect ? '✓ Chính xác!' : `✗ Chưa đúng. Đáp án đúng là: ${q.ans}`}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+                </div>
+            `;
         }
-      });
-    }
 
-    window.addEventListener('DOMContentLoaded', initApp);
-  </script>
+        // Khởi chạy ứng dụng
+        window.onload = function () {
+            loadState();
+            render();
+            startTimer();
+        };
+    </script>
 </body>
 </html>
