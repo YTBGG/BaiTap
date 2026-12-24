@@ -41,6 +41,12 @@
       "file": "exams/hist-11-b1-4-de2.json",
       "subject": "Mixed",
       "title": "Đề 2: Tổng hợp Lịch sử 11 (Bài 1 - 4)"
+    },
+    {
+      "id": "hist-11-b1-4-de3",
+      "file": "exams/hist-11-b1-4-de3.json",
+      "subject": "Mixed",
+      "title": "Đề 3: Tổng hợp Lịch sử 11 (Bài 1 - 4, 40 câu)"
     }
   ]
 }

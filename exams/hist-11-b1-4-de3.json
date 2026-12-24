@@ -1,0 +1,532 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "hist-11-b1-4-de3",
+    "title": "Đề 3: Tổng hợp Lịch sử 11 (Bài 1 - 4, 40 câu)",
+    "subject": "Mixed",
+    "grade": "Lớp 11",
+    "durationMinutes": 60,
+    "totalPoints": 10,
+    "tags": [
+      "Mixed",
+      "Lịch sử",
+      "Bài 1-4",
+      "40 câu"
+    ]
+  },
+  "passages": [],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Cách mạng tư sản là cuộc cách mạng nhằm mục tiêu cốt lõi nào?",
+      "options": [
+        "Duy trì chế độ phong kiến chuyên chế",
+        "Xoá bỏ rào cản kìm hãm kinh tế tư bản chủ nghĩa, mở đường cho CNTB phát triển",
+        "Thiết lập chế độ nô lệ điền trang",
+        "Khôi phục chế độ cát cứ lãnh địa"
+      ],
+      "key": "B",
+      "explanation": "Theo SGK Bài 1, cách mạng tư sản nhằm xoá bỏ rào cản kìm hãm kinh tế tư bản chủ nghĩa, mở đường cho CNTB phát triển."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "Trước năm 1640, sản lượng khai thác than ở Anh chiếm tỉ lệ bao nhiêu so với tổng sản lượng châu Âu?",
+      "options": [
+        "1/4",
+        "1/3",
+        "1/2",
+        "4/5"
+      ],
+      "key": "D",
+      "explanation": "SGK Bài 1 nêu trước năm 1640, sản lượng khai thác than ở Anh chiếm 4/5 tổng sản lượng than ở châu Âu."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "Ở Pháp đến giữa thế kỉ XVIII, tình trạng nông nghiệp nổi bật là gì?",
+      "options": [
+        "Cơ giới hoá hoàn toàn",
+        "Năng suất cao nhất châu Âu",
+        "Còn lạc hậu, 1/3 diện tích đất bị bỏ hoang",
+        "Không còn chế độ phong kiến"
+      ],
+      "key": "C",
+      "explanation": "SGK Bài 1 ghi nông nghiệp Pháp giữa thế kỉ XVIII còn lạc hậu, năng suất thấp, 1/3 diện tích đất bị bỏ hoang."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "prompt": "Nhân vật nào KHÔNG thuộc nhóm đại diện tiêu biểu của Triết học Ánh sáng ở Pháp được nêu trong Bài 1?",
+      "options": [
+        "S. Mông-te-xki-ơ",
+        "Vôn-te",
+        "G. G. Rút-xô",
+        "Ô-tô von Bi-xmác"
+      ],
+      "key": "D",
+      "explanation": "Triết học Ánh sáng ở Pháp gắn với Mông-te-xki-ơ, Vôn-te và Rút-xô."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "prompt": "Quan điểm nào sau đây là của G. G. Rút-xô theo SGK Bài 1?",
+      "options": [
+        "Duy trì quân chủ chuyên chế vô hạn",
+        "Xoá bỏ triệt để nền quân chủ, thành lập chế độ cộng hoà",
+        "Chỉ cần cải cách thuế nông nghiệp",
+        "Giao toàn quyền cho giáo hội"
+      ],
+      "key": "B",
+      "explanation": "SGK Bài 1 nêu Rút-xô cho rằng phải xoá bỏ triệt để nền quân chủ, thành lập chế độ cộng hoà."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "prompt": "Nhiệm vụ dân tộc của các cuộc cách mạng tư sản là gì?",
+      "options": [
+        "Xoá bỏ chế độ phong kiến cát cứ, hình thành thị trường thống nhất hoặc giải phóng dân tộc",
+        "Xoá bỏ mọi hình thức sở hữu tư nhân",
+        "Duy trì ách thống trị thuộc địa",
+        "Chia cắt lãnh thổ thành nhiều công quốc"
+      ],
+      "key": "A",
+      "explanation": "Nhiệm vụ dân tộc nhằm xoá bỏ phong kiến cát cứ, lập thị trường dân tộc thống nhất hoặc giải phóng dân tộc."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "prompt": "Trong Cách mạng tư sản Pháp cuối thế kỉ XVIII, lực lượng nào giành độc quyền lãnh đạo?",
+      "options": [
+        "Quý tộc cũ",
+        "Tăng lữ",
+        "Giai cấp tư sản",
+        "Chủ nô phương Nam"
+      ],
+      "key": "C",
+      "explanation": "SGK Bài 1 nêu ở Pháp, giai cấp tư sản giành độc quyền lãnh đạo cách mạng."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "prompt": "Động lực quyết định thắng lợi của các cuộc cách mạng tư sản gồm những lực lượng nào?",
+      "options": [
+        "Chỉ có vua và quý tộc",
+        "Giai cấp lãnh đạo và quần chúng nhân dân",
+        "Chỉ có thương nhân nước ngoài",
+        "Quân đội đánh thuê"
+      ],
+      "key": "B",
+      "explanation": "Giai cấp lãnh đạo và quần chúng nhân dân là động lực quyết định thắng lợi của cách mạng tư sản."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "prompt": "Cách mạng tư sản Anh thiết lập thể chế chính trị nào?",
+      "options": [
+        "Cộng hoà tổng thống",
+        "Quân chủ lập hiến",
+        "Quân chủ chuyên chế",
+        "Công xã liên bang"
+      ],
+      "key": "B",
+      "explanation": "Thắng lợi của Cách mạng tư sản Anh thiết lập chế độ quân chủ lập hiến."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "prompt": "Nhà nước tư sản đầu tiên ở ngoài châu Âu ra đời từ sự kiện nào?",
+      "options": [
+        "Duy tân Minh Trị",
+        "Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ",
+        "Cách mạng Tân Hợi",
+        "Thống nhất I-ta-li-a"
+      ],
+      "key": "B",
+      "explanation": "Chiến tranh giành độc lập 13 thuộc địa Anh ở Bắc Mỹ lập nên nhà nước tư sản đầu tiên ngoài châu Âu."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "prompt": "Theo sơ đồ Bài 2, nửa sau thế kỉ XVII chủ nghĩa tư bản được xác lập ở đâu?",
+      "options": [
+        "Đức và I-ta-li-a",
+        "Hà Lan và Anh",
+        "Nhật Bản và Trung Quốc",
+        "Mê-hi-cô và Bra-xin"
+      ],
+      "key": "B",
+      "explanation": "Theo Hình 2 (Bài 2), nửa sau thế kỉ XVII CNTB được xác lập ở Hà Lan, Anh."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "prompt": "Cuộc cách mạng công nghiệp bắt đầu từ quốc gia nào vào thập kỉ 60 của thế kỉ XVIII?",
+      "options": [
+        "Pháp",
+        "Đức",
+        "Anh",
+        "Mỹ"
+      ],
+      "key": "C",
+      "explanation": "Từ thập kỉ 60 của thế kỉ XVIII, cách mạng công nghiệp bắt đầu từ Anh."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "prompt": "Lễ đăng quang Hoàng đế nước Đức thống nhất diễn ra vào thời gian và địa điểm nào?",
+      "options": [
+        "1868 tại Tô-ki-ô",
+        "1871 tại Cung điện Véc-xai",
+        "1789 tại Ba-xti",
+        "1917 tại Mát-xcơ-va"
+      ],
+      "key": "B",
+      "explanation": "Hình 3 (Bài 2) ghi lễ đăng quang Hoàng đế Đức thống nhất diễn ra tháng 1-1871 tại Cung điện Véc-xai."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "prompt": "Đến năm 1914, diện tích thuộc địa của Anh rộng khoảng bao nhiêu?",
+      "options": [
+        "10 triệu km2",
+        "20 triệu km2",
+        "33 triệu km2",
+        "50 triệu km2"
+      ],
+      "key": "C",
+      "explanation": "SGK Bài 2 nêu đến năm 1914, thuộc địa của Anh rộng tới 33 triệu km2."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "prompt": "Cách mạng Tân Hợi (1911) ở Trung Quốc do lực lượng nào lãnh đạo?",
+      "options": [
+        "Quý tộc Mãn Thanh",
+        "Trí thức cấp tiến và tiểu tư sản",
+        "Chủ nô đồn điền",
+        "Tăng lữ Tây Tạng"
+      ],
+      "key": "B",
+      "explanation": "Cách mạng Tân Hợi (1911) do trí thức cấp tiến và tiểu tư sản lãnh đạo."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "prompt": "Hình thức tổ chức độc quyền tiêu biểu ở Đức và Pháp là gì?",
+      "options": [
+        "Tơ-rớt",
+        "Các-ten, xanh-đi-ca",
+        "Hội đồng thị trấn",
+        "Liên đoàn công đoàn"
+      ],
+      "key": "B",
+      "explanation": "Các-ten, xanh-đi-ca là hình thức độc quyền tiêu biểu ở Đức và Pháp; tơ-rớt ở Mỹ."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "prompt": "Đầu thế kỉ XX, các tổ chức độc quyền ở Pháp, Mỹ, Anh chiếm khoảng bao nhiêu tổng số xí nghiệp thế giới?",
+      "options": [
+        "Khoảng 1%",
+        "Khoảng 25%",
+        "Khoảng 50%",
+        "Khoảng 75%"
+      ],
+      "key": "A",
+      "explanation": "SGK Bài 2 nêu các tổ chức độc quyền này chỉ chiếm khoảng 1% tổng số xí nghiệp nhưng chi phối lớn."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "prompt": "Đặc điểm tiêu biểu của chủ nghĩa tư bản hiện đại là gì?",
+      "options": [
+        "Xoá bỏ hoàn toàn kinh tế thị trường",
+        "Kết hợp sức mạnh kinh tế của độc quyền tư nhân với sức mạnh chính trị của nhà nước tư sản",
+        "Quay lại chế độ phong kiến cát cứ",
+        "Chỉ phát triển nông nghiệp tự cung tự cấp"
+      ],
+      "key": "B",
+      "explanation": "CNTB hiện đại kết hợp sức mạnh kinh tế của các tổ chức độc quyền tư nhân với sức mạnh chính trị của nhà nước tư sản."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "prompt": "Cuộc khủng hoảng dầu mỏ mở đầu cho nhiều tác động năng lượng tiêu cực xảy ra năm nào?",
+      "options": [
+        "1949",
+        "1961",
+        "1973",
+        "1991"
+      ],
+      "key": "C",
+      "explanation": "SGK Bài 2 nhắc tới cuộc khủng hoảng dầu mỏ năm 1973."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "prompt": "Phong trào 'Chiếm lấy phố Uôn' (2011) phản ánh vấn đề nổi bật nào?",
+      "options": [
+        "Chiến tranh biên giới châu Âu",
+        "Bất bình đẳng và chênh lệch giàu nghèo (99% chống lại 1%)",
+        "Thiếu hụt lương thực sau CTTG I",
+        "Cải cách chữ viết"
+      ],
+      "key": "B",
+      "explanation": "SGK Bài 2 gắn 'Chiếm lấy phố Uôn' với khẩu hiệu 99% chống lại 1% và bất bình đẳng giàu nghèo."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "prompt": "Đại hội Xô viết toàn Nga lần thứ hai diễn ra vào ngày nào theo lịch mới?",
+      "options": [
+        "7-11-1917",
+        "30-12-1922",
+        "21-1-1924",
+        "1-1-1924"
+      ],
+      "key": "A",
+      "explanation": "Đại hội Xô viết toàn Nga lần thứ hai khai mạc đêm 25-10-1917 (7-11-1917 theo lịch mới)."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "prompt": "Tư tưởng chỉ đạo của Lê-nin khi thành lập Liên Xô gồm nội dung nào?",
+      "options": [
+        "Bình đẳng về mọi mặt, quyền dân tộc tự quyết, cộng đồng anh em",
+        "Đồng hoá cưỡng bức các dân tộc nhỏ",
+        "Ưu tiên tuyệt đối một dân tộc",
+        "Duy trì chế độ đẳng cấp"
+      ],
+      "key": "A",
+      "explanation": "SGK Bài 3 nêu tư tưởng chỉ đạo của Lê-nin là bình đẳng, quyền dân tộc tự quyết và đoàn kết anh em."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "prompt": "Đến năm 1940, Liên Xô gồm bao nhiêu nước cộng hoà?",
+      "options": [
+        "4 nước",
+        "10 nước",
+        "15 nước",
+        "20 nước"
+      ],
+      "key": "C",
+      "explanation": "Khi mới thành lập năm 1922 Liên Xô có 4 nước; đến năm 1940 gồm 15 nước cộng hoà."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "prompt": "V. I. Lê-nin qua đời vào thời gian nào?",
+      "options": [
+        "30-12-1922",
+        "21-1-1924",
+        "1945",
+        "12-1991"
+      ],
+      "key": "B",
+      "explanation": "SGK Bài 3 ghi Lê-nin qua đời ngày 21-1-1924."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "prompt": "Quốc gia Đông Âu nào thành lập Nhà nước dân chủ nhân dân năm 1949 theo Bài 4?",
+      "options": [
+        "Ba Lan",
+        "Ru-ma-ni",
+        "Cộng hoà Dân chủ Đức",
+        "Bun-ga-ri"
+      ],
+      "key": "C",
+      "explanation": "Cộng hoà Dân chủ Đức thành lập năm 1949; các nước kia sớm hơn (1944–1946)."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "prompt": "Giai đoạn 1945 - 1949 ở các nước Đông Âu gắn với nhiệm vụ nào?",
+      "options": [
+        "Hoàn thành cách mạng dân chủ nhân dân (cải cách ruộng đất, quốc hữu hoá...)",
+        "Gia nhập khối quân sự NATO",
+        "Tư nhân hoá toàn bộ hầm mỏ",
+        "Giải thể hệ thống giáo dục"
+      ],
+      "key": "A",
+      "explanation": "Bảng tóm tắt Bài 4 nêu 1945-1949 hoàn thành nhiệm vụ cách mạng dân chủ nhân dân."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "prompt": "Nước Cộng hoà Nhân dân Trung Hoa được thành lập năm nào?",
+      "options": [
+        "1945",
+        "1949",
+        "1954",
+        "1975"
+      ],
+      "key": "B",
+      "explanation": "Năm 1949, nước Cộng hoà Nhân dân Trung Hoa thành lập và lựa chọn con đường đi lên CNXH."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "prompt": "Nước Cộng hoà Dân chủ Nhân dân Lào chính thức thành lập vào thời điểm nào?",
+      "options": [
+        "1945",
+        "1959",
+        "Tháng 12-1975",
+        "1986"
+      ],
+      "key": "C",
+      "explanation": "Tháng 12-1975, nước Cộng hoà Dân chủ Nhân dân Lào thành lập và đi lên xây dựng CNXH."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "prompt": "Việt Nam bắt đầu công cuộc Đổi mới từ năm nào?",
+      "options": [
+        "1975",
+        "1976",
+        "1986",
+        "1991"
+      ],
+      "key": "C",
+      "explanation": "Công cuộc Đổi mới ở Việt Nam bắt đầu từ năm 1986."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "prompt": "Nước Đức thống nhất sau khi Bức tường Béc-lin sụp đổ vào năm nào?",
+      "options": [
+        "1986",
+        "1989",
+        "1990",
+        "1991"
+      ],
+      "key": "C",
+      "explanation": "Sau khi Bức tường Béc-lin sụp đổ (1989), nước Đức thống nhất năm 1990."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "prompt": "Từ năm 2010, quy mô GDP của Trung Quốc vươn lên vị trí nào trên thế giới?",
+      "options": [
+        "Thứ tám",
+        "Thứ năm",
+        "Thứ ba",
+        "Thứ hai"
+      ],
+      "key": "D",
+      "explanation": "SGK Bài 4 ghi từ năm 2010, quy mô GDP Trung Quốc vươn lên vị trí thứ hai thế giới."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "prompt": "Trong công cuộc cải cách mở cửa, Trung Quốc chuyển đổi sang mô hình kinh tế nào?",
+      "options": [
+        "Kinh tế chỉ huy đóng kín",
+        "Kinh tế thị trường xã hội chủ nghĩa",
+        "Kinh tế điền trang phong kiến",
+        "Kinh tế trao đổi hiện vật"
+      ],
+      "key": "B",
+      "explanation": "Trung Quốc chuyển đổi thành công sang nền kinh tế thị trường xã hội chủ nghĩa."
+    },
+    {
+      "id": "q33",
+      "type": "true_false",
+      "prompt": "Về tiền đề cách mạng tư sản (Bài 1), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Kinh tế tư bản chủ nghĩa ra đời trong lòng chế độ phong kiến hoặc thuộc địa.", "answer": true },
+        { "id": "b", "text": "Ở Anh, nông dân không bị tước đoạt ruộng đất trước cách mạng.", "answer": false },
+        { "id": "c", "text": "Ở các cuộc cách mạng nổ ra sớm như Hà Lan, Anh, tôn giáo cải cách từng được dùng làm ngọn cờ tập hợp.", "answer": true },
+        { "id": "d", "text": "Mâu thuẫn xã hội không ảnh hưởng tới sự bùng nổ cách mạng tư sản.", "answer": false }
+      ],
+      "explanation": "Kinh tế TBCN phát triển vướng rào cản phong kiến/thuộc địa; nông dân Anh bị tước đoạt ruộng đất."
+    },
+    {
+      "id": "q34",
+      "type": "true_false",
+      "prompt": "Về sự xác lập và mở rộng CNTB (Bài 2), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Sau Cách mạng tư sản Anh và Pháp, CNTB từng bước được xác lập ở châu Âu.", "answer": true },
+        { "id": "b", "text": "Đầu thập kỉ 70 của thế kỉ XIX, CNTB được xác lập trên phạm vi thế giới.", "answer": true },
+        { "id": "c", "text": "Cuối thế kỉ XIX - đầu thế kỉ XX, các nước tư bản giảm xâm lược thuộc địa.", "answer": false },
+        { "id": "d", "text": "Duy tân Minh Trị giúp Nhật Bản tránh bị xâm lược và chuyển sang đế quốc chủ nghĩa.", "answer": true }
+      ],
+      "explanation": "Nhu cầu nguyên liệu, thị trường khiến các nước đế quốc đẩy mạnh xâm lược thuộc địa."
+    },
+    {
+      "id": "q35",
+      "type": "true_false",
+      "prompt": "Về tổ chức độc quyền và CNTB hiện đại (Bài 2), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Thời kì đầu xác lập CNTB là thời kì tự do cạnh tranh.", "answer": true },
+        { "id": "b", "text": "Tổ chức độc quyền làm giảm hẳn vai trò của các nhà tư bản lớn.", "answer": false },
+        { "id": "c", "text": "CNTB hiện đại có sức sản xuất cao nhờ khoa học - công nghệ và khả năng tự điều chỉnh.", "answer": true },
+        { "id": "d", "text": "Nhóm G7 được sáng lập năm 1976 gồm 7 nước tư bản phát triển.", "answer": true }
+      ],
+      "explanation": "Tổ chức độc quyền tập trung sản xuất/tiêu thụ vào tay tư bản lớn để thu lợi nhuận cao."
+    },
+    {
+      "id": "q36",
+      "type": "true_false",
+      "prompt": "Về quá trình thành lập Liên Xô (Bài 3), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Trong chiến đấu chống thù trong, giặc ngoài (1918-1921), các nước cộng hoà Xô viết đã đoàn kết.", "answer": true },
+        { "id": "b", "text": "Hiến pháp năm 1924 hoàn thành quá trình thành lập Nhà nước Liên bang Xô viết.", "answer": true },
+        { "id": "c", "text": "Khi mới thành lập, Liên Xô gồm 15 nước cộng hoà.", "answer": false },
+        { "id": "d", "text": "Sau khi Lê-nin qua đời, Xta-lin tiếp tục lãnh đạo công cuộc xây dựng và bảo vệ Liên Xô.", "answer": true }
+      ],
+      "explanation": "Liên Xô mới thành lập gồm 4 nước (Nga, U-crai-na, Bê-lô-rút-xi-a, Ngoại Cáp-ca-dơ); đến 1940 mới là 15 nước."
+    },
+    {
+      "id": "q37",
+      "type": "true_false",
+      "prompt": "Về ý nghĩa sự ra đời của Liên Xô (Bài 3), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Mở ra con đường giải quyết vấn đề dân tộc trên cơ sở bình đẳng, giúp đỡ lẫn nhau.", "answer": true },
+        { "id": "b", "text": "Trở thành chỗ dựa tinh thần, vật chất cho phong trào cách mạng thế giới.", "answer": true },
+        { "id": "c", "text": "Không có tác động gì đến phong trào giải phóng dân tộc ở châu Á, Phi, Mỹ La-tinh.", "answer": false },
+        { "id": "d", "text": "Tạo tiền đề cho sự ra đời của hệ thống xã hội chủ nghĩa.", "answer": true }
+      ],
+      "explanation": "Liên Xô cổ vũ mạnh mẽ phong trào giải phóng dân tộc và tạo tiền đề cho hệ thống XHCN."
+    },
+    {
+      "id": "q38",
+      "type": "true_false",
+      "prompt": "Về sự mở rộng CNXH sau CTTG II (Bài 4), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Thắng lợi của Hồng quân Liên Xô tạo điều kiện thuận lợi cho Đông Âu giành chính quyền.", "answer": true },
+        { "id": "b", "text": "Từ 1949 đến giữa những năm 70, các nước Đông Âu công nghiệp hoá, điện khí hoá.", "answer": true },
+        { "id": "c", "text": "Từ năm 1961, Cu-ba bước vào thời kì xây dựng xã hội chủ nghĩa.", "answer": true },
+        { "id": "d", "text": "Sau CTTG II, CNXH thu hẹp chỉ còn ở châu Âu.", "answer": false }
+      ],
+      "explanation": "Sau CTTG II, CNXH mở rộng ra Đông Âu, châu Á và Mỹ La-tinh thành hệ thống thế giới."
+    },
+    {
+      "id": "q39",
+      "type": "true_false",
+      "prompt": "Về khủng hoảng và sụp đổ ở Đông Âu và Liên Xô (Bài 4), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Áp dụng máy móc mô hình tập trung, quan liêu, bao cấp kéo dài là nguyên nhân cơ bản.", "answer": true },
+        { "id": "b", "text": "Chậm áp dụng thành tựu khoa học - công nghệ hiện đại làm năng suất suy giảm.", "answer": true },
+        { "id": "c", "text": "Sai lầm trong cải cách, cải tổ và xoá bỏ vai trò lãnh đạo của Đảng Cộng sản đẩy khủng hoảng trầm trọng.", "answer": true },
+        { "id": "d", "text": "Liên Xô tan rã vào tháng 12-1991 sau hơn 70 năm tồn tại.", "answer": true }
+      ],
+      "explanation": "Cả 4 nhận định đều khớp nội dung mục 2, Bài 4 SGK."
+    },
+    {
+      "id": "q40",
+      "type": "true_false",
+      "prompt": "Về CNXH từ 1991 đến nay (Bài 4), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Trung Quốc, Việt Nam, Lào kiên định con đường XHCN và đạt nhiều thành tựu.", "answer": true },
+        { "id": "b", "text": "Ở Cu-ba, giáo dục và y tế miễn phí vẫn được ưu tiên hàng đầu.", "answer": true },
+        { "id": "c", "text": "Thâm Quyến phát triển từ làng chài thành đặc khu kinh tế, trung tâm công nghệ cao.", "answer": true },
+        { "id": "d", "text": "GDP của Trung Quốc năm 1978 đã đạt hơn 114 nghìn tỉ nhân dân tệ.", "answer": false }
+      ],
+      "explanation": "Năm 1978 GDP Trung Quốc là 367,9 tỉ nhân dân tệ; mốc hơn 114 nghìn tỉ là năm 2021."
+    }
+  ]
+}
