@@ -1,0 +1,47 @@
+name: Build exam index
+
+on:
+  push:
+    paths:
+      - "exams/*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan exams and generate index.json
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("exams")
+          exams = []
+          for path in sorted(root.glob("*.json")):
+              if path.name == "index.json":
+                  continue
+              try:
+                  data = json.loads(path.read_text(encoding="utf-8"))
+                  meta = data.get("meta", {})
+                  exams.append({
+                      "file": f"exams/{path.name}",
+                      "id": meta.get("id", path.stem),
+                      "title": meta.get("title", path.stem),
+                      "subject": meta.get("subject", "Mixed")
+                  })
+              except json.JSONDecodeError as error:
+                  raise SystemExit(f"Malformed exam JSON: {path}: {error}")
+          (root / "index.json").write_text(json.dumps({"exams": exams}, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+      - name: Commit index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exams/index.json
+          git diff --cached --quiet || git commit -m "Build exam index"
+          git push
