@@ -78,10 +78,13 @@ async function loadExams() {
   try { imported = await storage.getImportedExams(); }
   catch (error) { toast(error.message); }
   state.imported = imported;
-  state.exams = [
-    ...bundled,
-    ...imported.map(exam => ({ id: exam.meta?.id || exam.id, meta: exam.meta || {}, exam }))
-  ];
+  const examsById = new Map(bundled.map(entry => [entry.id, entry]));
+  // Imported exams take precedence over bundled exams when their IDs collide.
+  for (const exam of imported) {
+    const id = exam.meta?.id || exam.id;
+    if (id) examsById.set(id, { id, meta: exam.meta || {}, exam });
+  }
+  state.exams = [...examsById.values()];
   renderExamBank();
 }
 
@@ -187,13 +190,15 @@ function renderVaultCount() {
 }
 
 async function loadExam(entry) {
-  if (entry.exam) return entry.exam;
-  const response = await fetch(`./${entry.file}?v=${Date.now()}`);
-  if (!response.ok) throw new Error(`Không tải được đề ${entry.meta.title || entry.id} (${response.status}).`);
-  const exam = await response.json();
-  if (exam.meta?.id !== entry.id) throw new Error(`ID không đồng bộ giữa index và meta.id: ${entry.id}.`);
+  let exam = entry.exam;
+  if (!exam) {
+    const response = await fetch(`./${entry.file}?v=${Date.now()}`);
+    if (!response.ok) throw new Error(`Không tải được đề ${entry.meta.title || entry.id} (${response.status}).`);
+    exam = await response.json();
+  }
   const errors = validateExam(exam);
   if (errors.length) throw new Error(`Đề "${entry.meta.title || entry.id}" không hợp lệ:\n${errors.join("\n")}`);
+  if (exam.meta.id !== entry.id) throw new Error(`ID không đồng bộ giữa index và meta.id: ${entry.id}.`);
   if (exam.id && exam.id !== exam.meta.id) throw new Error(`ID gốc không đồng bộ với meta.id trong đề ${entry.id}.`);
   exam.id = exam.meta.id;
   entry.exam = exam;
@@ -483,9 +488,9 @@ function bindQuestionActions(root) {
     card.querySelector("[data-action='short']")?.addEventListener("keydown", event => {
       if (event.key !== "Enter") return;
       event.preventDefault();
-      const questions = state.activeExam.questions;
-      const index = questions.findIndex(item => item.id === questionId);
-      if (index >= 0 && index < questions.length - 1) scrollQuestionIntoView($$(".question-card")[index + 1]);
+      const cards = visibleQuestionCards();
+      const index = cards.findIndex(item => item.dataset.questionId === questionId);
+      if (index >= 0 && index < cards.length - 1) scrollQuestionIntoView(cards[index + 1]);
       else submitExam(false);
     });
   });
@@ -543,20 +548,28 @@ function gradePracticeQuestion(question) {
   if (card) updateOnlyQuestion(card, question);
 }
 
+function visibleQuestionCards() {
+  return $$("#question-pane .question-card:not(.filtered-out)");
+}
+
 function renderPalette() {
   const palette = $("#question-palette");
   const questions = state.activeExam.questions || [];
-  const currentIndex = Math.max(0, Math.min(questions.length - 1, state.currentQuestionIndex || 0));
-  $("#palette-count").textContent = `${questions.length ? currentIndex + 1 : 0}/${questions.length}`;
-  palette.innerHTML = questions.map((question, index) => {
+  const cards = visibleQuestionCards();
+  const questionsById = new Map(questions.map((question, index) => [question.id, { question, index }]));
+  const visibleQuestions = cards.map(card => questionsById.get(card.dataset.questionId)).filter(Boolean);
+  const currentQuestionId = questions[state.currentQuestionIndex]?.id;
+  const currentVisibleIndex = cards.findIndex(card => card.dataset.questionId === currentQuestionId);
+  $("#palette-count").textContent = `${visibleQuestions.length ? Math.max(0, currentVisibleIndex) + 1 : 0}/${visibleQuestions.length}`;
+  palette.innerHTML = visibleQuestions.map(({ question, index }) => {
     let status = "";
     if (state.grading?.results?.[question.id]) status = state.grading.results[question.id].status;
     else if (state.flags[question.id]) status = "flagged";
     else if (isAnswered(question, state.answers[question.id])) status = "answered";
-    return `<button class="palette-btn ${status}" type="button" data-palette-index="${index}" title="Câu ${index + 1}">${index + 1}</button>`;
+    return `<button class="palette-btn ${status}" type="button" data-palette-id="${escapeHTML(question.id)}" title="Câu ${index + 1}">${index + 1}</button>`;
   }).join("");
-  palette.querySelectorAll("[data-palette-index]").forEach(button => button.addEventListener("click", () => {
-    const card = $$(".question-card")[Number(button.dataset.paletteIndex)];
+  palette.querySelectorAll("[data-palette-id]").forEach(button => button.addEventListener("click", () => {
+    const card = cards.find(item => item.dataset.questionId === button.dataset.paletteId);
     if (card) scrollQuestionIntoView(card);
     palette.classList.add("hidden");
     $("#palette-toggle").setAttribute("aria-expanded", "false");
@@ -565,8 +578,17 @@ function renderPalette() {
 
 function observeQuestionCards() {
   state.questionObserver?.disconnect();
-  const cards = $$("#question-pane .question-card:not(.filtered-out)");
-  if (!cards.length) return;
+  const cards = visibleQuestionCards();
+  if (!cards.length) {
+    state.currentQuestionIndex = 0;
+    renderPalette();
+    return;
+  }
+  if (!cards.some(card => card.dataset.questionId === state.activeExam.questions[state.currentQuestionIndex]?.id)) {
+    state.currentQuestionIndex = state.activeExam.questions.findIndex(question =>
+      question.id === cards[0].dataset.questionId);
+    renderPalette();
+  }
   const updateCurrent = entries => {
     const visible = entries.filter(entry => entry.isIntersecting)
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -575,7 +597,6 @@ function observeQuestionCards() {
       question.id === visible.target.dataset.questionId);
     renderPalette();
   };
-  state.currentQuestionIndex = Math.max(0, state.currentQuestionIndex || 0);
   state.questionObserver = new IntersectionObserver(updateCurrent, { threshold:[0.1, 0.35, 0.6] });
   cards.forEach(card => state.questionObserver.observe(card));
 }
@@ -590,7 +611,7 @@ function scrollQuestionIntoView(card) {
 }
 
 function moveQuestion(step) {
-  const cards = $$("#question-pane .question-card");
+  const cards = visibleQuestionCards();
   if (!cards.length) return;
   const headerBottom = $(".exam-header").getBoundingClientRect().bottom;
   const anchor = Math.max(headerBottom + 24, window.innerHeight * 0.35);
@@ -927,7 +948,7 @@ function bindNavigation() {
     if (!$("#workspace-view").classList.contains("hidden")) {
       if (event.target instanceof Element && event.target.matches("input,textarea,select,[contenteditable='true']")) return;
       if (/^[1-4a-dA-D]$/.test(event.key)) {
-        const cards = $$(".question-card");
+        const cards = visibleQuestionCards();
         const card = cards.find(item => item === document.activeElement?.closest(".question-card")) || cards[0];
         if (!card) return;
         const key = /^[a-dA-D]$/.test(event.key) ? event.key.toUpperCase() : String.fromCharCode(64 + Number(event.key));

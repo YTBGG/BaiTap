@@ -50,21 +50,54 @@ export async function saveImportedExam(exam) {
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction("exams", "readwrite");
-    tx.objectStore("exams").put(synchronizedExam);
+    const store = tx.objectStore("exams");
+    const request = store.getAll();
+    request.onsuccess = () => {
+      for (const record of request.result || []) {
+        if (record.id !== id && record.meta?.id === id) store.delete(record.id);
+      }
+      store.put(synchronizedExam);
+    };
+    request.onerror = () => reject(request.error || new Error("Không đọc được đề đã lưu."));
     tx.oncomplete = () => resolve(synchronizedExam);
     tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error("Không thể cập nhật đề đã lưu."));
   });
 }
 
 export async function getImportedExams() {
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction("exams", "readonly");
-    const request = tx.objectStore("exams").getAll();
-    request.onsuccess = () => resolve((request.result || []).map(exam => ({
-      ...exam, id: exam.meta?.id || exam.id
-    })));
-    request.onerror = () => reject(request.error);
+    const tx = db.transaction("exams", "readwrite");
+    const store = tx.objectStore("exams");
+    const request = store.getAll();
+    let imported = [];
+    request.onsuccess = () => {
+      const records = request.result || [];
+      const canonical = new Map(records
+        .filter(record => record.meta?.id && record.id === record.meta.id)
+        .map(record => [record.meta.id, record]));
+      const deduplicated = new Map(canonical);
+      for (const record of records) {
+        const id = record.meta?.id || record.id;
+        if (record.meta?.id && record.id !== id) {
+          store.delete(record.id);
+          if (!canonical.has(id)) {
+            const migrated = { ...record, id };
+            store.put(migrated);
+            canonical.set(id, migrated);
+            deduplicated.set(id, migrated);
+          }
+        } else if (!deduplicated.has(id)) {
+          deduplicated.set(id, record);
+        }
+      }
+      imported = [...deduplicated.values()];
+    };
+    request.onerror = () => reject(request.error || new Error("Không đọc được đề đã lưu."));
+    tx.oncomplete = () => resolve(imported);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error("Không thể đồng bộ ID đề đã lưu."));
   });
 }
 

@@ -1,0 +1,380 @@
+{
+  "id": "toan11-kntt-de1",
+  "title": "Toán 11 (KNTT) - Đề số 1",
+  "subject": "math",
+  "grade": 11,
+  "duration": 90,
+  "description": "Đề kiểm tra tổng hợp Toán 11 Tập 1 (Bài 1–17) gồm 3 phần: Trắc nghiệm 4 phương án, Đúng/Sai 4 ý và Trả lời ngắn.",
+  "passages": {
+    "p_tf_1": {
+      "label": "Phần II · Câu 1 (Lượng giác)",
+      "title": "Góc lượng giác α",
+      "content": [
+        "Cho góc lượng giác $\\alpha$ thỏa mãn $\\sin \\alpha = \\frac{3}{5}$ và $\\frac{\\pi}{2} < \\alpha < \\pi$."
+      ],
+      "svg": null
+    },
+    "p_tf_2": {
+      "label": "Phần II · Câu 2 (Dãy số & Cấp số)",
+      "title": "Dãy số truy hồi",
+      "content": [
+        "Cho dãy số $(u_n)$ xác định bởi $u_1 = 2$ và $u_n = u_{n-1} + 3$ với mọi $n \\ge 2$."
+      ],
+      "svg": null
+    },
+    "p_tf_3": {
+      "label": "Phần II · Câu 3 (Hình học không gian)",
+      "title": "Hình chóp S.ABCD",
+      "content": [
+        "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M, N$ lần lượt là trung điểm của $SA, SB$."
+      ],
+      "svg": null
+    },
+    "p_tf_4": {
+      "label": "Phần II · Câu 4 (Giới hạn & Hàm số liên tục)",
+      "title": "Hàm số f(x)",
+      "content": [
+        "Cho hàm số $f(x) = \\begin{cases} \\frac{x^2 - 4}{x - 2} & \\text{khi } x \\neq 2 \\\\ m & \\text{khi } x = 2 \\end{cases}$."
+      ],
+      "svg": null
+    }
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "part": "I",
+      "text": "Đổi số đo của góc $\\frac{5\\pi}{6}$ sang đơn vị độ ta được:",
+      "options": [
+        "$120^\\circ$",
+        "$150^\\circ$",
+        "$135^\\circ$",
+        "$210^\\circ$"
+      ],
+      "answer": 1,
+      "explanation": "Ta có $\\frac{5\\pi}{6} = \\frac{5 \\cdot 180^\\circ}{6} = 150^\\circ$."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "part": "I",
+      "text": "Với mọi $a, b$, công thức nào sau đây đúng?",
+      "options": [
+        "$\\cos(a - b) = \\cos a \\cos b - \\sin a \\sin b$",
+        "$\\sin(a + b) = \\sin a \\cos b - \\cos a \\sin b$",
+        "$\\cos(a + b) = \\cos a \\cos b - \\sin a \\sin b$",
+        "$\\sin(a - b) = \\sin a \\cos b + \\cos a \\sin b$"
+      ],
+      "answer": 2,
+      "explanation": "Theo công thức cộng lượng giác: $\\cos(a + b) = \\cos a \\cos b - \\sin a \\sin b$."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "part": "I",
+      "text": "Tập giá trị của hàm số $y = 2\\sin x - 1$ là:",
+      "options": [
+        "$[-1; 1]$",
+        "$[-2; 2]$",
+        "$[-3; 1]$",
+        "$[0; 3]$"
+      ],
+      "answer": 2,
+      "explanation": "Vì $-1 \\le \\sin x \\le 1 \\Rightarrow -2 \\le 2\\sin x \\le 2 \\Rightarrow -3 \\le 2\\sin x - 1 \\le 1$."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "part": "I",
+      "text": "Nghiệm của phương trình $\\cos x = 0$ là:",
+      "options": [
+        "$x = k\\pi$ ($k \\in \\mathbb{Z}$)",
+        "$x = \\frac{\\pi}{2} + k2\\pi$ ($k \\in \\mathbb{Z}$)",
+        "$x = \\frac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$)",
+        "$x = k2\\pi$ ($k \\in \\mathbb{Z}$)"
+      ],
+      "answer": 2,
+      "explanation": "Phương trình lượng giác cơ bản $\\cos x = 0 \\Leftrightarrow x = \\frac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$)."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "part": "I",
+      "text": "Cho dãy số $(u_n)$ với $u_n = 3n - 2$. Năm số hạng đầu của dãy số là:",
+      "options": [
+        "$1, 4, 7, 10, 13$",
+        "$3, 6, 9, 12, 15$",
+        "$1, 3, 5, 7, 9$",
+        "$-2, 1, 4, 7, 10$"
+      ],
+      "answer": 0,
+      "explanation": "Thay lần lượt $n = 1, 2, 3, 4, 5$ vào $u_n = 3n - 2$ ta được $1, 4, 7, 10, 13$."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "part": "I",
+      "text": "Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 3$. Giá trị của $u_{10}$ bằng:",
+      "options": [
+        "$32$",
+        "$29$",
+        "$27$",
+        "$35$"
+      ],
+      "answer": 1,
+      "explanation": "$u_{10} = u_1 + 9d = 2 + 9 \\cdot 3 = 29$."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "part": "I",
+      "text": "Cho cấp số nhân $(u_n)$ với $u_1 = 5$ và công bội $q = -2$. Số hạng thứ 4 của cấp số nhân là:",
+      "options": [
+        "$40$",
+        "$-40$",
+        "$20$",
+        "$-20$"
+      ],
+      "answer": 1,
+      "explanation": "$u_4 = u_1 \\cdot q^3 = 5 \\cdot (-2)^3 = -40$."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "part": "I",
+      "text": "Cho bảng phân bố tần số ghép nhóm về thời gian (phút) tập thể dục của học sinh. Nhóm $[20; 40)$ có giá trị đại diện là:",
+      "options": [
+        "$20$",
+        "$40$",
+        "$30$",
+        "$10$"
+      ],
+      "answer": 2,
+      "explanation": "Giá trị đại diện của nhóm $[a; b)$ là $\\frac{a+b}{2} = \\frac{20+40}{2} = 30$."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "part": "I",
+      "text": "Trong không gian, cho 4 điểm $A, B, C, D$ không đồng phẳng. Có bao nhiêu mặt phẳng đi qua 3 trong số 4 điểm đó?",
+      "options": [
+        "$3$",
+        "$4$",
+        "$6$",
+        "$1$"
+      ],
+      "answer": 1,
+      "explanation": "Có $C_4^3 = 4$ mặt phẳng: $(ABC), (ABD), (ACD), (BCD)$."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "part": "I",
+      "text": "Trong không gian, cho đường thẳng $a$ không nằm trong mặt phẳng $(P)$ và $a$ song song với đường thẳng $b$ nằm trong $(P)$. Khẳng định nào sau đây đúng?",
+      "options": [
+        "$a$ cắt $(P)$",
+        "$a \\subset (P)$",
+        "$a // (P)$",
+        "$a$ và $(P)$ chéo nhau"
+      ],
+      "answer": 2,
+      "explanation": "Theo định lí dấu hiệu nhận biết đường thẳng song song mặt phẳng, ta có $a // (P)$."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "part": "I",
+      "text": "Giá trị của giới hạn $\\lim \\frac{2n + 1}{n - 3}$ bằng:",
+      "options": [
+        "$0$",
+        "$2$",
+        "$-\\frac{1}{3}$",
+        "$+\\infty$"
+      ],
+      "answer": 1,
+      "explanation": "Chia cả tử và mẫu cho $n$: $\\lim \\frac{2 + 1/n}{1 - 3/n} = 2$."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "part": "I",
+      "text": "Giá trị của giới hạn $\\lim_{x \\to 2} (x^2 - 3x + 1)$ bằng:",
+      "options": [
+        "$-1$",
+        "$1$",
+        "$3$",
+        "$11$"
+      ],
+      "answer": 0,
+      "explanation": "Thay $x = 2$ vào biểu thức: $2^2 - 3(2) + 1 = 4 - 6 + 1 = -1$."
+    },
+    {
+      "id": "q13",
+      "type": "true_false",
+      "part": "II",
+      "passageId": "p_tf_1",
+      "text": "Xét tính đúng/sai của các mệnh đề sau:",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "$\\cos \\alpha > 0$.",
+          "answer": false
+        },
+        {
+          "id": "b",
+          "text": "$\\cos \\alpha = -\\frac{4}{5}$.",
+          "answer": true
+        },
+        {
+          "id": "c",
+          "text": "$\\sin 2\\alpha = -\\frac{24}{25}$.",
+          "answer": true
+        },
+        {
+          "id": "d",
+          "text": "Phương trình $\\sin x = \\frac{3}{5}$ vô nghiệm trên khoảng $(0; \\pi)$.",
+          "answer": false
+        }
+      ],
+      "explanation": "a) Sai vì $\\frac{\\pi}{2} < \\alpha < \\pi$ (góc phần tư II) nên $\\cos \\alpha < 0$. b) Đúng vì $\\cos \\alpha = -\\sqrt{1 - (3/5)^2} = -4/5$. c) Đúng vì $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha = 2(3/5)(-4/5) = -24/25$. d) Sai vì $\\alpha \\in (0; \\pi)$ chính là một nghiệm."
+    },
+    {
+      "id": "q14",
+      "type": "true_false",
+      "part": "II",
+      "passageId": "p_tf_2",
+      "text": "Xét tính đúng/sai của các mệnh đề sau:",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "$(u_n)$ là một cấp số cộng với công sai $d = 3$.",
+          "answer": true
+        },
+        {
+          "id": "b",
+          "text": "$(u_n)$ là một dãy số tăng.",
+          "answer": true
+        },
+        {
+          "id": "c",
+          "text": "Số hạng tổng quát của dãy là $u_n = 3n - 1$.",
+          "answer": true
+        },
+        {
+          "id": "d",
+          "text": "Tổng 10 số hạng đầu của dãy là $S_{10} = 155$.",
+          "answer": true
+        }
+      ],
+      "explanation": "a) Đúng vì $u_n - u_{n-1} = 3$. b) Đúng vì $d = 3 > 0$. c) Đúng vì $u_n = 2 + (n-1)3 = 3n - 1$. d) Đúng vì $S_{10} = \\frac{10(2\\cdot 2 + 9\\cdot 3)}{2} = 155$."
+    },
+    {
+      "id": "q15",
+      "type": "true_false",
+      "part": "II",
+      "passageId": "p_tf_3",
+      "text": "Xét tính đúng/sai của các mệnh đề sau:",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "$MN // AB$.",
+          "answer": true
+        },
+        {
+          "id": "b",
+          "text": "$MN$ và $CD$ chéo nhau.",
+          "answer": false
+        },
+        {
+          "id": "c",
+          "text": "$MN // (ABCD)$.",
+          "answer": true
+        },
+        {
+          "id": "d",
+          "text": "Giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng qua $S$ và song song với $AB$.",
+          "answer": true
+        }
+      ],
+      "explanation": "a) Đúng (đường trung bình $\\Delta SAB$). b) Sai vì $MN // AB$ và $AB // CD \\Rightarrow MN // CD$ (đồng phẳng). c) Đúng vì $MN // AB \\subset (ABCD)$. d) Đúng theo định lí giao tuyến."
+    },
+    {
+      "id": "q16",
+      "type": "true_false",
+      "part": "II",
+      "passageId": "p_tf_4",
+      "text": "Xét tính đúng/sai của các mệnh đề sau:",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "Tập xác định của hàm số là $\\mathbb{R}$.",
+          "answer": true
+        },
+        {
+          "id": "b",
+          "text": "$\\lim_{x \\to 2} f(x) = 4$.",
+          "answer": true
+        },
+        {
+          "id": "c",
+          "text": "Hàm số liên tục tại $x = 2$ khi và chỉ khi $m = 2$.",
+          "answer": false
+        },
+        {
+          "id": "d",
+          "text": "Với $m = 4$, hàm số liên tục trên toàn bộ tập số thực $\\mathbb{R}$.",
+          "answer": true
+        }
+      ],
+      "explanation": "a) Đúng. b) Đúng vì $\\lim_{x \\to 2} \\frac{(x-2)(x+2)}{x-2} = \\lim_{x \\to 2} (x+2) = 4$. c) Sai, phải là $m = 4$. d) Đúng."
+    },
+    {
+      "id": "q17",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Một đường tròn có bán kính $20\\text{ cm}$. Độ dài cung tròn có số đo $1,5\\text{ rad}$ là bao nhiêu cm?",
+      "answer": "30",
+      "explanation": "Độ dài cung tròn $l = R\\alpha = 20 \\cdot 1,5 = 30\\text{ cm}$."
+    },
+    {
+      "id": "q18",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Số nghiệm của phương trình $\\sin x = \\frac{1}{2}$ trên đoạn $[0; 2\\pi]$ là bao nhiêu?",
+      "answer": "2",
+      "explanation": "Hai nghiệm là $x = \\frac{\\pi}{6}$ và $x = \\frac{5\\pi}{6}$."
+    },
+    {
+      "id": "q19",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Cần lấy tổng của bao nhiêu số hạng đầu của cấp số cộng $2, 5, 8, \\dots$ để được kết quả bằng $345$?",
+      "answer": "15",
+      "explanation": "$S_n = \\frac{n(2\\cdot 2 + (n-1)\\cdot 3)}{2} = 345 \\Leftrightarrow 3n^2 + n - 690 = 0 \\Rightarrow n = 15$."
+    },
+    {
+      "id": "q20",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Khảo sát cân nặng (kg) của 42 học sinh lớp 11D: $[40,5;45,5): 10$; $[45,5;50,5): 7$; $[50,5;55,5): 16$; $[55,5;60,5): 4$; $[60,5;65,5): 2$; $[65,5;70,5): 3$. Tính cân nặng trung bình (làm tròn đến 2 chữ số thập phân).",
+      "answer": "51.81",
+      "explanation": "Giá trị đại diện: $43, 48, 53, 58, 63, 68$. Trung bình $\\bar{x} = \\frac{10\\cdot 43 + 7\\cdot 48 + 16\\cdot 53 + 4\\cdot 58 + 2\\cdot 63 + 3\\cdot 68}{42} = \\frac{2176}{42} \\approx 51,81$."
+    },
+    {
+      "id": "q21",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Cho tứ diện $SABC$. Trên $SA$ lấy $A_1, A_2$ sao cho $AA_1 = A_1A_2 = A_2S$. Hai mặt phẳng $(P), (Q)$ song song với $(ABC)$ lần lượt đi qua $A_1, A_2$ cắt $SB$ tại $B_1, B_2$. Biết $SB = 9\\text{ cm}$, tính độ dài $BB_1$ (cm).",
+      "answer": "3",
+      "explanation": "Theo định lí Thalès trong không gian, 3 mặt phẳng song song chắn trên $SA, SB$ các đoạn tỉ lệ bằng nhau: $BB_1 = B_1B_2 = B_2S = \\frac{9}{3} = 3\\text{ cm}$."
+    },
+    {
+      "id": "q22",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Tính giới hạn $L = \\lim \\frac{3n^2 - n + 2}{2n^2 + 5}$.",
+      "answer": "1.5",
+      "explanation": "Chia cả tử và mẫu cho $n^2$, ta được $L = \\frac{3}{2} = 1,5$."
+    }
+  ]
+}

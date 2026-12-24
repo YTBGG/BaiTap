@@ -1,0 +1,380 @@
+{
+  "id": "toan11-kntt-de3",
+  "title": "Toán 11 (KNTT) - Đề số 3",
+  "subject": "math",
+  "grade": 11,
+  "duration": 90,
+  "description": "Đề kiểm tra tổng hợp Toán 11 Tập 1 (Bài 1–17) gồm 3 phần: Trắc nghiệm 4 phương án, Đúng/Sai 4 ý và Trả lời ngắn.",
+  "passages": {
+    "p_tf_1": {
+      "label": "Phần II · Câu 1 (Hàm số lượng giác)",
+      "title": "Hàm số y = sin x",
+      "content": [
+        "Cho hàm số $y = \\sin x$."
+      ],
+      "svg": null
+    },
+    "p_tf_2": {
+      "label": "Phần II · Câu 2 (Cấp số nhân)",
+      "title": "Cấp số nhân số hạng dương",
+      "content": [
+        "Cho cấp số nhân $(u_n)$ gồm các số hạng dương với $u_1 = 3, q = 2$."
+      ],
+      "svg": null
+    },
+    "p_tf_3": {
+      "label": "Phần II · Câu 3 (Hình học không gian)",
+      "title": "Hình hộp ABCD.A'B'C'D'",
+      "content": [
+        "Cho hình hộp $ABCD.A'B'C'D'$."
+      ],
+      "svg": null
+    },
+    "p_tf_4": {
+      "label": "Phần II · Câu 4 (Giới hạn & Liên tục)",
+      "title": "Tính chất giới hạn và liên tục",
+      "content": [
+        "Xét tính liên tục của hàm số và các giới hạn sau."
+      ],
+      "svg": null
+    }
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "part": "I",
+      "text": "Công thức nào sau đây là sai?",
+      "options": [
+        "$\\sin(\\pi - \\alpha) = \\sin \\alpha$",
+        "$\\cos(\\pi - \\alpha) = \\cos \\alpha$",
+        "$\\sin(\\pi + \\alpha) = -\\sin \\alpha$",
+        "$\\cos(\\pi + \\alpha) = -\\cos \\alpha$"
+      ],
+      "answer": 1,
+      "explanation": "Đúng phải là $\\cos(\\pi - \\alpha) = -\\cos \\alpha$."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "part": "I",
+      "text": "Công thức hạ bậc nào sau đây đúng?",
+      "options": [
+        "$\\cos^2 a = \\frac{1 + \\cos 2a}{2}$",
+        "$\\cos^2 a = \\frac{1 - \\cos 2a}{2}$",
+        "$\\sin^2 a = \\frac{1 + \\cos 2a}{2}$",
+        "$\\sin^2 a = \\frac{1 + \\sin 2a}{2}$"
+      ],
+      "answer": 0,
+      "explanation": "Theo công thức hạ bậc: $\\cos^2 a = \\frac{1 + \\cos 2a}{2}$."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "part": "I",
+      "text": "Tập xác định của hàm số $y = \\tan x$ là:",
+      "options": [
+        "$\\mathbb{R} \\setminus \\{k\\pi \\mid k \\in \\mathbb{Z}\\}$",
+        "$\\mathbb{R} \\setminus \\{\\frac{\\pi}{2} + k\\pi \\mid k \\in \\mathbb{Z}\\}$",
+        "$\\mathbb{R} \\setminus \\{k2\\pi \\mid k \\in \\mathbb{Z}\\}$",
+        "$\\mathbb{R}$"
+      ],
+      "answer": 1,
+      "explanation": "Điều kiện $\\cos x \\neq 0 \\Leftrightarrow x \\neq \\frac{\\pi}{2} + k\\pi$."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "part": "I",
+      "text": "Phương trình $\\sin x = m$ có nghiệm khi và chỉ khi:",
+      "options": [
+        "$m > 1$",
+        "$m < -1$",
+        "$|m| \\le 1$",
+        "$m \\in \\mathbb{R}$"
+      ],
+      "answer": 2,
+      "explanation": "Vì tập giá trị của $\\sin x$ là $[-1; 1]$."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "part": "I",
+      "text": "Dãy số Fibonacci $(F_n)$ có $F_1 = 1, F_2 = 1$ và $F_n = F_{n-1} + F_{n-2}$ ($n \\ge 3$). Giá trị của $F_5$ là:",
+      "options": [
+        "$3$",
+        "$5$",
+        "$8$",
+        "$13$"
+      ],
+      "answer": 1,
+      "explanation": "$F_3 = 2, F_4 = 3, F_5 = 5$."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "part": "I",
+      "text": "Giá một chiếc ô tô mới là 680 triệu đồng, mỗi năm giảm 55 triệu đồng. Sau 5 năm giá trị còn lại là:",
+      "options": [
+        "$405$ triệu",
+        "$460$ triệu",
+        "$350$ triệu",
+        "$450$ triệu"
+      ],
+      "answer": 0,
+      "explanation": "$680 - 5 \\cdot 55 = 405$ triệu đồng."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "part": "I",
+      "text": "Cho dãy số $u_n = 5^n$. Dãy số này là:",
+      "options": [
+        "Cấp số cộng với $d = 5$",
+        "Cấp số nhân với $q = 5$",
+        "Cấp số nhân với $u_1 = 1$",
+        "Dãy số giảm"
+      ],
+      "answer": 1,
+      "explanation": "$\\frac{u_{n+1}}{u_n} = 5$ không đổi, nên là CSN với $q = 5, u_1 = 5$."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "part": "I",
+      "text": "Mốt của mẫu số liệu ghép nhóm chỉ được định nghĩa cho mẫu ghép nhóm có:",
+      "options": [
+        "Số nhóm là số lẻ",
+        "Tần số bằng nhau",
+        "Độ dài các nhóm bằng nhau",
+        "Cỡ mẫu lớn hơn 50"
+      ],
+      "answer": 2,
+      "explanation": "Điều kiện để tính mốt của mẫu số liệu ghép nhóm là các nhóm có độ dài bằng nhau."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "part": "I",
+      "text": "Hình chóp tứ giác $S.ABCD$ có bao nhiêu cạnh?",
+      "options": [
+        "$4$",
+        "$6$",
+        "$8$",
+        "$10$"
+      ],
+      "answer": 2,
+      "explanation": "Gồm 4 cạnh đáy và 4 cạnh bên, tổng là 8 cạnh."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "part": "I",
+      "text": "Nếu đường thẳng $a // (P)$ và mặt phẳng $(Q)$ chứa $a$ cắt $(P)$ theo giao tuyến $b$ thì:",
+      "options": [
+        "$a$ cắt $b$",
+        "$a // b$",
+        "$a$ chéo $b$",
+        "$a \\equiv b$"
+      ],
+      "answer": 1,
+      "explanation": "Theo định lí tính chất của đường thẳng song song mặt phẳng."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "part": "I",
+      "text": "Giá trị của $\\lim \\left(\\frac{1}{2}\\right)^n$ bằng:",
+      "options": [
+        "$0$",
+        "$1$",
+        "$+\\infty$",
+        "$\\frac{1}{2}$"
+      ],
+      "answer": 0,
+      "explanation": "Vì $|q| = \\frac{1}{2} < 1$ nên $\\lim q^n = 0$."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "part": "I",
+      "text": "Giá trị của $\\lim_{x \\to +\\infty} \\frac{2x - 1}{x + 3}$ bằng:",
+      "options": [
+        "$0$",
+        "$2$",
+        "$-1$",
+        "$+\\infty$"
+      ],
+      "answer": 1,
+      "explanation": "Chia cả tử và mẫu cho $x$, được $\\frac{2}{1} = 2$."
+    },
+    {
+      "id": "q13",
+      "type": "true_false",
+      "part": "II",
+      "passageId": "p_tf_1",
+      "text": "Xét tính đúng/sai của các mệnh đề sau:",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "Hàm số là hàm lẻ, đồ thị đối xứng qua gốc tọa độ $O$.",
+          "answer": true
+        },
+        {
+          "id": "b",
+          "text": "Hàm số đồng biến trên khoảng $\\left(-\\frac{\\pi}{2}; \\frac{\\pi}{2}\\right)$.",
+          "answer": true
+        },
+        {
+          "id": "c",
+          "text": "Giá trị nhỏ nhất của hàm số là $-1$.",
+          "answer": true
+        },
+        {
+          "id": "d",
+          "text": "Trên đoạn $[-\\pi; \\pi]$, đồ thị hàm số cắt trục hoành tại 2 điểm.",
+          "answer": false
+        }
+      ],
+      "explanation": "d) Sai vì cắt trục hoành tại 3 điểm: $x = -\\pi, 0, \\pi$."
+    },
+    {
+      "id": "q14",
+      "type": "true_false",
+      "part": "II",
+      "passageId": "p_tf_2",
+      "text": "Xét tính đúng/sai của các mệnh đề sau:",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "$u_4 = 24$.",
+          "answer": true
+        },
+        {
+          "id": "b",
+          "text": "$(u_n)$ là dãy số giảm.",
+          "answer": false
+        },
+        {
+          "id": "c",
+          "text": "$u_n = 3 \\cdot 2^{n-1}$.",
+          "answer": true
+        },
+        {
+          "id": "d",
+          "text": "$S_5 = 93$.",
+          "answer": true
+        }
+      ],
+      "explanation": "b) Sai vì $u_1 > 0, q > 1$ nên dãy tăng. d) $S_5 = 3 \\cdot \\frac{2^5-1}{2-1} = 93$."
+    },
+    {
+      "id": "q15",
+      "type": "true_false",
+      "part": "II",
+      "passageId": "p_tf_3",
+      "text": "Xét tính đúng/sai của các mệnh đề sau:",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "Các mặt bên của hình hộp là hình bình hành.",
+          "answer": true
+        },
+        {
+          "id": "b",
+          "text": "Bốn đường chéo $AC', BD', CA', DB'$ cắt nhau tại trung điểm của mỗi đường.",
+          "answer": true
+        },
+        {
+          "id": "c",
+          "text": "Hình chiếu của $A$ lên mặt phẳng $(A'B'C'D')$ theo phương $CC'$ là $A'$.",
+          "answer": true
+        },
+        {
+          "id": "d",
+          "text": "Đường thẳng $AB$ song song với mặt phẳng $(CDD'C')$.",
+          "answer": true
+        }
+      ],
+      "explanation": "Cả 4 mệnh đề đều đúng theo tính chất hình hộp."
+    },
+    {
+      "id": "q16",
+      "type": "true_false",
+      "part": "II",
+      "passageId": "p_tf_4",
+      "text": "Xét tính đúng/sai của các mệnh đề sau:",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "Hàm số đa thức liên tục trên $\\mathbb{R}$.",
+          "answer": true
+        },
+        {
+          "id": "b",
+          "text": "$\\lim \\frac{n + 1}{n^2 + 3} = 1$.",
+          "answer": false
+        },
+        {
+          "id": "c",
+          "text": "$\\lim_{x \\to 0} \\frac{\\sin x}{x}$ không tồn tại.",
+          "answer": false
+        },
+        {
+          "id": "d",
+          "text": "Nếu $f(x)$ liên tục trên $[a; b]$ và $f(a) \\cdot f(b) < 0$ thì phương trình $f(x) = 0$ có ít nhất 1 nghiệm thuộc $(a; b)$.",
+          "answer": true
+        }
+      ],
+      "explanation": "b) Sai vì giới hạn bằng $0$. c) Sai vì giới hạn bằng $1$."
+    },
+    {
+      "id": "q17",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Tính giá trị của $\\cot(-675^\\circ)$.",
+      "answer": "1",
+      "explanation": "$-675^\\circ = 45^\\circ - 2 \\cdot 360^\\circ \\Rightarrow \\cot(-675^\\circ) = \\cot 45^\\circ = 1$."
+    },
+    {
+      "id": "q18",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Rút gọn và tính giá trị biểu thức $M = \\cos 75^\\circ \\cos 15^\\circ - \\sin 75^\\circ \\sin 15^\\circ$.",
+      "answer": "0",
+      "explanation": "$M = \\cos(75^\\circ + 15^\\circ) = \\cos 90^\\circ = 0$."
+    },
+    {
+      "id": "q19",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Tìm số hạng đầu $u_1$ của cấp số cộng biết $u_5 = 18$ và $u_{12} = 32$.",
+      "answer": "10",
+      "explanation": "$u_{12} - u_5 = 7d = 14 \\Rightarrow d = 2 \\Rightarrow u_1 = u_5 - 4d = 18 - 8 = 10$."
+    },
+    {
+      "id": "q20",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Mẫu số liệu chiều cao (cm) của 50 học sinh: $[145;150): 7$; $[150;155): 14$; $[155;160): 10$; $[160;165): 10$; $[165;170): 9$. Tính mốt $M_o$ (làm tròn 2 chữ số thập phân).",
+      "answer": "153.18",
+      "explanation": "Nhóm chứa mốt là $[150; 155)$. $M_o = 150 + \\frac{14 - 7}{(14 - 7) + (14 - 10)} \\cdot 5 = 150 + \\frac{35}{11} \\approx 153,18$."
+    },
+    {
+      "id": "q21",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Tính tổng cấp số nhân lùi vô hạn $S = 1 + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\dots$.",
+      "answer": "2",
+      "explanation": "$S = \\frac{u_1}{1 - q} = \\frac{1}{1 - 1/2} = 2$."
+    },
+    {
+      "id": "q22",
+      "type": "short_answer",
+      "part": "III",
+      "text": "Tính giới hạn $\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$.",
+      "answer": "6",
+      "explanation": "$\\lim_{x \\to 3} (x + 3) = 6$."
+    }
+  ]
+}

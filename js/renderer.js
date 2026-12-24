@@ -27,11 +27,33 @@ export function renderLatex(container) {
   }
 }
 
+function sanitizeSVG(source) {
+  if (typeof source !== "string" || !source.trim()) return "";
+  const parsed = new DOMParser().parseFromString(source, "image/svg+xml");
+  const root = parsed.documentElement;
+  if (parsed.querySelector("parsererror") || root?.localName?.toLowerCase() !== "svg") return "";
+
+  const elements = [root, ...root.querySelectorAll("*")];
+  elements.forEach(element => {
+    if (["script", "foreignobject"].includes(element.localName.toLowerCase())) {
+      element.remove();
+      return;
+    }
+    [...element.attributes].forEach(attribute => {
+      if (/^on/i.test(attribute.name) || /(?:javascript|data)\s*:/i.test(attribute.value)) {
+        element.removeAttribute(attribute.name);
+      }
+    });
+  });
+  return new XMLSerializer().serializeToString(root);
+}
+
 export function renderMedia(media) {
   if (!media) return "";
   const ratio = Number(media.aspectRatio) || 16 / 9;
   if (media.kind === "svg") {
-    let svg = media.svg || media.content || "";
+    let svg = sanitizeSVG(media.svg || media.content || "");
+    if (!svg) return "";
     svg = svg.replace(/<svg\b/i, '<svg preserveAspectRatio="xMidYMid meet"');
     svg = svg.replace(/<svg\b([^>]*)>/i, (match, attrs) => match.includes("viewBox") ? match : `<svg${attrs}>`);
     return `<div class="media-container zoomable" data-kind="svg" style="aspect-ratio:${ratio}" role="img">${svg}</div>`;

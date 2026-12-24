@@ -60,9 +60,19 @@ export function validateExam(exam) {
       }
       if (answerMode === "ordered_indices") {
         const limit = Number(question.N || question.statementCount || question.indexCount || question.statements?.length || 9);
-        if (expected.some(value => new Set(String(value).trim()).size !== String(value).trim().length
-          || [...String(value).trim()].some(digit => Number(digit) > limit))) {
+        const orderMode = question.orderMode || "ascending";
+        const invalidIndices = expected.some(value => {
+          const digits = [...String(value).trim()].map(Number);
+          return new Set(digits).size !== digits.length || digits.some(digit => digit > limit);
+        });
+        if (invalidIndices) {
           errors.push(`${label}: ordered_indices phải có chữ số duy nhất trong khoảng 1..${limit}.`);
+        }
+        if (orderMode === "ascending" && expected.some(value => {
+          const digits = [...String(value).trim()].map(Number);
+          return digits.some((digit, index) => index > 0 && digits[index - 1] > digit);
+        })) {
+          errors.push(`${label}: answer/accept ordered_indices phải theo thứ tự tăng dần.`);
         }
       }
     } else {
