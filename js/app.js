@@ -16,6 +16,20 @@ let wallpaperObjectUrl = "";
 let wallpaperBlobSignature = "";
 let appliedWallpaper = null;
 
+function setSidebarOpen(open, restoreFocus = false) {
+  const isMobile = window.matchMedia("(max-width: 900px)").matches;
+  const sidebar = $("#sidebar");
+  sidebar.classList.toggle("open", open);
+  sidebar.toggleAttribute("inert", isMobile && !open);
+  sidebar.setAttribute("aria-hidden", String(isMobile && !open));
+  $("#sidebar-backdrop").classList.toggle("hidden", !open || !isMobile);
+  $("#menu-button").setAttribute("aria-expanded", String(open));
+  document.body.classList.toggle("sidebar-open", open && isMobile);
+
+  if (open && isMobile) $("#menu-close").focus({ preventScroll:true });
+  else if (restoreFocus && isMobile && !$(".app-shell").classList.contains("workspace-active")) $("#menu-button").focus({ preventScroll:true });
+}
+
 function toast(message) {
   const element = $("#toast");
   element.textContent = message;
@@ -33,7 +47,8 @@ function showView(id) {
     view.classList.add("view-enter");
   }
   $$(".nav-item").forEach(item => item.classList.toggle("active", item.dataset.view === id));
-  $("#sidebar").classList.remove("open");
+  $(".app-shell").classList.toggle("workspace-active", id === "workspace");
+  setSidebarOpen(false);
 }
 
 async function fetchManifest() {
@@ -384,10 +399,39 @@ function renderPalette() {
   }).join("");
   palette.querySelectorAll("[data-palette-index]").forEach(button => button.addEventListener("click", () => {
     const card = $$(".question-card")[Number(button.dataset.paletteIndex)];
-    card?.scrollIntoView({ behavior:"smooth", block:"start" });
+    if (card) scrollQuestionIntoView(card);
     palette.classList.add("hidden");
     $("#palette-toggle").setAttribute("aria-expanded", "false");
   }));
+}
+
+function scrollQuestionIntoView(card) {
+  const headerBottom = $(".exam-header").getBoundingClientRect().bottom;
+  const passage = card.closest(".passage-group")?.querySelector(".passage-card");
+  const passageHeight = passage?.getBoundingClientRect().height || 0;
+  card.style.scrollMarginTop = `${headerBottom + passageHeight + 12}px`;
+  card.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+function moveQuestion(step) {
+  const cards = $$("#question-pane .question-card");
+  if (!cards.length) return;
+  const headerBottom = $(".exam-header").getBoundingClientRect().bottom;
+  const anchor = Math.max(headerBottom + 24, window.innerHeight * 0.35);
+  let current = 0;
+  let nearestDistance = Infinity;
+  cards.forEach((card, index) => {
+    const rect = card.getBoundingClientRect();
+    const distance = rect.top <= anchor && rect.bottom >= anchor
+      ? 0
+      : Math.min(Math.abs(rect.top - anchor), Math.abs(rect.bottom - anchor));
+    if (distance < nearestDistance) {
+      nearestDistance = distance;
+      current = index;
+    }
+  });
+  const next = Math.max(0, Math.min(cards.length - 1, current + step));
+  scrollQuestionIntoView(cards[next]);
 }
 
 function startTimer() {
@@ -636,8 +680,9 @@ function setupVault() {
 function bindNavigation() {
   $$(".nav-item").forEach(button => button.addEventListener("click", () => showView(button.dataset.view)));
   $("#home-import-button").addEventListener("click", () => showView("import"));
-  $("#menu-button").addEventListener("click", () => $("#sidebar").classList.add("open"));
-  $("#menu-close").addEventListener("click", () => $("#sidebar").classList.remove("open"));
+  $("#menu-button").addEventListener("click", () => setSidebarOpen(true));
+  $("#menu-close").addEventListener("click", () => setSidebarOpen(false, true));
+  $("#sidebar-backdrop").addEventListener("click", () => setSidebarOpen(false, true));
   $("#workspace-back").addEventListener("click", () => { state.timer?.stop(); showView("home"); });
   $("#submit-exam").addEventListener("click", () => submitExam(false));
   $("#palette-toggle").addEventListener("click", () => {
@@ -648,8 +693,51 @@ function bindNavigation() {
   $("#continue-button").addEventListener("click", () => { if ($("#continue-button").dataset.resumeId) startExam($("#continue-button").dataset.resumeId, storage.getState().mode || "exam"); });
   $("#lightbox-close").addEventListener("click", () => $("#lightbox").classList.add("hidden"));
   $("#lightbox").addEventListener("click", event => { if (event.target === $("#lightbox")) $("#lightbox").classList.add("hidden"); });
+  const mobileNavigation = window.matchMedia("(max-width: 900px)");
+  const closeOnViewportChange = () => setSidebarOpen(false);
+  if (mobileNavigation.addEventListener) mobileNavigation.addEventListener("change", closeOnViewportChange);
+  else mobileNavigation.addListener(closeOnViewportChange);
+  setSidebarOpen(false);
+  let touchStart = null;
+  document.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "touch") return;
+    touchStart = { x:event.clientX, y:event.clientY, target:event.target };
+  });
+  document.addEventListener("pointerup", event => {
+    const start = touchStart;
+    touchStart = null;
+    if (!start || !mobileNavigation.matches) return;
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 72 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+
+    const sidebar = $("#sidebar");
+    if (sidebar.classList.contains("open")) {
+      if (deltaX < 0 && start.x <= sidebar.getBoundingClientRect().right) setSidebarOpen(false, true);
+      return;
+    }
+    if (start.x <= 24 && deltaX > 0) {
+      setSidebarOpen(true);
+      return;
+    }
+    const target = start.target instanceof Element ? start.target : null;
+    if (!target?.closest("#workspace-view:not(.hidden) .question-card")) return;
+    if (target.closest("button,input,select,textarea,a,[contenteditable='true'],.media-container,.passage-card,.question-palette")) return;
+    moveQuestion(deltaX < 0 ? 1 : -1);
+  });
+  document.addEventListener("pointercancel", () => { touchStart = null; });
   document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      if ($("#sidebar").classList.contains("open")) setSidebarOpen(false, true);
+      else if (!$("#question-palette").classList.contains("hidden")) {
+        $("#question-palette").classList.add("hidden");
+        $("#palette-toggle").setAttribute("aria-expanded", "false");
+      } else if (!$("#lightbox").classList.contains("hidden")) $("#lightbox").classList.add("hidden");
+      else $("#appearance-popover").classList.add("hidden");
+      return;
+    }
     if (!$("#workspace-view").classList.contains("hidden")) {
+      if (event.target instanceof Element && event.target.matches("input,textarea,select,[contenteditable='true']")) return;
       if (/^[1-4a-dA-D]$/.test(event.key)) {
         const cards = $$(".question-card");
         const card = cards.find(item => item === document.activeElement?.closest(".question-card")) || cards[0];
@@ -658,10 +746,8 @@ function bindNavigation() {
         card.querySelector(`[data-answer="${key}"]`)?.click();
       }
       if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-        const cards = $$(".question-card");
-        const current = cards.findIndex(card => { const rect = card.getBoundingElement?.(); return false; });
-        const index = Math.max(0, current + (event.key === "ArrowRight" ? 1 : -1));
-        cards[index]?.scrollIntoView({ behavior:"smooth", block:"start" });
+        event.preventDefault();
+        moveQuestion(event.key === "ArrowRight" ? 1 : -1);
       }
     }
   });

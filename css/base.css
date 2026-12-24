@@ -37,7 +37,7 @@ button { cursor: pointer; }
 .button.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
 .button.submit { background: var(--success); color: white; }
 .icon-btn { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-solid); color: var(--text); }
-.sidebar-close, .menu-button { display: none; }
+.sidebar-close, .menu-button, .sidebar-backdrop { display: none; }
 .bento-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; margin-bottom: 24px; }
 .bento-card { min-height: 180px; border: 1px solid var(--line); background: var(--surface); backdrop-filter: blur(14px); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
 .bento-card h2 { font-size: 17px; line-height: 1.35; }
@@ -101,6 +101,7 @@ button { cursor: pointer; }
 .passage-text { white-space:pre-line; line-height:1.65; }
 .passage-card .media-container { margin-top:16px; }
 .question-card { border:1px solid var(--line); background:var(--surface); backdrop-filter:blur(12px); border-radius:var(--radius); padding:22px; margin-bottom:16px; animation:questionEnter .2s ease-out both; }
+.question-pane .question-card { scroll-margin-top:calc(var(--exam-header-height,72px) + 12px); touch-action:pan-y; }
 .question-card.state-updated { animation:none; }
 @keyframes questionEnter { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
 .question-card.flagged { border-color:var(--warning); }
@@ -119,7 +120,7 @@ button { cursor: pointer; }
 .strike-toggle { flex:none; width:34px; height:34px; border:1px solid transparent; border-radius:9px; background:transparent; color:var(--muted); font-size:17px; font-weight:700; transition:color .16s ease, background-color .16s ease, border-color .16s ease, transform .16s ease; }
 .strike-toggle:hover { color:var(--danger); background:rgba(220,38,38,.08); border-color:rgba(220,38,38,.14); transform:scale(1.06); }
 .tf-grid { display:grid; gap:8px; margin-top:12px; }
-.tf-row { display:grid; grid-template-columns:minmax(100px,1fr) auto; align-items:center; gap:8px; }
+.tf-row { display:grid; grid-template-columns:24px minmax(0,1fr) auto; align-items:center; gap:8px; }
 .tf-row span { font-weight:700; text-transform:uppercase; }
 .tf-actions { display:flex; gap:6px; }
 .tf-actions button { min-width:44px; min-height:38px; border:1px solid var(--line); border-radius:8px; background:var(--surface-solid); color:var(--text); }
@@ -164,15 +165,48 @@ button { cursor: pointer; }
 @media (max-width:900px) {
   .app-shell { grid-template-columns:1fr; }
   .main-content { grid-column:1; }
-  .sidebar { transform:translateX(-100%); transition:transform .22s ease; box-shadow:var(--shadow); }
+  .sidebar { width:min(320px,86vw); padding:calc(22px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)); transform:translateX(-100%); transition:transform .22s ease; box-shadow:var(--shadow); overscroll-behavior:contain; }
   .sidebar.open { transform:translateX(0); }
-  .sidebar-close { display:block; position:absolute; right:10px; top:10px; }
-  .menu-button { display:block; position:fixed; z-index:24; left:14px; top:12px; }
+  .sidebar-close { display:block; position:absolute; right:10px; top:calc(10px + env(safe-area-inset-top)); width:44px; height:44px; }
+  .sidebar-backdrop:not(.hidden) { display:block; position:fixed; z-index:29; inset:0; border:0; background:rgba(10,12,18,.38); backdrop-filter:blur(2px); }
+  .menu-button { display:flex; align-items:center; justify-content:center; position:fixed; z-index:24; left:calc(12px + env(safe-area-inset-left)); top:calc(10px + env(safe-area-inset-top)); min-width:44px; min-height:44px; padding:0 11px; border:1px solid var(--line); border-radius:11px; background:var(--surface-solid); color:var(--text); box-shadow:var(--shadow); }
+  .app-shell.workspace-active .menu-button { display:none; }
+  body.sidebar-open { overflow:hidden; }
   .view { padding-top:68px; }
   .popover { left:15px; bottom:15px; }
   .bento-grid, .import-layout { grid-template-columns:1fr; }
   .question-palette { right:12px; }
   .exam-workspace { padding:16px 14px 80px; }
+}
+@media (max-width:600px) {
+  :root { --exam-header-height:calc(60px + env(safe-area-inset-top)); }
+  .view:not(#workspace-view) { padding:calc(68px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom)); }
+  #workspace-view { padding:0 0 calc(24px + env(safe-area-inset-bottom)); }
+  .page-header { align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+  .page-header h1 { font-size:clamp(21px,6vw,27px); }
+  .exam-grid { grid-template-columns:minmax(0,1fr); }
+  .exam-card .button { min-height:44px; }
+  .preview-toolbar { grid-template-columns:1fr; }
+  .drop-zone, .preview-panel { padding:18px; }
+  .exam-header { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:7px; min-height:var(--exam-header-height); padding:calc(env(safe-area-inset-top) + 8px) 10px 8px; }
+  .exam-header > .icon-btn { width:44px; height:44px; }
+  .exam-header h1 { min-width:0; overflow:hidden; margin:0; font-size:14px; text-overflow:ellipsis; white-space:nowrap; }
+  .exam-header-actions { gap:5px; }
+  .timer { padding:7px 8px; font-size:12px; }
+  .exam-header-actions .button { min-height:44px; padding:0 10px; font-size:12px; }
+  .palette-control { padding:0 12px; }
+  .question-palette { width:min(280px,calc(100vw - 24px)); max-height:50dvh; right:12px; }
+  .exam-workspace { padding:14px 12px 64px; }
+  .question-card { padding:16px; }
+  .option-row { gap:4px; }
+  .strike-toggle { width:44px; height:44px; }
+  .tf-row { grid-template-columns:22px minmax(0,1fr) auto; gap:6px; }
+  .tf-actions { gap:4px; }
+  .tf-actions button { min-width:44px; min-height:44px; }
+  .popover { left:12px; bottom:calc(12px + env(safe-area-inset-bottom)); width:calc(100vw - 24px); max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .lightbox { padding:calc(56px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom)); }
+  .lightbox #lightbox-close { right:12px; top:calc(10px + env(safe-area-inset-top)); width:44px; height:44px; }
+  #lightbox-content, #lightbox-content img, #lightbox-content svg { max-width:calc(100vw - 24px); }
 }
 @media print {
   .sidebar, .menu-button, .palette-control, .exam-header-actions, .popover, .lightbox { display:none !important; }
