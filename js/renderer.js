@@ -68,7 +68,7 @@ export function renderQuestion(question, index, answers, flags, mode, result = n
   }
 
   const explanation = mode === "practice" && result?.explanation
-    ? `<div class="explanation">${escapeHTML(result.explanation)}</div>` : "";
+    ? `<div class="explanation">Giải thích: ${escapeHTML(result.explanation)}</div>` : "";
 
   card.innerHTML = `
     <div class="question-head"><span class="question-number">Câu ${index + 1}</span><button class="flag-button" type="button" data-action="flag">${flags[question.id] ? "⚑ Đã đánh dấu" : "⚐ Đánh dấu"}</button></div>

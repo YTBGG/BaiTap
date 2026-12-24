@@ -10,6 +10,10 @@ const state = {
   answers: {}, flags: {}, endTime: null, timer: null, practiceResults: {},
   grading: null
 };
+let seasonalEffectSignature = null;
+let wallpaperObjectUrl = "";
+let wallpaperBlobSignature = "";
+let appliedWallpaper = null;
 
 function toast(message) {
   const element = $("#toast");
@@ -60,6 +64,10 @@ function subjectIcon(subject) {
   return ({ Mixed:"🧩", English:"🇬🇧", Physics:"⚡", Chemistry:"🧪", Mathematics:"📐", Vietnamese:"📖" })[subject] || "📚";
 }
 
+function subjectLabel(subject) {
+  return ({ Mixed:"Tổng hợp", English:"Tiếng Anh", Physics:"Vật lý", Chemistry:"Hóa học", Mathematics:"Toán học", Vietnamese:"Ngữ văn", Imported:"Đã nhập" })[subject] || subject;
+}
+
 function renderExamGrid(container, exams) {
   container.innerHTML = exams.map(exam => {
     const meta = exam.meta || {};
@@ -69,8 +77,8 @@ function renderExamGrid(container, exams) {
       <span class="exam-icon">${subjectIcon(subject)}</span>
       <h3>${escapeHTML(meta.title || "Đề không tên")}</h3>
       <div class="exam-meta">${count} câu · ${meta.durationMinutes || 90} phút · ${escapeHTML(meta.grade || "Lớp 12")}</div>
-      <div class="tag-row">${(meta.tags || [subject]).map(tag => `<span class="tag">${escapeHTML(tag)}</span>`).join("")}</div>
-      <button class="button primary" type="button" data-start-exam="${escapeHTML(meta.id)}">Làm đề</button>
+      <div class="tag-row">${(meta.tags || [subject]).map(tag => `<span class="tag">${escapeHTML(subjectLabel(tag))}</span>`).join("")}</div>
+      <button class="button primary" type="button" data-start-exam="${escapeHTML(meta.id)}">Bắt đầu làm</button>
     </article>`;
   }).join("") || `<p class="muted">Chưa có đề thi.</p>`;
 }
@@ -81,7 +89,7 @@ function renderExamBank(filter = "All") {
   renderExamGrid($("#practice-grid"), exams);
   renderExamGrid($("#exam-grid-mode"), exams);
   const subjects = ["All", "Mixed", "English", "Physics", "Chemistry", "Mathematics", "Vietnamese"];
-  $("#subject-filters").innerHTML = subjects.map(subject => `<button class="filter-chip ${subject === filter ? "active" : ""}" type="button" data-filter="${subject}">${subject}</button>`).join("");
+  $("#subject-filters").innerHTML = subjects.map(subject => `<button class="filter-chip ${subject === filter ? "active" : ""}" type="button" data-filter="${subject}">${subject === "All" ? "Tất cả" : subjectLabel(subject)}</button>`).join("");
   $("[data-filter]").onclick = null;
   $$("#subject-filters [data-filter]").forEach(button => button.addEventListener("click", () => renderExamBank(button.dataset.filter)));
   $$("#exam-grid [data-start-exam], #practice-grid [data-start-exam], #exam-grid-mode [data-start-exam]").forEach(button => {
@@ -296,10 +304,10 @@ function submitExam(auto = false) {
 function setupAppearance() {
   const settings = storage.getSettings();
   applyAppearance(settings);
-  const themeNames = { spring:"🌸 Spring", summer:"☁️ Summer", autumn:"🍂 Autumn", winter:"❄️ Winter" };
+  const themeNames = { spring:"🌸 Xuân", summer:"☁️ Hạ", autumn:"🍂 Thu", winter:"❄️ Đông" };
   $("#theme-options").innerHTML = Object.entries(themeNames).map(([key,label]) => `<button class="theme-option" type="button" data-theme="${key}">${label}</button>`).join("");
-  $("#mode-options").innerHTML = `<button type="button" data-mode="light">☀️ Light</button><button type="button" data-mode="dark">🌙 Dark</button>`;
-  $("#motion-options").innerHTML = `<button type="button" data-motion="full">Full</button><button type="button" data-motion="minimal">Minimal</button><button type="button" data-motion="off">Off</button>`;
+  $("#mode-options").innerHTML = `<button type="button" data-mode="light">☀️ Sáng</button><button type="button" data-mode="dark">🌙 Tối</button>`;
+  $("#motion-options").innerHTML = `<button type="button" data-motion="full">Đầy đủ</button><button type="button" data-motion="minimal">Tối giản</button><button type="button" data-motion="off">Tắt</button>`;
   syncAppearanceButtons();
 
   $("#appearance-button").addEventListener("click", event => {
@@ -339,23 +347,42 @@ function applyAppearance(settings) {
   document.body.dataset.theme = theme;
   document.body.dataset.mode = mode;
   document.body.dataset.motion = motion;
-  if (settings.wallpaper) {
+  const wallpaper = settings.wallpaper || "";
+  if (wallpaper) {
     document.body.dataset.wallpaper = "custom";
-    document.body.style.backgroundImage = `url("${settings.wallpaper.replace(/"/g, "%22")}")`;
+    if (wallpaper !== "indexeddb" && wallpaper !== appliedWallpaper) {
+      if (wallpaperObjectUrl) URL.revokeObjectURL(wallpaperObjectUrl);
+      wallpaperObjectUrl = "";
+      wallpaperBlobSignature = "";
+      document.body.style.setProperty("--wallpaper-image", `url(${JSON.stringify(wallpaper)})`);
+      appliedWallpaper = wallpaper;
+    }
   } else {
     delete document.body.dataset.wallpaper;
-    document.body.style.backgroundImage = "";
+    document.body.style.removeProperty("--wallpaper-image");
+    if (wallpaperObjectUrl) URL.revokeObjectURL(wallpaperObjectUrl);
+    wallpaperObjectUrl = "";
+    wallpaperBlobSignature = "";
+    appliedWallpaper = null;
   }
   renderSeasonalEffects(theme, motion);
   storage.getWallpaper().then(blob => {
     if (blob instanceof Blob && storage.getSettings().wallpaper === "indexeddb") {
-      const url = URL.createObjectURL(blob);
-      document.body.style.backgroundImage = `url("${url}")`;
+      const signature = `${blob.name || ""}:${blob.size}:${blob.type}:${blob.lastModified || ""}`;
+      if (signature !== wallpaperBlobSignature) {
+        if (wallpaperObjectUrl) URL.revokeObjectURL(wallpaperObjectUrl);
+        wallpaperObjectUrl = URL.createObjectURL(blob);
+        wallpaperBlobSignature = signature;
+        document.body.style.setProperty("--wallpaper-image", `url("${wallpaperObjectUrl}")`);
+      }
     }
   }).catch(() => {});
 }
 
 function renderSeasonalEffects(theme, motion) {
+  const signature = `${theme}:${motion}`;
+  if (signature === seasonalEffectSignature) return;
+  seasonalEffectSignature = signature;
   const effects = $("#seasonal-effects");
   effects.replaceChildren();
   if (motion !== "full") return;

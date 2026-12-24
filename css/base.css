@@ -6,7 +6,9 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); background-size: 200% 200%; }
+html { font-size: 14px; }
+body { isolation: isolate; margin: 0; font-family: "Segoe UI", "Noto Sans", Arial, sans-serif; font-size: 14px; line-height: 1.5; color: var(--text); background: transparent; }
+body::before { content: ""; position: fixed; z-index: -2; inset: 0; pointer-events: none; background-color: var(--bg); background-image: linear-gradient(135deg,#fff7fb,#fffaf0,#eef2ff); background-size: 200% 200%; background-position: 0% 50%; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 .hidden { display: none !important; }
@@ -23,7 +25,7 @@ button { cursor: pointer; }
 .main-content { grid-column: 2; min-width: 0; min-height: 100vh; }
 .view { min-height: 100vh; padding: 30px clamp(20px,4vw,52px) 60px; }
 .page-header, .exam-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
-.page-header h1, .exam-header h1 { margin: 4px 0; font-size: clamp(24px,3vw,34px); letter-spacing: -.04em; }
+.page-header h1, .exam-header h1 { margin: 4px 0; font-size: clamp(22px,2.4vw,29px); line-height: 1.2; letter-spacing: -.035em; font-weight: 680; }
 .eyebrow, .card-kicker { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .12em; margin: 0; }
 .button { border: 0; border-radius: 10px; min-height: 40px; padding: 0 15px; font-weight: 700; }
 .button.primary { background: var(--accent); color: white; }
@@ -33,7 +35,7 @@ button { cursor: pointer; }
 .sidebar-close, .menu-button { display: none; }
 .bento-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; margin-bottom: 24px; }
 .bento-card { min-height: 180px; border: 1px solid var(--line); background: var(--surface); backdrop-filter: blur(14px); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
-.bento-card h2 { font-size: 20px; }
+.bento-card h2 { font-size: 17px; line-height: 1.35; }
 .progress-track { height: 8px; border-radius: 99px; background: rgba(91,97,230,.12); margin: 22px 0; overflow: hidden; }
 .progress-bar { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg,var(--accent),var(--accent-2)); transition: width .25s; }
 .filter-bar { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px; }
@@ -47,7 +49,7 @@ button { cursor: pointer; }
 .exam-card[data-subject="Chemistry"]::before { background: #14b8a6; }
 .exam-card[data-subject="Mixed"]::before { background: linear-gradient(90deg,#ef4444,#eab308,#14b8a6,#5b61e6); }
 .exam-icon { font-size: 28px; }
-.exam-card h3 { margin: 12px 0 6px; font-size: 17px; }
+.exam-card h3 { margin: 12px 0 6px; font-size: 15px; line-height: 1.4; }
 .exam-meta { color: var(--muted); font-size: 13px; }
 .tag-row { display:flex; flex-wrap:wrap; gap:5px; margin:12px 0; }
 .tag { font-size:11px; border-radius:999px; padding:4px 7px; background:rgba(91,97,230,.09); color:var(--accent); }
@@ -109,7 +111,7 @@ button { cursor: pointer; }
 #lightbox-content { max-width:min(92vw,1100px); max-height:88vh; }
 #lightbox-content img, #lightbox-content svg { max-width:92vw; max-height:88vh; width:auto; height:auto; }
 .popover { position:fixed; z-index:80; left:260px; bottom:16px; width:min(360px,calc(100vw - 30px)); max-height:calc(100vh - 30px); overflow:auto; border:1px solid var(--line); background:var(--surface); backdrop-filter:blur(20px); border-radius:14px; padding:16px; box-shadow:var(--shadow); }
-.popover h2 { margin:0 0 12px; }
+.popover h2 { margin:0 0 12px; font-size:18px; }
 .setting-group { display:grid; gap:8px; border-top:1px solid var(--line); padding:12px 0; }
 .setting-group label { font-size:12px; font-weight:800; color:var(--muted); }
 .option-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }

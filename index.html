@@ -18,17 +18,17 @@
         <span class="brand-mark">S</span><span>StudyHub <b>2026</b></span>
       </a>
       <nav id="main-menu" class="main-menu">
-        <button class="nav-item active" data-view="home" type="button"><span>⌂</span> Home & Exam Bank</button>
-        <button class="nav-item" data-view="practice" type="button"><span>◫</span> Practice Mode</button>
-        <button class="nav-item" data-view="exam" type="button"><span>◎</span> Exam Mode</button>
-        <button class="nav-item" data-view="import" type="button"><span>⇧</span> Import (.docx / .json)</button>
+        <button class="nav-item active" data-view="home" type="button"><span>⌂</span> Trang chủ & Thư viện đề</button>
+        <button class="nav-item" data-view="practice" type="button"><span>◫</span> Luyện tập</button>
+        <button class="nav-item" data-view="exam" type="button"><span>◎</span> Thi thử</button>
+        <button class="nav-item" data-view="import" type="button"><span>⇧</span> Nhập đề (.docx / .json)</button>
       </nav>
-      <button id="appearance-button" class="appearance-button" type="button">⚙️ Appearance Settings</button>
+      <button id="appearance-button" class="appearance-button" type="button">⚙️ Cài đặt giao diện</button>
     </aside>
-    <button id="menu-button" class="menu-button hidden" type="button">☰ Menu</button>
+    <button id="menu-button" class="menu-button hidden" type="button">☰ Mục</button>
 
     <main id="main-content" class="main-content">
-      <section id="home-view" class="view" aria-label="Home & Exam Bank">
+      <section id="home-view" class="view" aria-label="Trang chủ và thư viện đề">
         <header class="page-header">
           <div><p class="eyebrow">LỘ TRÌNH TỐT NGHIỆP</p><h1>Thư viện đề thi</h1></div>
           <div class="header-actions">
@@ -37,13 +37,13 @@
         </header>
         <div class="bento-grid">
           <article class="bento-card continue-card">
-            <p class="card-kicker">Tiếp tục học</p>
+            <p class="card-kicker">TIẾP TỤC BÀI THI</p>
             <h2 id="continue-title">Chưa có bài thi đang làm</h2>
             <div class="progress-track"><div id="continue-progress" class="progress-bar"></div></div>
             <button id="continue-button" class="button primary" type="button" disabled>Tiếp tục</button>
           </article>
           <article class="bento-card vault-card">
-            <p class="card-kicker">Mistake Vault</p><h2 id="vault-count">0 lỗi cần ôn</h2>
+            <p class="card-kicker">SỔ CÂU SAI</p><h2 id="vault-count">0 lỗi cần ôn</h2>
             <button id="vault-button" class="button secondary" type="button">Xem lỗi sai</button>
           </article>
         </div>
@@ -51,18 +51,18 @@
         <div id="exam-grid" class="exam-grid"></div>
       </section>
 
-      <section id="practice-view" class="view hidden" aria-label="Practice Mode">
+      <section id="practice-view" class="view hidden" aria-label="Luyện tập">
         <header class="page-header"><div><p class="eyebrow">LUYỆN TẬP</p><h1>Chọn đề để luyện ngay</h1></div></header>
         <div id="practice-grid" class="exam-grid"></div>
       </section>
 
-      <section id="exam-view" class="view hidden" aria-label="Exam Mode">
+      <section id="exam-view" class="view hidden" aria-label="Thi thử">
         <header class="page-header"><div><p class="eyebrow">THI THỬ</p><h1>Chọn đề thi chính thức</h1></div></header>
         <div id="exam-grid-mode" class="exam-grid"></div>
       </section>
 
-      <section id="import-view" class="view hidden" aria-label="Import">
-        <header class="page-header"><div><p class="eyebrow">TẠO ĐỀ MỚI</p><h1>Import đề thi</h1></div></header>
+      <section id="import-view" class="view hidden" aria-label="Nhập đề">
+        <header class="page-header"><div><p class="eyebrow">TẠO ĐỀ MỚI</p><h1>Nhập đề thi</h1></div></header>
         <div class="import-layout">
           <div id="drop-zone" class="drop-zone" tabindex="0">
             <span class="drop-icon">⇧</span><h2>Thả .docx hoặc .json vào đây</h2>
@@ -72,7 +72,7 @@
           </div>
           <article id="preview-panel" class="preview-panel hidden">
             <div class="preview-toolbar">
-              <label>Môn <select id="preview-subject"><option>Mixed</option><option>English</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Vietnamese</option></select></label>
+              <label>Môn học <select id="preview-subject"><option value="Mixed">Tổng hợp</option><option value="English">Tiếng Anh</option><option value="Physics">Vật lý</option><option value="Chemistry">Hóa học</option><option value="Mathematics">Toán học</option><option value="Vietnamese">Ngữ văn</option></select></label>
               <label>Tiêu đề <input id="preview-title" type="text"></label>
             </div>
             <label class="wide-label">Nội dung / câu hỏi <textarea id="preview-text" rows="16"></textarea></label>
@@ -84,7 +84,7 @@
         </div>
       </section>
 
-      <section id="workspace-view" class="view hidden" aria-label="Exam workspace">
+      <section id="workspace-view" class="view hidden" aria-label="Bài thi">
         <header class="exam-header">
           <button id="workspace-back" class="icon-btn" type="button" aria-label="Quay lại">←</button>
           <h1 id="exam-title"></h1>
@@ -97,19 +97,19 @@
         <aside id="question-palette" class="question-palette" aria-label="Bảng câu hỏi"></aside>
       </section>
 
-      <section id="vault-view" class="view hidden" aria-label="Mistake Vault">
-        <header class="page-header"><div><p class="eyebrow">THEO DÕI LỖI SAI</p><h1>Mistake Vault</h1></div><button id="vault-back" class="button secondary" type="button">← Quay lại</button></header>
+      <section id="vault-view" class="view hidden" aria-label="Sổ câu sai">
+        <header class="page-header"><div><p class="eyebrow">THEO DÕI LỖI SAI</p><h1>Sổ câu sai</h1></div><button id="vault-back" class="button secondary" type="button">← Quay lại</button></header>
         <div id="vault-list" class="vault-list"></div>
       </section>
     </main>
   </div>
 
   <div id="appearance-popover" class="popover hidden" role="dialog" aria-label="Cài đặt giao diện">
-    <h2>Appearance</h2>
-    <div class="setting-group"><label>Season</label><div id="theme-options" class="option-grid"></div></div>
-    <div class="setting-group"><label>Mode</label><div id="mode-options" class="segmented"></div></div>
-    <div class="setting-group"><label>Motion</label><div id="motion-options" class="segmented"></div></div>
-    <div class="setting-group"><label>Custom wallpaper</label><input id="wallpaper-file" type="file" accept="image/*"><input id="wallpaper-url" type="url" placeholder="https://..."><button id="wallpaper-reset" class="button secondary" type="button">↺ Reset Default</button></div>
+    <h2>Giao diện</h2>
+    <div class="setting-group"><label>Mùa</label><div id="theme-options" class="option-grid"></div></div>
+    <div class="setting-group"><label>Chế độ</label><div id="mode-options" class="segmented"></div></div>
+    <div class="setting-group"><label>Hiệu ứng chuyển động</label><div id="motion-options" class="segmented"></div></div>
+    <div class="setting-group"><label>Hình nền riêng</label><input id="wallpaper-file" type="file" accept="image/*" aria-label="Chọn tệp hình nền"><input id="wallpaper-url" type="url" placeholder="Dán liên kết hình nền"><button id="wallpaper-reset" class="button secondary" type="button">↺ Dùng hình nền mặc định</button></div>
   </div>
 
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true"><button id="lightbox-close" class="icon-btn" type="button" aria-label="Đóng">×</button><div id="lightbox-content"></div></div>
