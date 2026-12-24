@@ -44,11 +44,14 @@ export function openDB() {
 }
 
 export async function saveImportedExam(exam) {
+  const id = exam?.meta?.id;
+  if (!id) throw new Error("Đề nhập cần có meta.id để đồng bộ khóa lưu trữ.");
+  const synchronizedExam = { ...exam, id };
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction("exams", "readwrite");
-    tx.objectStore("exams").put(exam);
-    tx.oncomplete = () => resolve(exam);
+    tx.objectStore("exams").put(synchronizedExam);
+    tx.oncomplete = () => resolve(synchronizedExam);
     tx.onerror = () => reject(tx.error);
   });
 }
@@ -58,7 +61,9 @@ export async function getImportedExams() {
   return new Promise((resolve, reject) => {
     const tx = db.transaction("exams", "readonly");
     const request = tx.objectStore("exams").getAll();
-    request.onsuccess = () => resolve(request.result || []);
+    request.onsuccess = () => resolve((request.result || []).map(exam => ({
+      ...exam, id: exam.meta?.id || exam.id
+    })));
     request.onerror = () => reject(request.error);
   });
 }

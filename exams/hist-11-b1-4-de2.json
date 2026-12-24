@@ -3,11 +3,14 @@
   "meta": {
     "id": "hist-11-b1-4-de2",
     "title": "Đề 2: Tổng hợp Lịch sử 11 (Bài 1 - 4)",
-    "subject": "Mixed",
+    "subject": "History",
+    "topic": "World",
+    "subCategory": "Lessons 1-4",
+    "chapter": "Lessons 1-4",
     "grade": "Lớp 11",
     "durationMinutes": 45,
     "totalPoints": 10,
-    "tags": ["Mixed", "Lịch sử", "Bài 1-4"]
+    "tags": ["History", "Lịch sử", "Bài 1-4"]
   },
   "passages": [],
   "questions": [

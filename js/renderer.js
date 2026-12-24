@@ -4,6 +4,10 @@ export function escapeHTML(value) {
   })[char]);
 }
 
+function normalizeDisplayAnswer(value) {
+  return String(value ?? "").trim().replace(/\s+/g, "").replace(",", ".").replace(/\.$/, "");
+}
+
 export function renderLatex(container) {
   if (!container) return;
   if (window.renderMathInElement) {
@@ -23,7 +27,7 @@ export function renderLatex(container) {
   }
 }
 
-function renderMedia(media) {
+export function renderMedia(media) {
   if (!media) return "";
   const ratio = Number(media.aspectRatio) || 16 / 9;
   if (media.kind === "svg") {
@@ -42,8 +46,9 @@ function renderMedia(media) {
   return "";
 }
 
-export function renderQuestion(question, index, answers, flags, mode, result = null) {
-  const status = result ? (result.correct ? "correct" : "incorrect") : "";
+export function renderQuestion(question, index, answers, flags, mode, result = null, eliminated = {}, lockedReview = false) {
+  const status = result?.status || (result ? (result.correct ? "correct" : "incorrect") : "");
+  const reviewLocked = Boolean(lockedReview || (result && mode !== "practice"));
   const answer = answers[question.id];
   const card = document.createElement("article");
   card.className = `question-card ${flags[question.id] ? "flagged" : ""} ${status}`;
@@ -53,25 +58,45 @@ export function renderQuestion(question, index, answers, flags, mode, result = n
   if (question.type === "mcq") {
     body = `<div class="options">${(question.options || []).map((option, i) => {
       const key = String.fromCharCode(65 + i);
-      return `<div class="option-row"><button class="option-btn ${answer === key ? "selected" : ""}" type="button" data-answer="${key}" data-action="mcq"><span class="option-key">${key}</span><span>${escapeHTML(option)}</span></button><button class="strike-toggle" type="button" data-action="strike" data-key="${key}" aria-label="Gạch tùy chọn ${key}">×</button></div>`;
+      const selected = answer === key;
+      const isCorrect = key === String(question.key || "").toUpperCase();
+      const isEliminated = Boolean(eliminated[question.id]?.[key]);
+      const feedback = result ? [
+        isCorrect ? `<span class="answer-badge correct-badge">✓ Đáp án đúng</span>` : "",
+        selected ? `<span class="answer-badge ${isCorrect ? "correct-badge" : "selected-badge"}">${isCorrect ? "✓" : "✕"} Bạn chọn</span>` : "",
+        isEliminated ? `<span class="answer-badge eliminated-badge">Đã loại</span>` : ""
+      ].join("") : "";
+      return `<div class="option-row ${isEliminated ? "eliminated" : ""}"><button class="option-btn ${selected ? "selected" : ""} ${isEliminated ? "struck" : ""}" type="button" data-answer="${key}" data-action="mcq" ${reviewLocked ? "disabled" : ""}><span class="option-key">${key}</span><span class="option-text">${escapeHTML(option)}</span>${feedback}</button><button class="strike-toggle ${reviewLocked ? "review-hidden" : ""}" type="button" data-action="strike" data-key="${key}" aria-label="Loại tùy chọn ${key}" aria-pressed="${isEliminated}" ${reviewLocked ? "disabled" : ""}>×</button></div>`;
     }).join("")}</div>`;
   } else if (question.type === "true_false") {
     body = `<div class="tf-grid">${(question.statements || []).map(statement => {
       const values = answer || {};
+      const selected = values[statement.id];
+      const feedback = result ? `<span class="answer-badge correct-badge">✓ Đáp án đúng: ${statement.answer ? "Đúng" : "Sai"}</span>${selected !== undefined ? `<span class="answer-badge ${selected === statement.answer ? "correct-badge" : "selected-badge"}">${selected === statement.answer ? "✓" : "✕"} Bạn chọn: ${selected ? "Đúng" : "Sai"}</span>` : `<span class="answer-badge unanswered-badge">Chưa trả lời</span>`}` : "";
       return `<div class="tf-row"><span>${escapeHTML(statement.id || "")}</span><span>${escapeHTML(statement.text || "")}</span><div class="tf-actions" data-statement="${escapeHTML(statement.id || "")}">
-        <button type="button" data-action="tf" data-value="true" class="${values[statement.id] === true ? "selected" : ""}">Đ</button>
-        <button type="button" data-action="tf" data-value="false" class="${values[statement.id] === false ? "selected" : ""}">S</button>
-      </div></div>`;
+        <button type="button" data-action="tf" data-value="true" class="${selected === true ? "selected" : ""}" ${reviewLocked ? "disabled" : ""}>Đ</button>
+        <button type="button" data-action="tf" data-value="false" class="${selected === false ? "selected" : ""}" ${reviewLocked ? "disabled" : ""}>S</button>
+      </div><div class="statement-feedback">${feedback}</div></div>`;
     }).join("")}</div>`;
-  } else {
-    body = `<input class="short-answer" type="text" value="${escapeHTML(answer || "")}" placeholder="Nhập đáp án..." data-action="short" autocomplete="off">`;
+  } else if (question.type === "short_answer") {
+    const answerMode = question.answerMode === "ordered_indices" ? "ordered_indices" : "numeric_value";
+    const inputmode = answerMode === "ordered_indices" ? "numeric" : "decimal";
+    const expected = [...new Set([question.numericValue, question.answer, ...(question.accept || []), ...(question.accepted || [])]
+      .filter(value => value !== undefined && value !== null).map(normalizeDisplayAnswer))].join(" / ");
+    const review = result
+      ? `<div class="short-review"><span>Đáp án của bạn: <strong>${escapeHTML(normalizeDisplayAnswer(answer) || "—")}</strong></span><span>Đáp án đúng: <strong>${escapeHTML(expected || "—")}</strong></span></div>`
+      : "";
+    body = `<input class="short-answer" type="text" value="${escapeHTML(answer || "")}" placeholder="Nhập đáp án..." data-action="short" data-answer-mode="${answerMode}" inputmode="${inputmode}" maxlength="4" autocomplete="off" ${reviewLocked ? "disabled" : ""}>${review}`;
   }
 
-  const explanation = mode === "practice" && result?.explanation
+  const explanation = result?.explanation
     ? `<div class="explanation">Giải thích: ${escapeHTML(result.explanation)}</div>` : "";
+  const statusLabel = {
+    correct: "✓ Đúng", incorrect: "✕ Sai", partial: "◐ Đúng 1 phần", unanswered: "— Chưa làm"
+  }[status] || "";
 
   card.innerHTML = `
-    <div class="question-head"><span class="question-number">Câu ${index + 1}</span><button class="flag-button" type="button" data-action="flag">${flags[question.id] ? "⚑ Đã đánh dấu" : "⚐ Đánh dấu"}</button></div>
+    <div class="question-head"><span class="question-number">Câu ${index + 1}</span><div class="question-head-actions">${statusLabel ? `<span class="question-status ${status}">${statusLabel}</span>` : ""}<button class="flag-button" type="button" data-action="flag">${flags[question.id] ? "⚑ Đã đánh dấu" : "⚐ Đánh dấu"}</button></div></div>
     <div class="question-body"><p>${escapeHTML(question.prompt || "")}</p>${renderMedia(question.media)}${body}${explanation}</div>`;
   renderLatex(card);
   return card;

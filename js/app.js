@@ -1,14 +1,16 @@
 import * as storage from "./storage.js";
-import { escapeHTML, renderQuestion, setupLightbox, renderLatex } from "./renderer.js";
-import { ExamTimer, gradeExam } from "./examEngine.js";
+import { escapeHTML, renderQuestion, setupLightbox, renderLatex, renderMedia } from "./renderer.js";
+import { ExamTimer, gradeExam, isAnswered } from "./examEngine.js";
 import { parseDocx, parseExamJSON, downloadExamJSON } from "./docxImporter.js";
+import { validateExam } from "./schemaValidator.js";
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const state = {
   exams: [], imported: [], activeExam: null, mode: "exam",
-  answers: {}, flags: {}, endTime: null, timer: null, practiceResults: {},
-  grading: null
+  answers: {}, flags: {}, eliminated: {}, activeQuestionIds: null,
+  endTime: null, timer: null, practiceResults: {}, grading: null,
+  subjectFilter: "All", categoryFilter: "All", showOnlyWrong: false
 };
 let seasonalEffectMotion = null;
 let seasonalEffectTheme = null;
@@ -52,31 +54,22 @@ function showView(id) {
 }
 
 async function fetchManifest() {
-  let manifest;
   try {
     const response = await fetch(`./exams/index.json?v=${Date.now()}`);
     if (!response.ok) throw new Error(`Không tải được manifest (${response.status})`);
-    manifest = await response.json();
+    const manifest = await response.json();
+    return (Array.isArray(manifest?.exams) ? manifest.exams : []).map(entry => {
+      const id = entry.id || entry.meta?.id;
+      const meta = { ...(entry.meta || {}), ...entry };
+      delete meta.file;
+      return {
+        id, file: entry.file, meta: { ...meta, id, title: entry.title || meta.title, subject: entry.subject || meta.subject || "Mixed" }
+      };
+    }).filter(entry => entry.id && entry.file);
   } catch (error) {
     toast(error.message || "Tệp danh sách đề thi không hợp lệ.");
     return [];
   }
-
-  const exams = [];
-  let skippedCount = 0;
-  for (const entry of Array.isArray(manifest?.exams) ? manifest.exams : []) {
-    try {
-      const examResponse = await fetch(`./${entry.file}?v=${Date.now()}`);
-      if (!examResponse.ok) throw new Error(`HTTP ${examResponse.status}`);
-      const exam = JSON.parse(await examResponse.text());
-      exams.push(exam);
-    } catch (error) {
-      skippedCount++;
-      console.warn(`Bỏ qua đề "${entry?.file || "(không rõ tên)"}":`, error);
-    }
-  }
-  if (skippedCount) toast(`Đã bỏ qua ${skippedCount} đề chưa có file hoặc lỗi định dạng.`);
-  return exams;
 }
 
 async function loadExams() {
@@ -85,44 +78,81 @@ async function loadExams() {
   try { imported = await storage.getImportedExams(); }
   catch (error) { toast(error.message); }
   state.imported = imported;
-  state.exams = [...bundled, ...imported];
+  state.exams = [
+    ...bundled,
+    ...imported.map(exam => ({ id: exam.meta?.id || exam.id, meta: exam.meta || {}, exam }))
+  ];
   renderExamBank();
 }
 
 function subjectIcon(subject) {
-  return ({ Mixed:"🧩", English:"🇬🇧", Physics:"⚡", Chemistry:"🧪", Mathematics:"📐", Vietnamese:"📖" })[subject] || "📚";
+  return ({ Mixed:"🧩", History:"📜", Math:"📐", Mathematics:"📐", English:"🇬🇧", Physics:"⚡", Chemistry:"🧪", Vietnamese:"📖" })[subject] || "📚";
 }
 
 function subjectLabel(subject) {
-  return ({ Mixed:"Tổng hợp", English:"Tiếng Anh", Physics:"Vật lý", Chemistry:"Hóa học", Mathematics:"Toán học", Vietnamese:"Ngữ văn", Imported:"Đã nhập" })[subject] || subject;
+  return ({ Mixed:"Tổng hợp", History:"Lịch sử", Math:"Toán học", Mathematics:"Toán học", English:"Tiếng Anh", Physics:"Vật lý", Chemistry:"Hóa học", Vietnamese:"Ngữ văn", Imported:"Đã nhập" })[subject] || subject;
+}
+
+const subjectCategories = {
+  History:["World", "Vietnam", "Special Topics", "Lessons 1-4", "Midterm Review"],
+  Math:["Algebra & Calculus", "Geometry & Measurement", "Statistics & Probability"],
+  Physics:["Mechanics", "Thermal", "Electromagnetism", "Optics/Modern"]
+};
+
+function examCategories(meta = {}) {
+  return [meta.subCategory, meta.topic, meta.chapter].filter(Boolean);
 }
 
 function renderExamGrid(container, exams) {
   container.innerHTML = exams.map(exam => {
     const meta = exam.meta || {};
     const subject = meta.subject || "Mixed";
-    const count = (exam.questions || []).length;
+    const count = exam.questions?.length ?? meta.questionCount ?? "—";
+    const category = meta.subCategory || meta.topic || meta.chapter || "";
     return `<article class="exam-card" data-subject="${escapeHTML(subject)}">
       <span class="exam-icon">${subjectIcon(subject)}</span>
       <h3>${escapeHTML(meta.title || "Đề không tên")}</h3>
       <div class="exam-meta">${count} câu · ${meta.durationMinutes || 90} phút · ${escapeHTML(meta.grade || "Lớp 12")}</div>
-      <div class="tag-row">${(meta.tags || [subject]).map(tag => `<span class="tag">${escapeHTML(subjectLabel(tag))}</span>`).join("")}</div>
-      <button class="button primary" type="button" data-start-exam="${escapeHTML(meta.id)}">Bắt đầu làm</button>
+      <div class="tag-row">${[subjectLabel(subject), category, meta.track, ...(meta.tags || [])].filter(Boolean).map(tag => `<span class="tag">${escapeHTML(subjectLabel(tag))}</span>`).join("")}</div>
+      <button class="button primary" type="button" data-start-exam="${escapeHTML(exam.id)}">Bắt đầu làm</button>
     </article>`;
   }).join("") || `<p class="muted">Chưa có đề thi.</p>`;
 }
 
-function renderExamBank(filter = "All") {
-  const exams = filter === "All" ? state.exams : state.exams.filter(exam =>
-    String(exam.meta?.subject || "Mixed").toLowerCase() === filter.toLowerCase()
-  );
+function renderExamBank(filter = state.subjectFilter) {
+  if (state.subjectFilter !== filter) state.categoryFilter = "All";
+  state.subjectFilter = filter;
+  const exams = state.exams.filter(exam => {
+    const meta = exam.meta || {};
+    const subject = String(meta.subject || "Mixed");
+    const matchesSubject = filter === "All" || subject.toLowerCase() === filter.toLowerCase()
+      || (filter === "Math" && subject === "Mathematics");
+    return matchesSubject && (state.categoryFilter === "All" || examCategories(meta).includes(state.categoryFilter));
+  });
   renderExamGrid($("#exam-grid"), exams);
   renderExamGrid($("#practice-grid"), exams);
   renderExamGrid($("#exam-grid-mode"), exams);
-  const subjects = ["All", "Mixed", "English", "Physics", "Chemistry", "Mathematics", "Vietnamese"];
+  const subjects = ["All", "Mixed", "History", "Math", "Physics", "English", "Chemistry", "Vietnamese"];
   $("#subject-filters").innerHTML = subjects.map(subject => `<button class="filter-chip ${subject === filter ? "active" : ""}" type="button" data-filter="${subject}">${subject === "All" ? "Tất cả" : subjectLabel(subject)}</button>`).join("");
-  $("[data-filter]").onclick = null;
   $$("#subject-filters [data-filter]").forEach(button => button.addEventListener("click", () => renderExamBank(button.dataset.filter)));
+  const selectedSubject = filter === "All" ? null : filter;
+  const taxonomy = selectedSubject
+    ? (subjectCategories[selectedSubject] || [])
+    : Object.values(subjectCategories).flat();
+  const categories = [...new Set([
+    ...taxonomy,
+    ...state.exams.filter(exam => filter === "All" || exam.meta?.subject === filter
+      || (filter === "Math" && exam.meta?.subject === "Mathematics"))
+      .flatMap(exam => examCategories(exam.meta))
+  ])];
+  const categoryFilters = $("#subcategory-filters");
+  categoryFilters.classList.toggle("hidden", categories.length === 0);
+  if (!categories.includes(state.categoryFilter)) state.categoryFilter = "All";
+  categoryFilters.innerHTML = ["All", ...categories].map(category => `<button class="filter-chip ${category === state.categoryFilter ? "active" : ""}" type="button" data-category="${escapeHTML(category)}">${category === "All" ? "Tất cả chuyên mục" : escapeHTML(category)}</button>`).join("");
+  $$("[data-category]").forEach(button => button.addEventListener("click", () => {
+    state.categoryFilter = button.dataset.category;
+    renderExamBank();
+  }));
   $$("#exam-grid [data-start-exam], #practice-grid [data-start-exam], #exam-grid-mode [data-start-exam]").forEach(button => {
     button.addEventListener("click", () => {
       const mode = button.closest("#practice-grid") ? "practice" : "exam";
@@ -144,7 +174,7 @@ function updateContinueCard() {
     return;
   }
   const count = Object.keys(saved.answers).length;
-  const percent = Math.round(count / Math.max(1, exam.questions.length) * 100);
+  const percent = Math.round(count / Math.max(1, exam.meta.questionCount || exam.exam?.questions?.length || 1) * 100);
   $("#continue-title").textContent = exam.meta.title;
   $("#continue-progress").style.width = `${percent}%`;
   $("#continue-button").disabled = false;
@@ -156,37 +186,74 @@ function renderVaultCount() {
   $("#vault-count").textContent = `${vault.length} lỗi cần ôn`;
 }
 
-function startExam(id, mode) {
-  const exam = state.exams.find(item => item.meta.id === id);
-  if (!exam) return toast("Không tìm thấy đề thi.");
-  state.activeExam = exam;
-  state.mode = mode;
-  const saved = storage.getState();
-  if (saved.activeExamId === id) {
-    state.answers = saved.answers || {};
-    state.flags = saved.flags || {};
-    state.endTime = saved.endTime || null;
-  } else {
-    state.answers = {};
-    state.flags = {};
-    state.endTime = Date.now() + (exam.meta.durationMinutes || 90) * 60 * 1000;
+async function loadExam(entry) {
+  if (entry.exam) return entry.exam;
+  const response = await fetch(`./${entry.file}?v=${Date.now()}`);
+  if (!response.ok) throw new Error(`Không tải được đề ${entry.meta.title || entry.id} (${response.status}).`);
+  const exam = await response.json();
+  if (exam.meta?.id !== entry.id) throw new Error(`ID không đồng bộ giữa index và meta.id: ${entry.id}.`);
+  const errors = validateExam(exam);
+  if (errors.length) throw new Error(`Đề "${entry.meta.title || entry.id}" không hợp lệ:\n${errors.join("\n")}`);
+  if (exam.id && exam.id !== exam.meta.id) throw new Error(`ID gốc không đồng bộ với meta.id trong đề ${entry.id}.`);
+  exam.id = exam.meta.id;
+  entry.exam = exam;
+  return exam;
+}
+
+async function startExam(id, mode, retryQuestionIds = null) {
+  const entry = state.exams.find(item => item.id === id || item.meta?.id === id);
+  if (!entry) return toast("Không tìm thấy đề thi.");
+  try {
+    const sourceExam = await loadExam(entry);
+    const saved = storage.getState();
+    const savedIds = saved.activeExamId === id && Array.isArray(saved.activeQuestionIds)
+      ? saved.activeQuestionIds : null;
+    const questionIds = retryQuestionIds || savedIds;
+    const questions = questionIds
+      ? sourceExam.questions.filter(question => questionIds.includes(question.id))
+      : sourceExam.questions;
+    if (!questions.length) throw new Error("Không có câu hỏi phù hợp để làm.");
+    state.activeExam = questions === sourceExam.questions ? sourceExam : { ...sourceExam, questions };
+    state.mode = mode;
+    const resume = !retryQuestionIds && saved.activeExamId === id;
+    state.activeQuestionIds = questions.length === sourceExam.questions.length ? null : questions.map(question => question.id);
+    if (resume) {
+      state.answers = saved.answers || {};
+      state.flags = saved.flags || {};
+      state.eliminated = saved.eliminated || {};
+      state.endTime = saved.endTime || null;
+    } else {
+      state.answers = {};
+      state.flags = {};
+      state.eliminated = {};
+      state.endTime = Date.now() + (sourceExam.meta.durationMinutes || 90) * 60 * 1000;
+    }
+    state.practiceResults = {};
+    state.grading = null;
+    state.showOnlyWrong = false;
+    state.currentQuestionIndex = 0;
+    state.questionObserver?.disconnect();
+    $("#submit-exam").disabled = false;
+    $("#submit-exam").textContent = "Nộp bài";
+    $("#question-palette").classList.add("hidden");
+    $("#palette-toggle").setAttribute("aria-expanded", "false");
+    persistActiveState();
+    showView("workspace");
+    renderWorkspace();
+  } catch (error) {
+    toast(error.message || "Không thể mở đề thi.");
   }
-  state.practiceResults = {};
-  state.grading = null;
-  $("#question-palette").classList.add("hidden");
-  $("#palette-toggle").setAttribute("aria-expanded", "false");
-  persistActiveState();
-  showView("workspace");
-  renderWorkspace();
 }
 
 function persistActiveState() {
   if (!state.activeExam) return;
   storage.saveState({
     activeExamId: state.activeExam.meta.id,
+    activeQuestionIds: state.activeQuestionIds,
     mode: state.mode,
     answers: state.answers,
     flags: state.flags,
+    eliminated: state.eliminated,
     endTime: state.endTime,
     mistakes: storage.getState().mistakes || []
   });
@@ -217,19 +284,25 @@ function renderWorkspace() {
                 <button class="passage-toggle" type="button" data-action="toggle-passage" aria-expanded="true">Thu gọn</button>
               </header>
               <div class="passage-body">
-                <div class="passage-text">${escapeHTML(passage.content || "")}</div>
-                ${passage.media ? renderMedia(passage.media) : ""}
-              </div>
+                    <div class="passage-text">${escapeHTML(passage.content || "")}</div>
+                    ${renderMedia(passage.media)}
+                  </div>
             </section>`;
           pane.appendChild(currentPassageGroup);
         }
       }
     }
-    const result = state.mode === "practice" ? state.practiceResults[question.id] : state.grading?.results?.[question.id];
-    const questionCard = renderQuestion(question, index, state.answers, state.flags, state.mode, result);
+    const result = state.grading?.results?.[question.id]
+      || (state.mode === "practice" ? state.practiceResults[question.id] : null);
+    const questionCard = renderQuestion(question, index, state.answers, state.flags, state.mode, result, state.eliminated, Boolean(state.grading));
     (currentPassageGroup || pane).appendChild(questionCard);
     lastPassageId = passageId;
   });
+  if (state.showOnlyWrong && state.grading) {
+    $$("#question-pane .question-card").forEach(card => {
+      card.classList.toggle("filtered-out", state.grading.results[card.dataset.questionId]?.status === "correct");
+    });
+  }
   renderLatex(pane);
   setupLightbox(pane);
   bindPassageActions(pane);
@@ -237,6 +310,7 @@ function renderWorkspace() {
   renderPalette();
   startTimer();
   bindQuestionActions(pane);
+  observeQuestionCards();
 }
 
 function bindPassageActions(root) {
@@ -258,34 +332,81 @@ function renderExamSummary() {
     return;
   }
 
-  const questionCount = state.activeExam.questions.length;
-  const maxPoints = Number(state.activeExam.meta.totalPoints) || questionCount;
-  const ratio = questionCount ? Math.max(0, Math.min(1, state.grading.total / questionCount)) : 0;
-  const score = Number((ratio * maxPoints).toFixed(1));
-  const correctCount = Object.values(state.grading.results).filter(result => result.correct).length;
-  const reviewCount = state.grading.mistakes.length;
+  const questions = state.activeExam.questions;
+  const questionCount = questions.length;
+  const maxPoints = state.grading.max;
+  const score = Number(state.grading.total.toFixed(1));
+  const statuses = Object.values(state.grading.results);
+  const correctCount = statuses.filter(result => result.status === "correct").length;
+  const incorrectCount = statuses.filter(result => result.status === "incorrect").length;
+  const partialCount = statuses.filter(result => result.status === "partial").length;
+  const unansweredCount = statuses.filter(result => result.status === "unanswered").length;
+  const ratio = maxPoints ? Math.max(0, Math.min(1, state.grading.total / maxPoints)) : 0;
+  const rank = score >= maxPoints * .9 ? "Xuất sắc" : score >= maxPoints * .8 ? "Giỏi"
+    : score >= maxPoints * .65 ? "Khá" : score >= maxPoints * .5 ? "Đạt" : "Cần ôn";
+  const parts = [
+    { type:"mcq", label:"Phần I" }, { type:"true_false", label:"Phần II" }, { type:"short_answer", label:"Phần III" }
+  ].map(part => {
+    const items = questions.filter(question => question.type === part.type);
+    const earned = items.reduce((sum, question) => sum + (state.grading.results[question.id]?.points || 0), 0);
+    const max = items.reduce((sum, question) => sum + (state.grading.results[question.id]?.maxPoints || 0), 0);
+    return items.length ? `<span>${part.label}: ${earned.toFixed(2)} / ${max.toFixed(2)}</span>` : "";
+  }).filter(Boolean).join("");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const effectsOn = Boolean(storage.getSettings().summaryEffects) && !reducedMotion;
   summary.innerHTML = `
     <div class="summary-header">
       <div>
         <p class="eyebrow">TỔNG KẾT BÀI THI</p>
         <h2 class="summary-title">Đã hoàn thành ${questionCount} câu hỏi</h2>
-        <p class="summary-details">Đúng trọn vẹn ${correctCount} câu · ${reviewCount} câu cần ôn lại</p>
+        <p class="summary-details">✓ ${correctCount} đúng · ✕ ${incorrectCount} sai · ◐ ${partialCount} một phần · — ${unansweredCount} chưa làm</p>
+        <div class="summary-parts">${parts}</div>
       </div>
-      <div class="summary-score">${score} / ${maxPoints} điểm</div>
+      <div><span class="rank-badge">${rank}</span><div class="summary-score">${score} / ${maxPoints} điểm</div></div>
     </div>
-    <div class="summary-progress" role="progressbar" aria-label="Tỷ lệ đạt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(ratio * 100)}"><span style="width:${ratio * 100}%"></span></div>`;
+    <div class="summary-progress" role="progressbar" aria-label="Tỷ lệ đạt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(ratio * 100)}"><span style="width:${ratio * 100}%"></span></div>
+    <div class="summary-actions">
+      <button class="button secondary" type="button" data-summary-action="filter">${state.showOnlyWrong ? "Hiện tất cả câu" : "Chỉ xem câu sai"}</button>
+      <button class="button secondary" type="button" data-summary-action="retry" ${state.grading.mistakes.length ? "" : "disabled"}>Làm lại câu sai</button>
+      <button class="effects-toggle" type="button" data-summary-action="effects" aria-pressed="${effectsOn}">${reducedMotion ? "Hiệu ứng tắt (ưu tiên giảm chuyển động)" : `Âm thanh / chuyển động: ${effectsOn ? "Bật" : "Tắt"}`}</button>
+    </div>`;
+  summary.classList.toggle("subtle-effects", effectsOn);
   summary.classList.remove("hidden");
+  summary.querySelector("[data-summary-action='filter']").addEventListener("click", () => {
+    state.showOnlyWrong = !state.showOnlyWrong;
+    $$("#question-pane .question-card").forEach(card => {
+      card.classList.toggle("filtered-out", state.showOnlyWrong && state.grading.results[card.dataset.questionId]?.status === "correct");
+    });
+    observeQuestionCards();
+    renderExamSummary();
+  });
+  summary.querySelector("[data-summary-action='retry']").addEventListener("click", () => {
+    const missed = state.grading.mistakes.map(item => item.questionId);
+    if (missed.length) startExam(state.activeExam.meta.id, "exam", missed);
+  });
+  summary.querySelector("[data-summary-action='effects']").addEventListener("click", () => {
+    if (reducedMotion) return;
+    const next = !Boolean(storage.getSettings().summaryEffects);
+    updateSetting("summaryEffects", next);
+    if (next) playSummaryChime();
+    renderExamSummary();
+  });
 }
 
-function renderMedia(media) {
-  if (!media) return "";
-  if (media.kind === "svg") {
-    const svg = String(media.svg || media.content || "").replace(/<svg\b/i, '<svg preserveAspectRatio="xMidYMid meet"');
-    return `<div class="media-container zoomable" data-kind="svg" style="aspect-ratio:${media.aspectRatio || "16/9"}">${svg}</div>`;
-  }
-  if (media.kind === "image_base64") return `<div class="media-container zoomable"><img src="data:${media.mimeType || "image/png"};base64,${media.data}" alt="${escapeHTML(media.alt || "")}"></div>`;
-  if (media.kind === "image_url") return `<div class="media-container zoomable"><img src="${escapeHTML(media.url)}" alt="${escapeHTML(media.alt || "")}"></div>`;
-  return "";
+function playSummaryChime() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  const context = new AudioContext();
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  oscillator.frequency.value = 660;
+  gain.gain.setValueAtTime(0.035, context.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.18);
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+  oscillator.start();
+  oscillator.stop(context.currentTime + 0.18);
+  oscillator.onended = () => context.close();
 }
 
 function bindQuestionActions(root) {
@@ -299,6 +420,7 @@ function bindQuestionActions(root) {
       const action = target.dataset.action;
       if (action === "mcq") {
         state.answers[questionId] = target.dataset.answer;
+        if (state.eliminated[questionId]) delete state.eliminated[questionId][target.dataset.answer];
         persistActiveState();
         if (state.mode === "practice") {
           gradePracticeQuestion(question);
@@ -322,24 +444,76 @@ function bindQuestionActions(root) {
         persistActiveState();
         renderPalette();
       } else if (action === "strike") {
-        target.closest(".option-row").querySelector(".option-btn").classList.toggle("struck");
+        const key = target.dataset.key;
+        state.eliminated[questionId] ||= {};
+        state.eliminated[questionId][key] = !state.eliminated[questionId][key];
+        target.setAttribute("aria-pressed", String(state.eliminated[questionId][key]));
+        target.closest(".option-row").classList.toggle("eliminated", state.eliminated[questionId][key]);
+        target.closest(".option-row").querySelector(".option-btn").classList.toggle("struck", state.eliminated[questionId][key]);
+        persistActiveState();
       }
     });
     card.querySelector("[data-action='short']")?.addEventListener("input", event => {
-      state.answers[questionId] = event.target.value;
+      const input = event.target;
+      const allowed = input.dataset.answerMode === "ordered_indices" ? /[^0-9]/g : /[^0-9.,-]/g;
+      let value = input.value.replace(/\s+/g, "").replace(allowed, "").slice(0, 4);
+      if (input.dataset.answerMode === "ordered_indices") {
+        const limit = Number(question.N || question.statementCount || question.indexCount || question.statements?.length || 9);
+        const seen = new Set();
+        value = [...value].filter(digit => {
+          if (Number(digit) < 1 || Number(digit) > limit || seen.has(digit)) return false;
+          seen.add(digit);
+          return true;
+        }).join("");
+      } else {
+        value = value.replace(/(?!^)-/g, "").replace(/([.,].*)[.,]/g, "$1");
+      }
+      if (input.value !== value) {
+        const cursor = Math.min(input.selectionStart, value.length);
+        input.value = value;
+        input.setSelectionRange(cursor, cursor);
+      }
+      state.answers[questionId] = value;
       persistActiveState();
       renderPalette();
+    });
+    card.querySelector("[data-action='short']")?.addEventListener("change", () => {
       if (state.mode === "practice") gradePracticeQuestion(question);
+    });
+    card.querySelector("[data-action='short']")?.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      const questions = state.activeExam.questions;
+      const index = questions.findIndex(item => item.id === questionId);
+      if (index >= 0 && index < questions.length - 1) scrollQuestionIntoView($$(".question-card")[index + 1]);
+      else submitExam(false);
     });
   });
 }
 
 function updateOnlyQuestion(card, question) {
   const result = state.mode === "practice" ? state.practiceResults[question.id] : state.grading?.results?.[question.id];
+  if (result) {
+    const index = state.activeExam.questions.indexOf(question);
+    const refreshed = renderQuestion(question, index, state.answers, state.flags, state.mode, result, state.eliminated, Boolean(state.grading));
+    card.replaceWith(refreshed);
+    setupLightbox(refreshed);
+    bindQuestionActions(refreshed);
+    renderPalette();
+    observeQuestionCards();
+    return;
+  }
   if (question.type === "mcq") {
     const selectedAnswer = state.answers[question.id];
     card.querySelectorAll(".option-btn[data-answer]").forEach(button => {
       button.classList.toggle("selected", button.dataset.answer === selectedAnswer);
+    });
+    card.querySelectorAll(".option-row").forEach(row => {
+      const key = row.querySelector("[data-answer]")?.dataset.answer;
+      const eliminated = Boolean(state.eliminated[question.id]?.[key]);
+      row.classList.toggle("eliminated", eliminated);
+      row.querySelector(".option-btn")?.classList.toggle("struck", eliminated);
+      row.querySelector(".strike-toggle")?.setAttribute("aria-pressed", String(eliminated));
     });
   } else if (question.type === "true_false") {
     const answers = state.answers[question.id] || {};
@@ -358,19 +532,6 @@ function updateOnlyQuestion(card, question) {
   const flagButton = card.querySelector("[data-action='flag']");
   if (flagButton) flagButton.textContent = state.flags[question.id] ? "⚑ Đã đánh dấu" : "⚐ Đánh dấu";
 
-  const questionBody = card.querySelector(".question-body");
-  let explanation = questionBody.querySelector(".explanation");
-  if (result?.explanation) {
-    if (!explanation) {
-      explanation = document.createElement("div");
-      explanation.className = "explanation";
-      questionBody.appendChild(explanation);
-    }
-    explanation.textContent = `Giải thích: ${result.explanation}`;
-    renderLatex(explanation);
-  } else {
-    explanation?.remove();
-  }
   renderPalette();
 }
 
@@ -385,16 +546,13 @@ function gradePracticeQuestion(question) {
 function renderPalette() {
   const palette = $("#question-palette");
   const questions = state.activeExam.questions || [];
-  const answeredCount = questions.filter(question => {
-    const answer = state.answers[question.id];
-    return answer !== undefined && answer !== "" && (typeof answer !== "object" || Object.keys(answer).length > 0);
-  }).length;
-  $("#palette-count").textContent = `${answeredCount}/${questions.length}`;
+  const currentIndex = Math.max(0, Math.min(questions.length - 1, state.currentQuestionIndex || 0));
+  $("#palette-count").textContent = `${questions.length ? currentIndex + 1 : 0}/${questions.length}`;
   palette.innerHTML = questions.map((question, index) => {
     let status = "";
-    if (state.flags[question.id]) status = "flagged";
-    else if (state.answers[question.id] && (typeof state.answers[question.id] !== "object" || Object.keys(state.answers[question.id]).length)) status = "answered";
-    else if (state.grading?.results?.[question.id]) status = state.grading.results[question.id].correct ? "correct" : "incorrect";
+    if (state.grading?.results?.[question.id]) status = state.grading.results[question.id].status;
+    else if (state.flags[question.id]) status = "flagged";
+    else if (isAnswered(question, state.answers[question.id])) status = "answered";
     return `<button class="palette-btn ${status}" type="button" data-palette-index="${index}" title="Câu ${index + 1}">${index + 1}</button>`;
   }).join("");
   palette.querySelectorAll("[data-palette-index]").forEach(button => button.addEventListener("click", () => {
@@ -405,7 +563,25 @@ function renderPalette() {
   }));
 }
 
+function observeQuestionCards() {
+  state.questionObserver?.disconnect();
+  const cards = $$("#question-pane .question-card:not(.filtered-out)");
+  if (!cards.length) return;
+  const updateCurrent = entries => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    state.currentQuestionIndex = state.activeExam.questions.findIndex(question =>
+      question.id === visible.target.dataset.questionId);
+    renderPalette();
+  };
+  state.currentQuestionIndex = Math.max(0, state.currentQuestionIndex || 0);
+  state.questionObserver = new IntersectionObserver(updateCurrent, { threshold:[0.1, 0.35, 0.6] });
+  cards.forEach(card => state.questionObserver.observe(card));
+}
+
 function scrollQuestionIntoView(card) {
+  if (!card || card.classList.contains("filtered-out")) return;
   const headerBottom = $(".exam-header").getBoundingClientRect().bottom;
   const passage = card.closest(".passage-group")?.querySelector(".passage-card");
   const passageHeight = passage?.getBoundingClientRect().height || 0;
@@ -456,15 +632,19 @@ function formatTime(ms) {
 }
 
 function submitExam(auto = false) {
-  if (!state.activeExam) return;
+  if (!state.activeExam || state.grading) return;
   state.timer?.stop();
   state.endTime = null;
   state.grading = gradeExam(state.activeExam, state.answers);
+  $("#submit-exam").disabled = true;
+  $("#submit-exam").textContent = "Đã nộp";
   const saved = storage.getState();
   saved.mistakes = [...(saved.mistakes || []), ...state.grading.mistakes];
   saved.activeExamId = null;
+  saved.activeQuestionIds = null;
   storage.saveState(saved);
   renderWorkspace();
+  if (storage.getSettings().summaryEffects) playSummaryChime();
   toast(auto ? "Hết giờ — bài thi đã được nộp." : "Đã nộp bài. Xem tổng kết bên dưới.");
 }
 
@@ -640,6 +820,9 @@ async function handleImportFiles(files) {
       throw new Error("Chỉ hỗ trợ tệp .docx hoặc .json.");
     }
     if (!importedDraft?.meta || !Array.isArray(importedDraft.questions)) throw new Error("JSON không đúng schemaStudyHub.");
+    const errors = validateExam(importedDraft);
+    if (errors.length) throw new Error(`Đề nhập không hợp lệ:\n${errors.join("\n")}`);
+    importedDraft.id = importedDraft.meta.id;
     $("#preview-panel").classList.remove("hidden");
     $("#preview-title").value = importedDraft.meta.title || "";
     $("#preview-subject").value = importedDraft.meta.subject || "Mixed";
@@ -655,9 +838,14 @@ function setupImportActions() {
   $("#preview-save").addEventListener("click", async () => {
     if (!importedDraft) return toast("Chưa có dữ liệu để lưu.");
     try {
+      const errors = validateExam(importedDraft);
+      if (errors.length) throw new Error(`Đề nhập không hợp lệ:\n${errors.join("\n")}`);
       await storage.saveImportedExam(importedDraft);
       state.imported = await storage.getImportedExams();
-      state.exams = [...state.exams.filter(exam => !state.imported.some(item => item.meta.id === exam.meta.id)), ...state.imported];
+      state.exams = [
+        ...state.exams.filter(entry => !state.imported.some(item => item.meta.id === entry.id)),
+        ...state.imported.map(exam => ({ id:exam.meta.id, meta:exam.meta, exam }))
+      ];
       renderExamBank();
       toast("Đã lưu đề vào IndexedDB.");
     } catch (error) { toast(error.message); }

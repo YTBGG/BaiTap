@@ -4,48 +4,95 @@
       "file": "exams/eng-11-de1.json",
       "id": "eng-11-de1",
       "title": "Đề 1: Tiếng Anh 11 (Unit 1 & Unit 2)",
-      "subject": "English"
+      "subject": "English",
+      "grade": "Lớp 11",
+      "topic": "Unit 1-2",
+      "durationMinutes": 50,
+      "totalPoints": 10,
+      "questionCount": 40
     },
     {
       "file": "exams/eng-11-de2.json",
       "id": "eng-11-de2",
       "title": "Đề 2: Tiếng Anh 11 (Unit 3 & Unit 4)",
-      "subject": "English"
+      "subject": "English",
+      "grade": "Lớp 11",
+      "topic": "Unit 3-4",
+      "durationMinutes": 50,
+      "totalPoints": 10,
+      "questionCount": 40
     },
     {
       "file": "exams/eng-11-de3.json",
       "id": "eng-11-de3",
       "title": "Đề 3: Tiếng Anh 11 (Trọng tâm Unit 5 & Ôn tập Unit 1-2)",
-      "subject": "English"
+      "subject": "English",
+      "grade": "Lớp 11",
+      "topic": "Unit 5",
+      "durationMinutes": 50,
+      "totalPoints": 10,
+      "questionCount": 40
     },
     {
       "file": "exams/eng-11-de4.json",
       "id": "eng-11-de4",
       "title": "Đề 4: Tiếng Anh 11 (Tổng hợp Unit 1-5 - Mức độ Khá)",
-      "subject": "English"
+      "subject": "English",
+      "grade": "Lớp 11",
+      "topic": "Unit 1-5",
+      "durationMinutes": 50,
+      "totalPoints": 10,
+      "questionCount": 40
     },
     {
       "file": "exams/eng-11-de5.json",
       "id": "eng-11-de5",
       "title": "Đề 5: Tiếng Anh 11 (Tổng hợp Unit 1-5 - Nâng cao B1+)",
-      "subject": "English"
+      "subject": "English",
+      "grade": "Lớp 11",
+      "topic": "Unit 1-5",
+      "durationMinutes": 50,
+      "totalPoints": 10,
+      "questionCount": 40
     },
     {
       "file": "exams/hist-11-b1-4-de1.json",
       "id": "hist-11-b1-4-de1",
       "title": "Đề 1: Tổng hợp Lịch sử 11 (Bài 1 - 4)",
-      "subject": "Mixed"
+      "subject": "History",
+      "topic": "World",
+      "subCategory": "Lessons 1-4",
+      "chapter": "Lessons 1-4",
+      "grade": "Lớp 11",
+      "durationMinutes": 45,
+      "totalPoints": 10,
+      "questionCount": 8
     },
     {
       "file": "exams/hist-11-b1-4-de2.json",
-      "subject": "Mixed",
-      "title": "Đề 2: Tổng hợp Lịch sử 11 (Bài 1 - 4)"
+      "id": "hist-11-b1-4-de2",
+      "title": "Đề 2: Tổng hợp Lịch sử 11 (Bài 1 - 4)",
+      "subject": "History",
+      "topic": "World",
+      "subCategory": "Lessons 1-4",
+      "chapter": "Lessons 1-4",
+      "grade": "Lớp 11",
+      "durationMinutes": 45,
+      "totalPoints": 10,
+      "questionCount": 8
     },
     {
-      "id": "hist-11-b1-4-de3",
       "file": "exams/hist-11-b1-4-de3.json",
-      "subject": "Mixed",
-      "title": "Đề 3: Tổng hợp Lịch sử 11 (Bài 1 - 4, 40 câu)"
+      "id": "hist-11-b1-4-de3",
+      "title": "Đề 3: Tổng hợp Lịch sử 11 (Bài 1 - 4, 40 câu)",
+      "subject": "History",
+      "topic": "World",
+      "subCategory": "Lessons 1-4",
+      "chapter": "Lessons 1-4",
+      "grade": "Lớp 11",
+      "durationMinutes": 60,
+      "totalPoints": 10,
+      "questionCount": 40
     }
   ]
 }
