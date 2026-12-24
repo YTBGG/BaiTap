@@ -31,13 +31,12 @@
       "subject": "English"
     },
     {
-      "id": "hist-11-b1-4-de1",
       "file": "exams/hist-11-b1-4-de1.json",
-      "subject": "Mixed",
-      "title": "Đề 1: Tổng hợp Lịch sử 11 (Bài 1 - 4)"
+      "id": "hist-11-b1-4-de1",
+      "title": "Đề 1: Tổng hợp Lịch sử 11 (Bài 1 - 4)",
+      "subject": "Mixed"
     },
     {
-      "id": "hist-11-b1-4-de2",
       "file": "exams/hist-11-b1-4-de2.json",
       "subject": "Mixed",
       "title": "Đề 2: Tổng hợp Lịch sử 11 (Bài 1 - 4)"
