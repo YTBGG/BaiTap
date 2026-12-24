@@ -3,7 +3,8 @@
     {
       "file": "exams/sample-mixed.json",
       "id": "studyhub-mixed-2026",
-      "title": "Đề hỗn hợp THPT 2026"
+      "title": "Đề hỗn hợp THPT 2026",
+      "subject": "Mixed"
     }
   ]
 }
