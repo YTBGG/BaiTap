@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4f46e5">
-  <title>StudyHub 2026</title>
+  <title>StudyHub - Cui</title>
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/themes.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -14,7 +14,7 @@
   <div class="app-shell">
     <aside id="sidebar" class="sidebar" aria-label="Thanh điều hướng">
       <button id="menu-close" class="icon-btn sidebar-close" type="button" aria-label="Đóng menu">×</button>
-      <a class="brand" href="./" aria-label="StudyHub 2026">
+      <a class="brand" href="./" aria-label="StudyHub">
         <span class="brand-mark">S</span><span>StudyHub <b>2026</b></span>
       </a>
       <nav id="main-menu" class="main-menu">
@@ -90,11 +90,16 @@
           <h1 id="exam-title"></h1>
           <div class="exam-header-actions"><span id="exam-timer" class="timer">00:00</span><button id="submit-exam" class="button submit" type="button">Nộp bài</button></div>
         </header>
+        <div class="palette-control">
+          <button id="palette-toggle" class="palette-toggle" type="button" aria-expanded="false" aria-controls="question-palette">
+            <span>Câu hỏi</span><span id="palette-count">0/0</span><span aria-hidden="true">⌄</span>
+          </button>
+          <aside id="question-palette" class="question-palette hidden" aria-label="Bảng câu hỏi"></aside>
+        </div>
+        <section id="exam-summary" class="exam-summary hidden" aria-live="polite"></section>
         <div id="exam-workspace" class="exam-workspace">
-          <aside id="passage-pane" class="passage-pane hidden"></aside>
           <div id="question-pane" class="question-pane"></div>
         </div>
-        <aside id="question-palette" class="question-palette" aria-label="Bảng câu hỏi"></aside>
       </section>
 
       <section id="vault-view" class="view hidden" aria-label="Sổ câu sai">
@@ -109,6 +114,17 @@
     <div class="setting-group"><label>Mùa</label><div id="theme-options" class="option-grid"></div></div>
     <div class="setting-group"><label>Chế độ</label><div id="mode-options" class="segmented"></div></div>
     <div class="setting-group"><label>Hiệu ứng chuyển động</label><div id="motion-options" class="segmented"></div></div>
+    <div class="setting-group ui-scale-setting">
+      <label for="ui-scale">Tỷ lệ giao diện <span id="ui-scale-value">100%</span></label>
+      <input id="ui-scale" type="range" min="0.75" max="1.25" step="0.05" value="1">
+      <div class="ui-scale-presets">
+        <button type="button" data-ui-scale="0.8">80%</button>
+        <button type="button" data-ui-scale="0.9">90%</button>
+        <button type="button" data-ui-scale="1">100%</button>
+        <button type="button" data-ui-scale="1.1">110%</button>
+        <button id="ui-scale-reset" type="button" aria-label="Đặt lại tỷ lệ giao diện">↺ 100%</button>
+      </div>
+    </div>
     <div class="setting-group"><label>Hình nền riêng</label><input id="wallpaper-file" type="file" accept="image/*" aria-label="Chọn tệp hình nền"><input id="wallpaper-url" type="url" placeholder="Dán liên kết hình nền"><button id="wallpaper-reset" class="button secondary" type="button">↺ Dùng hình nền mặc định</button></div>
   </div>
 

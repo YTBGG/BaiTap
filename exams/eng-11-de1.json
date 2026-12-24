@@ -1,0 +1,482 @@
+{
+  "id": "eng-11-de1",
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "eng-11-de1",
+    "title": "Đề 1: Tiếng Anh 11 (Unit 1 & Unit 2)",
+    "subject": "English",
+    "grade": "Lớp 11",
+    "durationMinutes": 50,
+    "totalPoints": 10,
+    "tags": ["English", "Global Success 11", "Unit 1-2"]
+  },
+  "passages": [
+    {
+      "id": "p_d1_01",
+      "title": "Read the following advertisement/announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 1 to 6.",
+      "content": "TEEN HEALTH CAMP 2026: UNPLUG & RECHARGE!\nAre you tired of staring at screens all day? Join our annual Teen Health Camp this summer! Last year, while many teenagers (1)________ their summer playing video games indoors, our campers explored nature and made lifelong friends.\n• Daily workouts: Fun yoga and morning jogging sessions to boost your (2)________.\n• Healthy cooking: Learn to make delicious meals without (3)________ food.\n• Workshops: Experts will share tips on (4)________ better sleep habits and managing stress.\nDon't miss this chance to build a (5)________ lifestyle! Sign up before June 15th to get a 20% discount. Contact us (6)________ teenhealthcamp@gmail.com.",
+      "media": null
+    },
+    {
+      "id": "p_d1_02",
+      "title": "Read the following leaflet and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 7 to 12.",
+      "content": "TIPS TO BRIDGE THE GENERATION GAP\nLiving under the same roof with different generations can sometimes be challenging. Here are simple ways to improve your family (7)________:\n• Listen actively: When your parents give advice, try not to interrupt. They (8)________ through similar situations when they were young.\n• Share your world: Show them your favorite music or apps so they can understand your (9)________ better.\n• Respect boundaries: Parents should give teens some privacy, (10)________ teens need to respect family rules.\n• Spend quality time: Put away your phones during dinner. Yesterday, my family (11)________ a board game together after dinner, and we laughed for hours!\nRemember, mutual understanding is the key to a (12)________ family.",
+      "media": null
+    },
+    {
+      "id": "p_d1_03",
+      "title": "Read the following passage about healthy habits and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 18 to 22.",
+      "content": "Nowadays, many young people are becoming more aware of their physical and mental health. Last year, a survey (18)________ among high school students in Viet Nam showed that over 70% of teens felt stressed due to schoolwork. While they (19)________ for exams, many forgot to eat properly or sleep enough.\n\nTo solve this problem, schools are now encouraging students to join sports clubs and mindfulness sessions. Regular physical activity not only strengthens the body (20)________ releases endorphins, which naturally improve your mood. In addition, students (21)________ eat a balanced diet rich in fruits and vegetables often have better focus during lessons. When students take care of their health, (22)________.",
+      "media": null
+    },
+    {
+      "id": "p_d1_04",
+      "title": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "content": "Digital Detox: Taking a Break from Screens\nHave you ever felt anxious when your phone battery dropped to 5%, or when you couldn't connect to Wi-Fi? If so, you might be experiencing digital fatigue. Today, teenagers spend an average of 7 hours a day looking at screens for studying, gaming, and scrolling through social media. While technology connects us with the world, spending too much time online can negatively affect our sleep, eyesight, and real-life relationships.\n\nBecause of this, a trend called \"digital detox\" has become very popular among Gen Z. A digital detox means taking a break from smartphones, computers, and social media for a set period—maybe a few hours every evening, a whole weekend, or even a week during summer vacation.\n\nLast month, Tuan, an 11th-grade student in Da Nang, decided to try a 48-hour digital detox. \"On Saturday morning, while my friends were posting photos on Instagram, I put my phone in a drawer and went cycling with my dad,\" Tuan shared. \"At first, I felt really bored and kept reaching for my pocket. But after a few hours, I actually felt very peaceful. I had time to read a book and talk properly with my family.\"\n\nExperts say that you don't need to give up technology completely. Simple rules, like no phones at the dinner table or turning off notifications one hour before bed, can make a huge difference to your health.",
+      "media": null
+    },
+    {
+      "id": "p_d1_05",
+      "title": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "content": "Bridging the Gap Through Music and Food\nThe generation gap is a common topic in almost every household. Parents often complain that their children spend too much time online, dress strangely, or listen to loud music. Meanwhile, teenagers feel that their parents are too strict and don't understand modern life. However, many families are discovering that two simple things—music and food—can easily bring different generations together.\n\nCooking a meal together is one of the best ways to communicate without pressure. When parents teach their children how to cook traditional family dishes, they are also sharing stories about their own childhood and culture. Conversely, when teenagers introduce their parents to a new recipe they learned from TikTok, it shows respect and creativity. Last Sunday, while my mother was making pho, I taught her how to film a short cooking video. She laughed the whole time and realized that social media wasn't as scary as she thought.\n\nMusic works in a similar way. It is easy for parents to criticize modern pop or rap songs, and for teens to find old songs boring. But if both sides take turns choosing a song to play during a car ride, surprising connections can happen. Many teenagers have discovered that they actually enjoy the classic rock bands their parents loved in the 1990s. At the same time, parents often admire the meaningful lyrics in some modern songs about mental health or protecting the planet.\n\nUltimately, bridging the generation gap does not mean that parents and children have to agree on everything. It simply means staying curious, showing respect, and finding small moments to enjoy each other's company.",
+      "media": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "passageId": "p_d1_01",
+      "prompt": "Choose the correct option for blank (1) in Teen Health Camp 2026:",
+      "options": ["spent", "were spending", "spend", "have spent"],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "passageId": "p_d1_01",
+      "prompt": "Choose the correct option for blank (2) in Teen Health Camp 2026:",
+      "options": ["energy", "energetic", "energetically", "energize"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "passageId": "p_d1_01",
+      "prompt": "Choose the correct option for blank (3) in Teen Health Camp 2026:",
+      "options": ["fast", "slow", "fresh", "raw"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "passageId": "p_d1_01",
+      "prompt": "Choose the correct option for blank (4) in Teen Health Camp 2026:",
+      "options": ["build", "building", "to build", "built"],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "passageId": "p_d1_01",
+      "prompt": "Choose the correct option for blank (5) in Teen Health Camp 2026:",
+      "options": ["health", "healthy", "healthily", "unhealthy"],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "passageId": "p_d1_01",
+      "prompt": "Choose the correct option for blank (6) in Teen Health Camp 2026:",
+      "options": ["in", "on", "at", "with"],
+      "key": "C",
+      "explanation": ""
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "passageId": "p_d1_02",
+      "prompt": "Choose the correct option for blank (7) in Tips to Bridge the Generation Gap:",
+      "options": ["relations", "relationships", "relatives", "relate"],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "passageId": "p_d1_02",
+      "prompt": "Choose the correct option for blank (8) in Tips to Bridge the Generation Gap:",
+      "options": ["went", "were going", "go", "are going"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "passageId": "p_d1_02",
+      "prompt": "Choose the correct option for blank (9) in Tips to Bridge the Generation Gap:",
+      "options": ["hobbies", "duties", "rules", "chores"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "passageId": "p_d1_02",
+      "prompt": "Choose the correct option for blank (10) in Tips to Bridge the Generation Gap:",
+      "options": ["so", "because", "while", "although"],
+      "key": "C",
+      "explanation": ""
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "passageId": "p_d1_02",
+      "prompt": "Choose the correct option for blank (11) in Tips to Bridge the Generation Gap:",
+      "options": ["played", "was playing", "plays", "has played"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "passageId": "p_d1_02",
+      "prompt": "Choose the correct option for blank (12) in Tips to Bridge the Generation Gap:",
+      "options": ["happy", "happily", "happiness", "unhappy"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Minh: I'm trying to cut down on fast food and drink more water.\nb. Lan: You look really energetic today, Minh! What's your secret?\nc. Lan: That's great! I should probably start doing that too.",
+      "options": ["b-a-c", "a-b-c", "c-b-a", "b-c-a"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Nam: My parents don't want me to dye my hair blue. They think it looks unprofessional.\nb. Hoa: You should talk to them calmly and explain why you want to try it.\nc. Nam: Thanks for the advice. I'll try talking to them tonight.\nd. Hoa: Oh, that's a classic generation gap issue. What did you say?",
+      "options": ["a-d-b-c", "a-b-d-c", "d-a-b-c", "b-a-c-d"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. First, we should make sure to get at least 8 hours of sleep every night.\nb. Getting enough sleep helps our brains rest and improves our concentration at school.\nc. Maintaining a healthy lifestyle as a teenager is easier than you might think.\nd. Second, doing 30 minutes of exercise daily keeps our bodies strong and flexible.\ne. By following these simple habits, you will feel much healthier and happier.",
+      "options": ["c-a-b-d-e", "a-b-d-c-e", "c-d-a-b-e", "b-a-c-d-e"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Hi Sarah,\nb. Last weekend, while I was cleaning my room, I found some old photos of my parents when they were teenagers.\nc. How are you doing? I hope your school year is going well.\nd. It made me realize that they used to love fashion and music just like us!\ne. Let's catch up soon and talk about your family too. Best, Linh.",
+      "options": ["a-c-b-d-e", "a-b-c-d-e", "c-a-b-d-e", "a-c-d-b-e"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. On the other hand, teenagers have grown up with smartphones and the internet.\nb. This difference often leads to arguments about screen time and online safety.\nc. Parents today spent their childhood playing outdoors without modern technology.\nd. However, open communication can help both sides understand each other's perspectives.",
+      "options": ["c-a-b-d", "a-c-b-d", "c-b-a-d", "d-c-a-b"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "passageId": "p_d1_03",
+      "prompt": "Choose the correct option for blank (18):",
+      "options": ["conducted", "was conducting", "conducts", "conduct"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "passageId": "p_d1_03",
+      "prompt": "Choose the correct option for blank (19):",
+      "options": ["prepared", "were preparing", "prepare", "have prepared"],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "passageId": "p_d1_03",
+      "prompt": "Choose the correct option for blank (20):",
+      "options": ["and also", "but also", "or else", "so that"],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "passageId": "p_d1_03",
+      "prompt": "Choose the correct option for blank (21):",
+      "options": ["who", "which", "whose", "where"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "passageId": "p_d1_03",
+      "prompt": "Choose the correct option for blank (22):",
+      "options": [
+        "they can achieve better academic results and enjoy their youth.",
+        "schoolwork becomes much more difficult and boring.",
+        "they spend less time talking to their parents and friends.",
+        "sleeping for 8 hours a night is no longer necessary."
+      ],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "passageId": "p_d1_04",
+      "prompt": "Which of the following is NOT mentioned as a negative effect of spending too much time online?",
+      "options": [
+        "Poor sleep",
+        "Eye problems",
+        "Bad grades at school",
+        "Impact on real-life relationships"
+      ],
+      "key": "C",
+      "explanation": ""
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "passageId": "p_d1_04",
+      "prompt": "The word \"popular\" in paragraph 2 is closest in meaning to:",
+      "options": ["common", "rare", "boring", "difficult"],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "passageId": "p_d1_04",
+      "prompt": "What did Tuan do on Saturday morning during his digital detox?",
+      "options": [
+        "He posted photos on Instagram.",
+        "He went cycling with his dad.",
+        "He fixed his phone battery.",
+        "He played video games with his friends."
+      ],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "passageId": "p_d1_04",
+      "prompt": "How did Tuan feel at the beginning of his detox?",
+      "options": [
+        "Peaceful and relaxed",
+        "Excited and happy",
+        "Bored and habitual",
+        "Angry at his dad"
+      ],
+      "key": "C",
+      "explanation": ""
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "passageId": "p_d1_04",
+      "prompt": "What does the phrase \"make a huge difference\" in paragraph 4 mean?",
+      "options": [
+        "Have a big positive effect",
+        "Cost a lot of money",
+        "Waste a lot of time",
+        "Create a big argument"
+      ],
+      "key": "A",
+      "explanation": ""
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "passageId": "p_d1_04",
+      "prompt": "According to the passage, what is the average daily screen time for teenagers today?",
+      "options": ["5 hours", "7 hours", "8 hours", "48 hours"],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "passageId": "p_d1_04",
+      "prompt": "Which of the following is recommended by experts?",
+      "options": [
+        "Throwing away your smartphone.",
+        "Deleting all social media apps forever.",
+        "Keeping phones away from the dinner table.",
+        "Never using Wi-Fi on weekends."
+      ],
+      "key": "C",
+      "explanation": ""
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "passageId": "p_d1_04",
+      "prompt": "What is the main idea of the passage?",
+      "options": [
+        "Why smartphones should be banned in high schools.",
+        "The benefits and methods of taking a break from digital devices.",
+        "How to become famous on Instagram as a teenager.",
+        "The history of social media in Viet Nam."
+      ],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "passageId": "p_d1_05",
+      "prompt": "What is the main purpose of the passage?",
+      "options": [
+        "To explain why teenagers dislike traditional food.",
+        "To show how shared activities like cooking and music can connect generations.",
+        "To list the best songs from the 1990s.",
+        "To prove that TikTok is bad for family relationships."
+      ],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "passageId": "p_d1_05",
+      "prompt": "According to paragraph 1, what do teenagers often think about their parents?",
+      "options": [
+        "They are too relaxed about rules.",
+        "They spend too much time on TikTok.",
+        "They are too strict and out of touch with modern life.",
+        "They cook terrible traditional meals."
+      ],
+      "key": "C",
+      "explanation": ""
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "passageId": "p_d1_05",
+      "prompt": "The word \"Conversely\" in paragraph 2 is closest in meaning to:",
+      "options": [
+        "Similarly",
+        "On the other hand",
+        "For example",
+        "As a result"
+      ],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "passageId": "p_d1_05",
+      "prompt": "What happened last Sunday in the writer's family?",
+      "options": [
+        "The writer refused to eat pho.",
+        "The mother banned the writer from using social media.",
+        "The writer showed the mother how to make a short video while cooking.",
+        "They argued about which music to play in the kitchen."
+      ],
+      "key": "C",
+      "explanation": ""
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "passageId": "p_d1_05",
+      "prompt": "The word \"It\" in paragraph 3 refers to:",
+      "options": ["A car ride", "Music", "Classic rock", "Mental health"],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "passageId": "p_d1_05",
+      "prompt": "How can a car ride help bridge the generation gap according to paragraph 3?",
+      "options": [
+        "By forbidding anyone from talking.",
+        "By taking turns choosing songs to listen to.",
+        "By only playing songs from the 1990s.",
+        "By using smartphones to watch movies."
+      ],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "passageId": "p_d1_05",
+      "prompt": "What do parents sometimes admire about modern songs?",
+      "options": [
+        "Their loud beats",
+        "Their short length",
+        "Their meaningful lyrics about important topics",
+        "Their dance videos"
+      ],
+      "key": "C",
+      "explanation": ""
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "passageId": "p_d1_05",
+      "prompt": "Which of the following is TRUE according to the passage?",
+      "options": [
+        "Parents and teens must agree on everything to have a good relationship.",
+        "Cooking together puts a lot of pressure on teenagers.",
+        "Some teens actually like the music their parents listened to in the past.",
+        "Traditional dishes are no longer popular among young people."
+      ],
+      "key": "C",
+      "explanation": ""
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "passageId": "p_d1_05",
+      "prompt": "The word \"curious\" in paragraph 4 is closest in meaning to:",
+      "options": ["angry", "interested in learning", "tired", "worried"],
+      "key": "B",
+      "explanation": ""
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "passageId": "p_d1_05",
+      "prompt": "Which of the following would be the best alternative title for this text?",
+      "options": [
+        "How to Become a Famous Chef on TikTok",
+        "Why Music Today Is Worse Than Before",
+        "Simple Ways to Connect Parents and Teens",
+        "The History of Family Dinners in Viet Nam"
+      ],
+      "key": "C",
+      "explanation": ""
+    }
+  ]
+}

@@ -10,7 +10,8 @@ const state = {
   answers: {}, flags: {}, endTime: null, timer: null, practiceResults: {},
   grading: null
 };
-let seasonalEffectSignature = null;
+let seasonalEffectMotion = null;
+let seasonalEffectTheme = null;
 let wallpaperObjectUrl = "";
 let wallpaperBlobSignature = "";
 let appliedWallpaper = null;
@@ -26,28 +27,41 @@ function toast(message) {
 function showView(id) {
   $$(".view").forEach(view => view.classList.add("hidden"));
   const view = $(`#${id}-view`);
-  if (view) view.classList.remove("hidden");
+  if (view) {
+    view.classList.remove("hidden", "view-enter");
+    void view.offsetWidth;
+    view.classList.add("view-enter");
+  }
   $$(".nav-item").forEach(item => item.classList.toggle("active", item.dataset.view === id));
   $("#sidebar").classList.remove("open");
 }
 
 async function fetchManifest() {
+  let manifest;
   try {
     const response = await fetch(`./exams/index.json?v=${Date.now()}`);
     if (!response.ok) throw new Error(`Không tải được manifest (${response.status})`);
-    const manifest = await response.json();
-    const exams = [];
-    for (const entry of manifest.exams || []) {
-      const examResponse = await fetch(`./${entry.file}?v=${Date.now()}`);
-      if (!examResponse.ok) throw new Error(`Không tải được ${entry.file}`);
-      const exam = await examResponse.json();
-      exams.push(exam);
-    }
-    return exams;
+    manifest = await response.json();
   } catch (error) {
-    toast(error.message || "Tệp exam JSON không hợp lệ.");
+    toast(error.message || "Tệp danh sách đề thi không hợp lệ.");
     return [];
   }
+
+  const exams = [];
+  let skippedCount = 0;
+  for (const entry of Array.isArray(manifest?.exams) ? manifest.exams : []) {
+    try {
+      const examResponse = await fetch(`./${entry.file}?v=${Date.now()}`);
+      if (!examResponse.ok) throw new Error(`HTTP ${examResponse.status}`);
+      const exam = JSON.parse(await examResponse.text());
+      exams.push(exam);
+    } catch (error) {
+      skippedCount++;
+      console.warn(`Bỏ qua đề "${entry?.file || "(không rõ tên)"}":`, error);
+    }
+  }
+  if (skippedCount) toast(`Đã bỏ qua ${skippedCount} đề chưa có file hoặc lỗi định dạng.`);
+  return exams;
 }
 
 async function loadExams() {
@@ -84,7 +98,9 @@ function renderExamGrid(container, exams) {
 }
 
 function renderExamBank(filter = "All") {
-  const exams = filter === "All" ? state.exams : state.exams.filter(exam => (exam.meta?.subject || "Mixed") === filter);
+  const exams = filter === "All" ? state.exams : state.exams.filter(exam =>
+    String(exam.meta?.subject || "Mixed").toLowerCase() === filter.toLowerCase()
+  );
   renderExamGrid($("#exam-grid"), exams);
   renderExamGrid($("#practice-grid"), exams);
   renderExamGrid($("#exam-grid-mode"), exams);
@@ -142,6 +158,8 @@ function startExam(id, mode) {
   }
   state.practiceResults = {};
   state.grading = null;
+  $("#question-palette").classList.add("hidden");
+  $("#palette-toggle").setAttribute("aria-expanded", "false");
   persistActiveState();
   showView("workspace");
   renderWorkspace();
@@ -163,27 +181,85 @@ function persistActiveState() {
 function renderWorkspace() {
   const exam = state.activeExam;
   $("#exam-title").textContent = exam.meta.title;
-  const workspace = $("#exam-workspace");
-  const passageIds = [...new Set((exam.questions || []).map(question => question.passageId).filter(Boolean))];
-  const passage = passageIds.length ? (exam.passages || []).find(item => item.id === passageIds[0]) : null;
-  $("#passage-pane").classList.toggle("hidden", !passage);
-  workspace.classList.toggle("split", Boolean(passage));
-  if (passage) {
-    $("#passage-pane").innerHTML = `<div class="passage-content"><h2>${escapeHTML(passage.title || "")}</h2><p>${escapeHTML(passage.content || "")}</p>${passage.media ? renderMedia(passage.media) : ""}</div>`;
-  }
-
   const pane = $("#question-pane");
   pane.innerHTML = "";
+  let lastPassageId = null;
+  let currentPassageGroup = null;
   (exam.questions || []).forEach((question, index) => {
+    const passageId = question.passageId || null;
+    if (passageId !== lastPassageId) {
+      currentPassageGroup = null;
+      if (passageId) {
+        const passage = (exam.passages || []).find(item => item.id === passageId);
+        if (passage) {
+          currentPassageGroup = document.createElement("section");
+          currentPassageGroup.className = "passage-group";
+          currentPassageGroup.dataset.passageId = passageId;
+          currentPassageGroup.innerHTML = `
+            <section class="passage-card">
+              <header class="passage-card-header">
+                <h2>${escapeHTML(passage.title || "")}</h2>
+                <button class="passage-toggle" type="button" data-action="toggle-passage" aria-expanded="true">Thu gọn</button>
+              </header>
+              <div class="passage-body">
+                <div class="passage-text">${escapeHTML(passage.content || "")}</div>
+                ${passage.media ? renderMedia(passage.media) : ""}
+              </div>
+            </section>`;
+          pane.appendChild(currentPassageGroup);
+        }
+      }
+    }
     const result = state.mode === "practice" ? state.practiceResults[question.id] : state.grading?.results?.[question.id];
-    pane.appendChild(renderQuestion(question, index, state.answers, state.flags, state.mode, result));
+    const questionCard = renderQuestion(question, index, state.answers, state.flags, state.mode, result);
+    (currentPassageGroup || pane).appendChild(questionCard);
+    lastPassageId = passageId;
   });
   renderLatex(pane);
   setupLightbox(pane);
-  setupLightbox($("#passage-pane"));
+  bindPassageActions(pane);
+  renderExamSummary();
   renderPalette();
   startTimer();
   bindQuestionActions(pane);
+}
+
+function bindPassageActions(root) {
+  root.querySelectorAll(".passage-toggle").forEach(button => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".passage-card");
+      const collapsed = card.classList.toggle("collapsed");
+      button.textContent = collapsed ? "Mở rộng" : "Thu gọn";
+      button.setAttribute("aria-expanded", String(!collapsed));
+    });
+  });
+}
+
+function renderExamSummary() {
+  const summary = $("#exam-summary");
+  if (!state.grading) {
+    summary.classList.add("hidden");
+    summary.replaceChildren();
+    return;
+  }
+
+  const questionCount = state.activeExam.questions.length;
+  const maxPoints = Number(state.activeExam.meta.totalPoints) || questionCount;
+  const ratio = questionCount ? Math.max(0, Math.min(1, state.grading.total / questionCount)) : 0;
+  const score = Number((ratio * maxPoints).toFixed(1));
+  const correctCount = Object.values(state.grading.results).filter(result => result.correct).length;
+  const reviewCount = state.grading.mistakes.length;
+  summary.innerHTML = `
+    <div class="summary-header">
+      <div>
+        <p class="eyebrow">TỔNG KẾT BÀI THI</p>
+        <h2 class="summary-title">Đã hoàn thành ${questionCount} câu hỏi</h2>
+        <p class="summary-details">Đúng trọn vẹn ${correctCount} câu · ${reviewCount} câu cần ôn lại</p>
+      </div>
+      <div class="summary-score">${score} / ${maxPoints} điểm</div>
+    </div>
+    <div class="summary-progress" role="progressbar" aria-label="Tỷ lệ đạt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(ratio * 100)}"><span style="width:${ratio * 100}%"></span></div>`;
+  summary.classList.remove("hidden");
 }
 
 function renderMedia(media) {
@@ -197,8 +273,9 @@ function renderMedia(media) {
   return "";
 }
 
-function bindQuestionActions(pane) {
-  pane.querySelectorAll(".question-card").forEach(card => {
+function bindQuestionActions(root) {
+  const cards = root.matches(".question-card") ? [root] : root.querySelectorAll(".question-card");
+  cards.forEach(card => {
     const questionId = card.dataset.questionId;
     const question = state.activeExam.questions.find(item => item.id === questionId);
     card.addEventListener("click", event => {
@@ -207,16 +284,23 @@ function bindQuestionActions(pane) {
       const action = target.dataset.action;
       if (action === "mcq") {
         state.answers[questionId] = target.dataset.answer;
-        updateOnlyQuestion(card, question);
         persistActiveState();
-        if (state.mode === "practice") gradePracticeQuestion(question);
+        if (state.mode === "practice") {
+          gradePracticeQuestion(question);
+        } else {
+          updateOnlyQuestion(card, question);
+        }
       } else if (action === "tf") {
         const row = target.closest(".tf-actions");
         const values = state.answers[questionId] || {};
         values[row.dataset.statement] = target.dataset.value === "true";
         state.answers[questionId] = values;
-        updateOnlyQuestion(card, question);
         persistActiveState();
+        if (state.mode === "practice") {
+          gradePracticeQuestion(question);
+        } else {
+          updateOnlyQuestion(card, question);
+        }
       } else if (action === "flag") {
         state.flags[questionId] = !state.flags[questionId];
         card.classList.toggle("flagged", state.flags[questionId]);
@@ -236,11 +320,42 @@ function bindQuestionActions(pane) {
 }
 
 function updateOnlyQuestion(card, question) {
-  const index = state.activeExam.questions.findIndex(item => item.id === question.id);
-  const replacement = renderQuestion(question, index, state.answers, state.flags, state.mode, state.mode === "practice" ? state.practiceResults[question.id] : state.grading?.results?.[question.id]);
-  card.replaceWith(replacement);
-  setupLightbox(replacement);
-  bindQuestionActions(replacement.parentElement);
+  const result = state.mode === "practice" ? state.practiceResults[question.id] : state.grading?.results?.[question.id];
+  if (question.type === "mcq") {
+    const selectedAnswer = state.answers[question.id];
+    card.querySelectorAll(".option-btn[data-answer]").forEach(button => {
+      button.classList.toggle("selected", button.dataset.answer === selectedAnswer);
+    });
+  } else if (question.type === "true_false") {
+    const answers = state.answers[question.id] || {};
+    card.querySelectorAll(".tf-actions").forEach(actions => {
+      const statementId = actions.dataset.statement;
+      actions.querySelectorAll("button[data-value]").forEach(button => {
+        button.classList.toggle("selected", answers[statementId] === (button.dataset.value === "true"));
+      });
+    });
+  }
+
+  card.classList.toggle("flagged", Boolean(state.flags[question.id]));
+  card.classList.toggle("correct", Boolean(result?.correct));
+  card.classList.toggle("incorrect", Boolean(result && !result.correct));
+  card.classList.add("state-updated");
+  const flagButton = card.querySelector("[data-action='flag']");
+  if (flagButton) flagButton.textContent = state.flags[question.id] ? "⚑ Đã đánh dấu" : "⚐ Đánh dấu";
+
+  const questionBody = card.querySelector(".question-body");
+  let explanation = questionBody.querySelector(".explanation");
+  if (result?.explanation) {
+    if (!explanation) {
+      explanation = document.createElement("div");
+      explanation.className = "explanation";
+      questionBody.appendChild(explanation);
+    }
+    explanation.textContent = `Giải thích: ${result.explanation}`;
+    renderLatex(explanation);
+  } else {
+    explanation?.remove();
+  }
   renderPalette();
 }
 
@@ -254,7 +369,13 @@ function gradePracticeQuestion(question) {
 
 function renderPalette() {
   const palette = $("#question-palette");
-  palette.innerHTML = (state.activeExam.questions || []).map((question, index) => {
+  const questions = state.activeExam.questions || [];
+  const answeredCount = questions.filter(question => {
+    const answer = state.answers[question.id];
+    return answer !== undefined && answer !== "" && (typeof answer !== "object" || Object.keys(answer).length > 0);
+  }).length;
+  $("#palette-count").textContent = `${answeredCount}/${questions.length}`;
+  palette.innerHTML = questions.map((question, index) => {
     let status = "";
     if (state.flags[question.id]) status = "flagged";
     else if (state.answers[question.id] && (typeof state.answers[question.id] !== "object" || Object.keys(state.answers[question.id]).length)) status = "answered";
@@ -264,6 +385,8 @@ function renderPalette() {
   palette.querySelectorAll("[data-palette-index]").forEach(button => button.addEventListener("click", () => {
     const card = $$(".question-card")[Number(button.dataset.paletteIndex)];
     card?.scrollIntoView({ behavior:"smooth", block:"start" });
+    palette.classList.add("hidden");
+    $("#palette-toggle").setAttribute("aria-expanded", "false");
   }));
 }
 
@@ -298,12 +421,14 @@ function submitExam(auto = false) {
   saved.activeExamId = null;
   storage.saveState(saved);
   renderWorkspace();
-  toast(auto ? "Hết giờ — bài thi đã được nộp." : `Đã nộp bài. Điểm: ${state.grading.total}/${state.grading.max}`);
+  toast(auto ? "Hết giờ — bài thi đã được nộp." : "Đã nộp bài. Xem tổng kết bên dưới.");
 }
 
 function setupAppearance() {
   const settings = storage.getSettings();
+  storage.saveSettings(settings);
   applyAppearance(settings);
+  syncUiScaleControls(settings.uiScale);
   const themeNames = { spring:"🌸 Xuân", summer:"☁️ Hạ", autumn:"🍂 Thu", winter:"❄️ Đông" };
   $("#theme-options").innerHTML = Object.entries(themeNames).map(([key,label]) => `<button class="theme-option" type="button" data-theme="${key}">${label}</button>`).join("");
   $("#mode-options").innerHTML = `<button type="button" data-mode="light">☀️ Sáng</button><button type="button" data-mode="dark">🌙 Tối</button>`;
@@ -321,6 +446,9 @@ function setupAppearance() {
   $$("[data-mode]").forEach(button => button.addEventListener("click", () => updateSetting("mode", button.dataset.mode)));
   $$("[data-motion]").forEach(button => button.addEventListener("click", () => updateSetting("motion", button.dataset.motion)));
   $("#wallpaper-url").addEventListener("change", event => updateSetting("wallpaper", event.target.value));
+  $("#ui-scale").addEventListener("input", event => updateSetting("uiScale", Number(event.target.value)));
+  $$("[data-ui-scale]").forEach(button => button.addEventListener("click", () => updateSetting("uiScale", Number(button.dataset.uiScale))));
+  $("#ui-scale-reset").addEventListener("click", () => updateSetting("uiScale", 1));
   $("#wallpaper-file").addEventListener("change", async event => {
     const file = event.target.files[0];
     if (!file) return;
@@ -338,12 +466,14 @@ function updateSetting(key, value) {
   storage.saveSettings(settings);
   applyAppearance(settings);
   syncAppearanceButtons();
+  syncUiScaleControls(settings.uiScale);
 }
 
 function applyAppearance(settings) {
   const theme = settings.theme || "spring";
   const mode = settings.mode || "light";
-  const motion = settings.motion || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "full");
+  const motion = settings.motion || "full";
+  applyUiScale(settings.uiScale);
   document.body.dataset.theme = theme;
   document.body.dataset.mode = mode;
   document.body.dataset.motion = motion;
@@ -379,14 +509,45 @@ function applyAppearance(settings) {
   }).catch(() => {});
 }
 
+function applyUiScale(value) {
+  const scale = Number(value);
+  const normalized = Number.isFinite(scale) ? Math.min(1.25, Math.max(0.75, scale)) : 1;
+  document.documentElement.style.setProperty("--ui-scale", String(normalized));
+  const appShell = $(".app-shell");
+  appShell.style.zoom = String(normalized);
+  appShell.style.width = `${100 / normalized}%`;
+  appShell.style.minHeight = `${100 / normalized}vh`;
+}
+
+function syncUiScaleControls(value) {
+  const scale = Number(value) || 1;
+  $("#ui-scale").value = String(scale);
+  $("#ui-scale-value").textContent = `${Math.round(scale * 100)}%`;
+  $$("[data-ui-scale]").forEach(button => {
+    button.classList.toggle("active", Number(button.dataset.uiScale) === scale);
+  });
+}
+
 function renderSeasonalEffects(theme, motion) {
-  const signature = `${theme}:${motion}`;
-  if (signature === seasonalEffectSignature) return;
-  seasonalEffectSignature = signature;
   const effects = $("#seasonal-effects");
-  effects.replaceChildren();
-  if (motion !== "full") return;
   const symbols = { spring:"🌸", summer:"☁️", autumn:"🍂", winter:"❄️" };
+
+  if (motion === "full" && seasonalEffectMotion === "full") {
+    if (theme !== seasonalEffectTheme) {
+      effects.querySelectorAll(".seasonal-symbol").forEach(symbol => {
+        symbol.textContent = symbols[theme] || "🌸";
+      });
+      seasonalEffectTheme = theme;
+    }
+    return;
+  }
+  if (motion === seasonalEffectMotion && motion !== "full") return;
+
+  effects.replaceChildren();
+  seasonalEffectMotion = motion;
+  seasonalEffectTheme = theme;
+  if (motion !== "full") return;
+
   for (let i = 0; i < 18; i++) {
     const symbol = document.createElement("span");
     symbol.className = "seasonal-symbol";
@@ -479,6 +640,11 @@ function bindNavigation() {
   $("#menu-close").addEventListener("click", () => $("#sidebar").classList.remove("open"));
   $("#workspace-back").addEventListener("click", () => { state.timer?.stop(); showView("home"); });
   $("#submit-exam").addEventListener("click", () => submitExam(false));
+  $("#palette-toggle").addEventListener("click", () => {
+    const palette = $("#question-palette");
+    const isOpen = palette.classList.toggle("hidden") === false;
+    $("#palette-toggle").setAttribute("aria-expanded", String(isOpen));
+  });
   $("#continue-button").addEventListener("click", () => { if ($("#continue-button").dataset.resumeId) startExam($("#continue-button").dataset.resumeId, storage.getState().mode || "exam"); });
   $("#lightbox-close").addEventListener("click", () => $("#lightbox").classList.add("hidden"));
   $("#lightbox").addEventListener("click", event => { if (event.target === $("#lightbox")) $("#lightbox").classList.add("hidden"); });

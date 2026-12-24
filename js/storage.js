@@ -3,8 +3,17 @@ const STATE_KEY = "studyhub_state";
 const DB_NAME = "studyhub-db";
 
 export function getSettings() {
-  try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; }
-  catch { return {}; }
+  try {
+    const stored = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+    if (!stored || typeof stored !== "object" || Array.isArray(stored)) return { uiScale: 1 };
+    const scale = Number(stored.uiScale);
+    return {
+      ...stored,
+      uiScale: Number.isFinite(scale) ? Math.min(1.25, Math.max(0.75, scale)) : 1
+    };
+  } catch {
+    return { uiScale: 1 };
+  }
 }
 
 export function saveSettings(settings) {

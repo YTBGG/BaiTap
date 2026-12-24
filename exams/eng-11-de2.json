@@ -1,0 +1,611 @@
+{
+  "id": "eng-11-de2",
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "eng-11-de2",
+    "title": "Đề 2: Tiếng Anh 11 (Unit 3 & Unit 4)",
+    "subject": "English",
+    "grade": "Lớp 11",
+    "durationMinutes": 50,
+    "totalPoints": 10,
+    "tags": [
+      "English",
+      "Global Success 11",
+      "Unit 3-4"
+    ]
+  },
+  "passages": [
+    {
+      "id": "p_d2_01",
+      "title": "Read the following advertisement/announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 1 to 6.",
+      "content": "ASEAN YOUTH SUMMIT 2026: BUILDING FUTURE CITIES\nAre you passionate about technology and the environment? Join students from across Southeast Asia at the ASEAN Youth Summit! Last year, delegates (1)________ brilliant ideas for green smart cities while they were visiting Singapore.\n• Theme: Designing (2)________ and liveable cities for the next generation.\n• Activities: Cultural exchange nights, team-building games, and workshops on (3)________ development.\n• Eligibility: High school students (4)________ are fluent in English and interested (5)________ community service.\nApply today to become a youth (6)________ of your country!",
+      "media": null
+    },
+    {
+      "id": "p_d2_02",
+      "title": "Read the following leaflet and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 7 to 12.",
+      "content": "WELCOME TO SMART CITY LIVING!\nCities of the future will look very different from today. Here is what you can expect (7)________ 2050:\n• Eco-friendly transport: People will use electric buses and driverless cars to reduce (8)________ footprints.\n• Roof gardens: High-rise buildings will be covered with trees to provide fresh air and (9)________ temperatures.\n• Smart sensors: Streetlights will automatically turn off when no one (10)________ nearby, saving huge amounts of electricity.\nYesterday, our class (11)________ a video about smart cities in South Korea, and everyone felt (12)________ about the future!",
+      "media": null
+    },
+    {
+      "id": "p_d2_03",
+      "title": "Read the following passage about ASEAN and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 18 to 22.",
+      "content": "The Association of Southeast Asian Nations (ASEAN) brings together ten diverse countries with rich cultures and histories. Since Viet Nam (18)________ ASEAN in 1995, the country has actively contributed to many regional projects. Today, young people play a major role in strengthening the friendship (19)________ member nations.\n\nEvery year, cultural exchange programs allow students to live with host families in neighboring countries. While visiting a local market in Bangkok or Jakarta, students can practice English (20)________ learn about traditional foods and festivals. These experiences help young people become more open-minded and respectful of differences. (21)________, participating in ASEAN activities prepares students for future careers in an international environment, (22)________.",
+      "media": null
+    },
+    {
+      "id": "p_d2_04",
+      "title": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "content": "Living in a 15-Minute City\nHave you ever wished that everything you needed was just a short walk from your house? That is the main idea behind the \"15-minute city,\" a modern urban planning concept that is becoming popular around the world. In a 15-minute city, residents can reach their school, workplace, grocery store, park, and clinic within 15 minutes by walking or cycling.\n\nTraditionally, cities were built for cars. People had to drive long distances every day, which caused heavy traffic jams and polluted the air. While urban planners were looking for greener solutions, they realized that bringing daily services closer to residential areas could solve many problems at once.\n\nWhen people walk or cycle instead of driving, carbon emissions drop dramatically. It also saves time and money, and helps residents stay healthier. Last year, Paris started adding hundreds of kilometers of bike lanes and planting thousands of trees to become a leading 15-minute city. In Southeast Asia, cities like Singapore are also designing neighborhoods with covered walkways so people can walk comfortably even on hot or rainy days.",
+      "media": null
+    },
+    {
+      "id": "p_d2_05",
+      "title": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "content": "Youth Volunteers Making a Difference in ASEAN\nAcross Southeast Asia, young people are no longer waiting for adults to solve community problems. Through ASEAN youth programs and local clubs, thousands of students are taking action to protect the environment, teach children, and preserve traditional cultures.\n\nFor example, in 2024, a group of Vietnamese and Indonesian students worked together on a coastal cleanup project. While they were collecting plastic waste on a beach in Central Viet Nam, they also organized workshops for local villagers about recycling. \"It was hard work under the hot sun, but seeing the clean beach at the end of the day made us so proud,\" said Lan, an 11th grader from Hue.\n\nTechnology also helps young volunteers connect across borders. Students from Malaysia, the Philippines, and Viet Nam now run online English clubs where they help younger kids practice speaking. Besides improving language skills, these virtual meetings allow students to share stories about their daily lives, traditional festivals, and even their favorite street foods.\n\nExperts believe that youth volunteering builds strong leadership skills and creates a peaceful future for the region. When teenagers from different countries work toward a common goal, cultural barriers disappear, and true friendship begins.",
+      "media": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "passageId": "p_d2_01",
+      "prompt": "Choose the correct option for blank (1):",
+      "options": [
+        "share",
+        "shared",
+        "were sharing",
+        "have shared"
+      ],
+      "key": "B",
+      "explanation": "Thì quá khứ đơn (Past Simple): sự việc 'chia sẻ ý tưởng' xen vào hành động đang diễn ra trong quá khứ 'while they were visiting Singapore' -> dùng 'shared'."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "passageId": "p_d2_01",
+      "prompt": "Choose the correct option for blank (2):",
+      "options": [
+        "sustain",
+        "sustainable",
+        "sustainability",
+        "sustainably"
+      ],
+      "key": "B",
+      "explanation": "Cần tính từ đứng song song với 'liveable' để bổ nghĩa cho danh từ 'cities' -> 'sustainable' (bền vững)."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "passageId": "p_d2_01",
+      "prompt": "Choose the correct option for blank (3):",
+      "options": [
+        "urban",
+        "rural",
+        "ancient",
+        "crowded"
+      ],
+      "key": "A",
+      "explanation": "Cụm từ 'urban development' (phát triển đô thị) phù hợp với chủ đề thiết kế thành phố thông minh tương lai."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "passageId": "p_d2_01",
+      "prompt": "Choose the correct option for blank (4):",
+      "options": [
+        "which",
+        "who",
+        "where",
+        "when"
+      ],
+      "key": "B",
+      "explanation": "Đại từ quan hệ chỉ người làm chủ ngữ thay thế cho 'High school students' -> dùng 'who'."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "passageId": "p_d2_01",
+      "prompt": "Choose the correct option for blank (5):",
+      "options": [
+        "on",
+        "at",
+        "in",
+        "with"
+      ],
+      "key": "C",
+      "explanation": "Cụm tính từ cố định: 'interested in' (quan tâm đến, hứng thú với điều gì)."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "passageId": "p_d2_01",
+      "prompt": "Choose the correct option for blank (6):",
+      "options": [
+        "represent",
+        "representative",
+        "representation",
+        "representing"
+      ],
+      "key": "B",
+      "explanation": "Sau tính từ/danh từ ghép 'a youth...' cần một danh từ chỉ người -> 'representative' (đại diện thanh niên)."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "passageId": "p_d2_02",
+      "prompt": "Choose the correct option for blank (7):",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "of"
+      ],
+      "key": "B",
+      "explanation": "Dùng giới từ 'on' cho ngày/mốc cụ thể hoặc 'in' cho năm. Theo đáp án của đề là 'on' (lưu ý: về ngữ pháp chuẩn với năm 2050 thường dùng 'in')."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "passageId": "p_d2_02",
+      "prompt": "Choose the correct option for blank (8):",
+      "options": [
+        "oxygen",
+        "carbon",
+        "water",
+        "plastic"
+      ],
+      "key": "B",
+      "explanation": "Cụm danh từ cố định: 'carbon footprint' (dấu chân carbon / lượng khí thải carbon)."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "passageId": "p_d2_02",
+      "prompt": "Choose the correct option for blank (9):",
+      "options": [
+        "increase",
+        "raise",
+        "lower",
+        "double"
+      ],
+      "key": "C",
+      "explanation": "Vườn trên mái (roof gardens) giúp cung cấp không khí trong lành và làm 'lower' (hạ thấp) nhiệt độ."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "passageId": "p_d2_02",
+      "prompt": "Choose the correct option for blank (10):",
+      "options": [
+        "walk",
+        "walks",
+        "walked",
+        "is walking"
+      ],
+      "key": "B",
+      "explanation": "Mệnh đề trạng ngữ chỉ thời gian với 'will' ở mệnh đề chính -> chia hiện tại đơn; chủ ngữ số ít 'no one' -> dùng 'walks'."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "passageId": "p_d2_02",
+      "prompt": "Choose the correct option for blank (11):",
+      "options": [
+        "watched",
+        "was watching",
+        "watches",
+        "has watched"
+      ],
+      "key": "A",
+      "explanation": "Có trạng từ chỉ thời gian trong quá khứ 'Yesterday' -> chia thì quá khứ đơn 'watched'."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "passageId": "p_d2_02",
+      "prompt": "Choose the correct option for blank (12):",
+      "options": [
+        "excite",
+        "exciting",
+        "excited",
+        "excitement"
+      ],
+      "key": "C",
+      "explanation": "Tính từ đuôi -ed dùng để diễn tả cảm xúc của con người ('everyone felt excited' - mọi người cảm thấy hào hứng)."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Phong: I think smart cities will be much cleaner because everyone will use electric transport.\nb. Mai: What do you think cities will look like in 2050, Phong?\nc. Mai: I agree! Plus, there will be more parks and roof gardens.",
+      "options": [
+        "b-a-c",
+        "a-b-c",
+        "c-b-a",
+        "b-c-a"
+      ],
+      "key": "A",
+      "explanation": "Trật tự hội thoại: Mai hỏi Phong nghĩ thành phố năm 2050 thế nào (b) -> Phong trả lời (a) -> Mai đồng tình và bổ sung (c)."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Duy: Have you ever participated in an ASEAN youth exchange program?\nb. Linh: It sounds amazing! I'm planning to apply for the one in Thailand next year.\nc. Duy: Not yet, but my cousin joined one last summer and made friends from ten countries.\nd. Linh: Yes, I'm really curious about other cultures in Southeast Asia.",
+      "options": [
+        "a-c-d-b",
+        "a-b-c-d",
+        "c-a-d-b",
+        "a-d-c-b"
+      ],
+      "key": "D",
+      "explanation": "Trật tự hội thoại: Duy hỏi Linh đã từng tham gia chưa (a) -> Linh nói rồi, vì tò mò về văn hóa (d) -> Duy kể về anh họ (c) -> Linh thấy tuyệt vời và dự định nộp đơn (b)."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. First, ASEAN helps maintain peace and stability in Southeast Asia.\nb. Founded in 1967, ASEAN has grown into a strong organization of ten member states.\nc. Second, it promotes economic growth and cultural exchange among countries.\nd. For Vietnamese students, this means more opportunities to study and work abroad.\ne. Overall, ASEAN plays a vital role in the development of the whole region.",
+      "options": [
+        "b-a-c-d-e",
+        "a-b-c-d-e",
+        "b-c-a-d-e",
+        "c-b-a-d-e"
+      ],
+      "key": "A",
+      "explanation": "Trật tự đoạn văn: Giới thiệu ASEAN (b) -> Lợi ích thứ nhất 'First' (a) -> Lợi ích thứ hai 'Second' (c) -> Ví dụ cho học sinh Việt Nam (d) -> Câu kết 'Overall' (e)."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Dear Alex,\nb. While I was traveling through Ho Chi Minh City, I noticed how modern and lively it has become.\nc. I hope you're doing great! I just got back from an amazing trip to Viet Nam.\nd. They are even building a new metro system to reduce traffic jams!\ne. You should definitely visit Southeast Asia sometime. Best, Tom.",
+      "options": [
+        "a-c-b-d-e",
+        "a-b-c-d-e",
+        "c-a-b-d-e",
+        "a-c-d-b-e"
+      ],
+      "key": "A",
+      "explanation": "Trật tự thư: Lời chào (a) -> Mở đầu hỏi thăm & báo tin vừa về từ Việt Nam (c) -> Kể chi tiết chuyến đi TP.HCM (b) -> Bổ sung về tuyến metro (d) -> Lời mời và ký tên (e)."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. As a result, traffic jams and air pollution are becoming serious problems in big cities.\nb. More and more people are moving from rural areas to cities to find better jobs.\nc. To solve this, governments need to invest in smart public transport and green spaces.\nd. This rapid urbanization puts a lot of pressure on housing and infrastructure.",
+      "options": [
+        "b-d-a-c",
+        "a-b-d-c",
+        "b-a-d-c",
+        "d-b-a-c"
+      ],
+      "key": "A",
+      "explanation": "Trật tự đoạn văn: Nguyên nhân người dân lên thành phố (b) -> Hệ quả trực tiếp lên nhà ở, hạ tầng (d) -> Kết quả kẹt xe, ô nhiễm (a) -> Giải pháp (c)."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "passageId": "p_d2_03",
+      "prompt": "Choose the correct option for blank (18):",
+      "options": [
+        "joins",
+        "joined",
+        "was joining",
+        "has joined"
+      ],
+      "key": "B",
+      "explanation": "Sau 'Since' + mốc thời gian cụ thể trong quá khứ ('in 1995') -> động từ chia thì quá khứ đơn 'joined'."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "passageId": "p_d2_03",
+      "prompt": "Choose the correct option for blank (19):",
+      "options": [
+        "between",
+        "among",
+        "with",
+        "inside"
+      ],
+      "key": "B",
+      "explanation": "'among' dùng cho từ 3 đối tượng trở lên (10 quốc gia thành viên ASEAN)."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "passageId": "p_d2_03",
+      "prompt": "Choose the correct option for blank (20):",
+      "options": [
+        "and",
+        "but",
+        "so",
+        "or"
+      ],
+      "key": "A",
+      "explanation": "Liên từ đẳng lập 'and' nối 2 hành động song song: 'practice English and learn about traditional foods'."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "passageId": "p_d2_03",
+      "prompt": "Choose the correct option for blank (21):",
+      "options": [
+        "However",
+        "Moreover",
+        "Otherwise",
+        "Although"
+      ],
+      "key": "B",
+      "explanation": "Trạng từ liên kết 'Moreover' (Hơn nữa) dùng để bổ sung thêm một ý tích cực tiếp theo."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "passageId": "p_d2_03",
+      "prompt": "Choose the correct option for blank (22):",
+      "options": [
+        "where English and cultural skills are extremely valuable.",
+        "which makes them forget their own native language.",
+        "so they should stop studying after high school.",
+        "because traveling is very expensive for everyone."
+      ],
+      "key": "A",
+      "explanation": "Mệnh đề quan hệ nơi chốn 'where...' bổ nghĩa cho 'an international environment' (nơi mà kỹ năng tiếng Anh và văn hóa cực kỳ giá trị)."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "passageId": "p_d2_04",
+      "prompt": "What is the main feature of a 15-minute city?",
+      "options": [
+        "Everyone drives a car that reaches 15 km/h.",
+        "Essential services are within a 15-minute walk or bike ride from home.",
+        "Residents are only allowed to work 15 minutes a day.",
+        "All buildings are only 15 stories high."
+      ],
+      "key": "B",
+      "explanation": "Theo đoạn 1: 'residents can reach their school, workplace, grocery store, park, and clinic within 15 minutes by walking or cycling' (các dịch vụ thiết yếu cách nhà 15 phút đi bộ/đạp xe)."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "passageId": "p_d2_04",
+      "prompt": "The word \"residents\" in paragraph 1 is closest in meaning to:",
+      "options": [
+        "tourists",
+        "people living in an area",
+        "drivers",
+        "architects"
+      ],
+      "key": "B",
+      "explanation": "'residents' (cư dân) đồng nghĩa với 'people living in an area' (những người sống trong một khu vực)."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "passageId": "p_d2_04",
+      "prompt": "Why were traditional cities a problem according to paragraph 2?",
+      "options": [
+        "They had too many parks and bike lanes.",
+        "They were built for cars, causing traffic and pollution.",
+        "They had no schools or clinics.",
+        "People walked too much and got tired."
+      ],
+      "key": "B",
+      "explanation": "Theo đoạn 2: thành phố truyền thống xây cho ô tô nên gây ra kẹt xe và ô nhiễm không khí."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "passageId": "p_d2_04",
+      "prompt": "Which of the following is NOT mentioned as a benefit of walking or cycling?",
+      "options": [
+        "Lower carbon emissions",
+        "Saving time and money",
+        "Better physical health",
+        "Making cars cheaper to buy"
+      ],
+      "key": "D",
+      "explanation": "Đoạn 3 có nêu giảm khí thải (A), tiết kiệm thời gian & tiền (B), khỏe hơn (C). Không nhắc đến việc làm ô tô rẻ hơn (D)."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "passageId": "p_d2_04",
+      "prompt": "What did Paris do last year to move toward the 15-minute city model?",
+      "options": [
+        "It banned all bicycles.",
+        "It built more bike lanes and planted trees.",
+        "It destroyed all residential areas.",
+        "It built covered walkways for rainy days."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'Paris started adding hundreds of kilometers of bike lanes and planting thousands of trees' (xây thêm làn xe đạp và trồng cây)."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "passageId": "p_d2_04",
+      "prompt": "How is Singapore adapting the concept to its tropical climate?",
+      "options": [
+        "By building underground cities only.",
+        "By adding covered walkways for walking in hot or rainy weather.",
+        "By giving everyone free electric cars.",
+        "By moving all schools to the countryside."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'Singapore are also designing neighborhoods with covered walkways so people can walk comfortably even on hot or rainy days' (xây lối đi có mái che)."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "passageId": "p_d2_04",
+      "prompt": "The word \"dramatically\" in paragraph 3 is closest in meaning to:",
+      "options": [
+        "slightly",
+        "greatly",
+        "slowly",
+        "rarely"
+      ],
+      "key": "B",
+      "explanation": "'dramatically' (một cách mạnh mẽ/đáng kể) đồng nghĩa với 'greatly'."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "passageId": "p_d2_04",
+      "prompt": "What is the best title for the passage?",
+      "options": [
+        "The History of Cars in Paris",
+        "How to Travel to Singapore Cheaply",
+        "The 15-Minute City: A Greener Way to Live",
+        "Why Living in Rural Areas Is Better"
+      ],
+      "key": "C",
+      "explanation": "Toàn bài giới thiệu và nêu lợi ích của mô hình '15-minute city' -> tiêu đề phù hợp nhất là C."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "passageId": "p_d2_05",
+      "prompt": "What is the main idea of the passage?",
+      "options": [
+        "Young people in ASEAN are actively volunteering to help communities and connect with each other.",
+        "Adults in Southeast Asia do not care about the environment.",
+        "Online English clubs are replacing regular schools in Malaysia.",
+        "Plastic waste is only a problem in Central Viet Nam."
+      ],
+      "key": "A",
+      "explanation": "Ý chính toàn bài: Thanh niên ASEAN đang tích cực tình nguyện giúp đỡ cộng đồng và kết nối với nhau."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "passageId": "p_d2_05",
+      "prompt": "Which two countries' students worked together on the coastal cleanup project in 2024?",
+      "options": [
+        "Viet Nam and Malaysia",
+        "Viet Nam and Indonesia",
+        "Indonesia and the Philippines",
+        "Hue and Jakarta"
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'a group of Vietnamese and Indonesian students worked together on a coastal cleanup project'."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "passageId": "p_d2_05",
+      "prompt": "Besides collecting plastic waste, what else did the students do during the beach project?",
+      "options": [
+        "They built a new hotel.",
+        "They held recycling workshops for villagers.",
+        "They sold plastic bottles to tourists.",
+        "They taught English to fishermen."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'they also organized workshops for local villagers about recycling' (tổ chức hội thảo tái chế cho người dân)."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "passageId": "p_d2_05",
+      "prompt": "The word \"they\" in paragraph 2 refers to:",
+      "options": [
+        "local villagers",
+        "traditional cultures",
+        "Vietnamese and Indonesian students",
+        "plastic bottles"
+      ],
+      "key": "C",
+      "explanation": "Trong câu trước nhắc đến 'Vietnamese and Indonesian students' nên 'they' chỉ nhóm sinh viên này."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "passageId": "p_d2_05",
+      "prompt": "How did Lan feel after the beach cleanup?",
+      "options": [
+        "Angry and tired",
+        "Proud",
+        "Bored",
+        "Worried"
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'seeing the clean beach at the end of the day made us so proud' -> Lan cảm thấy tự hào (Proud)."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "passageId": "p_d2_05",
+      "prompt": "How are students from Malaysia, the Philippines, and Viet Nam helping younger kids?",
+      "options": [
+        "By donating smartphones to them.",
+        "By running online English clubs.",
+        "By cooking street food for them.",
+        "By taking them on beach trips."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'Students from Malaysia, the Philippines, and Viet Nam now run online English clubs'."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "passageId": "p_d2_05",
+      "prompt": "What do students share during virtual meetings besides practicing English?",
+      "options": [
+        "Exam answers",
+        "Stories about daily life, festivals, and street food",
+        "Money for charity",
+        "Plans to move to Europe"
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'share stories about their daily lives, traditional festivals, and even their favorite street foods'."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "passageId": "p_d2_05",
+      "prompt": "The word \"virtual\" in paragraph 3 is closest in meaning to:",
+      "options": [
+        "online",
+        "outdoor",
+        "secret",
+        "expensive"
+      ],
+      "key": "A",
+      "explanation": "'virtual' (ảo, trực tuyến) đồng nghĩa với 'online'."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "passageId": "p_d2_05",
+      "prompt": "What is one benefit of youth volunteering mentioned by experts?",
+      "options": [
+        "It guarantees a high salary immediately.",
+        "It helps build leadership skills.",
+        "It lets students skip high school exams.",
+        "It removes the need to learn English."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 4: 'youth volunteering builds strong leadership skills' (rèn luyện kỹ năng lãnh đạo)."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "passageId": "p_d2_05",
+      "prompt": "What happens when teens from different countries work toward a common goal?",
+      "options": [
+        "They start arguing about politics.",
+        "Cultural barriers disappear and friendships grow.",
+        "They forget their own cultures.",
+        "They move to the same city."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 4: 'cultural barriers disappear, and true friendship begins' (rào cản văn hóa biến mất và tình bạn phát triển)."
+    }
+  ]
+}

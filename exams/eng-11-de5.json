@@ -1,0 +1,612 @@
+{
+  "id": "eng-11-de5",
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "eng-11-de5",
+    "title": "Đề 5: Tiếng Anh 11 (Tổng hợp Unit 1-5 - Nâng cao B1+)",
+    "subject": "English",
+    "grade": "Lớp 11",
+    "durationMinutes": 50,
+    "totalPoints": 10,
+    "tags": [
+      "English",
+      "Global Success 11",
+      "Unit 1-5",
+      "B1+"
+    ]
+  },
+  "passages": [
+    {
+      "id": "p_d5_01",
+      "title": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 1 to 6.",
+      "content": "ASEAN URBAN SUSTAINABILITY FELLOWSHIP 2026\nAre you passionate about combating climate change and reshaping modern metropolises? The ASEAN Youth Network is proud to announce its annual fellowship program. Last autumn, while policy makers (1)________ urban development strategies in Bangkok, our youth fellows drafted innovative proposals to reduce urban heat islands.\n\n• Core Focus: Mitigating (2)________ emissions, expanding green infrastructure, and promoting active lifestyles among urban residents.\n• Requirements: Candidates (3)________ demonstrate strong analytical skills and a genuine commitment to regional cooperation.\n• Application: Submit a 500-word essay (4)________ a feasible solution for your hometown.\n\nThis prestigious initiative aims to foster (5)________ collaboration and empower the next generation of leaders. Please submit your portfolio (6)________ the official portal prior to September 30th.",
+      "media": null
+    },
+    {
+      "id": "p_d5_02",
+      "title": "Read the following leaflet and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 7 to 12.",
+      "content": "TRANSITIONING TO A LOW-CARBON, HEALTHIER LIFESTYLE\nResearch indicates that a (7)________ lifestyle—spending excessive hours sitting indoors—not only harms cardiovascular health but also increases household energy consumption. Here are evidence-based strategies to reverse this trend:\n\n• Active Commuting: Opting for cycling or public transit instead of private vehicles significantly lowers your ecological (8)________.\n• Plant-Forward Diets: Incorporating more legumes and whole grains helps curb (9)________ emissions from livestock farming.\n• Intergenerational Wellness: Engage your parents or grandparents in outdoor routines. Yesterday, while my grandfather (10)________ morning stretching exercises, I (11)________ him how to monitor his heart rate accurately using a wearable device.\n\nConsistent, small-scale adjustments can generate (12)________ long-term benefits for both public health and the global climate.",
+      "media": null
+    },
+    {
+      "id": "p_d5_03",
+      "title": "Read the following passage about urban resilience and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 18 to 22.",
+      "content": "As global temperatures continue to climb, coastal metropolises across Southeast Asia are confronting escalating climate risks. Over the past decade, erratic rainfall patterns and intensifying heatwaves (18)________ municipal drainage systems and energy grids to their limits. While urban engineers (19)________ conventional concrete barriers, many architects advocated for \"nature-based solutions\" such as permeable pavements and mangrove restoration.\n\nThese ecological strategies not only absorb excess stormwater (20)________ enhance biodiversity and lower ambient city temperatures. Communities (21)________ invest in green corridors generally report noticeable improvements in residents' mental well-being. Achieving long-term climate resilience demands sustained investment, (22)________.",
+      "media": null
+    },
+    {
+      "id": "p_d5_04",
+      "title": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "content": "The Paradox of Hyper-Connectivity in Modern Families\nModern digital platforms promised to bring humanity closer than ever before, yet sociologists frequently observe an intriguing paradox within contemporary households. Family members often occupy the same living room while simultaneously inhabiting entirely separate digital ecosystems. For older generations, who grew up valuing uninterrupted face-to-face dialogue, this habitual screen engagement can feel like emotional withdrawal.\n\nConversely, adolescents argue that digital interaction is neither antisocial nor trivial. Instead, online communities provide crucial emotional support, collaborative learning spaces, and exposure to diverse global perspectives. Last year, a regional study examining urban households in Viet Nam revealed that while parents were expressing concern over excessive screen time, many teenagers were actually utilizing educational apps and participating in cross-border ASEAN youth discussions.\n\nBridging this perceptual divide requires moving beyond simplistic rules such as banning devices altogether. Experts propose establishing shared \"digital norms\" negotiated by both parents and teens. When families explicitly define tech-free intervals—such as during evening meals—and show genuine curiosity toward each other's online interests, technology ceases to be a barrier and instead becomes a conduit for mutual understanding.",
+      "media": null
+    },
+    {
+      "id": "p_d5_05",
+      "title": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "content": "Accelerating the Green Transition in ASEAN\nAs one of the most economically dynamic regions in the world, ASEAN faces a formidable dual challenge: sustaining rapid industrial growth while drastically curbing greenhouse gas emissions. Historically, regional expansion relied heavily on fossil fuels, particularly coal, to power manufacturing hubs and burgeoning cities. However, escalating climate threats—including prolonged droughts, coastal flooding, and agricultural disruption—have forced governments to reconsider this carbon-intensive model.\n\nIn response, member states are investing heavily in renewable energy infrastructure. Wind farms along the central coast of Viet Nam, floating solar arrays in Thailand, and hydroelectric upgrades in Laos exemplify this regional shift. Crucially, cross-border power grids are currently being negotiated so that nations with surplus clean electricity can export it to energy-deficient neighbors. This interconnected approach not only strengthens energy security but also reduces reliance on imported fuels.\n\nNevertheless, financial and technological hurdles remain substantial. Transitioning an entire economy away from conventional energy demands trillions of dollars in capital, alongside a skilled workforce capable of maintaining smart grids. To overcome these obstacles, public-private partnerships and international green financing are essential.\n\nYouth engagement is also emerging as a vital catalyst. While senior diplomats were finalizing climate pledges at recent summits, university and high school coalitions launched grassroots campaigns to promote sustainable consumption and circular economy models. If policy ambition aligns with civic participation, ASEAN possesses the potential to become a global benchmark for sustainable development.",
+      "media": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "passageId": "p_d5_01",
+      "prompt": "Choose the correct option for blank (1):",
+      "options": [
+        "debated",
+        "were debating",
+        "debate",
+        "have debated"
+      ],
+      "key": "B",
+      "explanation": "Hành động đang diễn ra trong quá khứ 'while policy makers were debating...' thì các bạn trẻ soạn thảo đề xuất."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "passageId": "p_d5_01",
+      "prompt": "Choose the correct option for blank (2):",
+      "options": [
+        "carbon",
+        "oxygen",
+        "mineral",
+        "nutrient"
+      ],
+      "key": "A",
+      "explanation": "Cụm từ chuyên ngành: 'carbon emissions' (lượng khí thải carbon)."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "passageId": "p_d5_01",
+      "prompt": "Choose the correct option for blank (3):",
+      "options": [
+        "must",
+        "ought",
+        "might",
+        "dare"
+      ],
+      "key": "A",
+      "explanation": "Động từ khuyết thiếu 'must' (phải) đứng trực tiếp trước động từ nguyên mẫu 'demonstrate'. (ought cần to, might/dare không hợp nghĩa yêu cầu)."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "passageId": "p_d5_01",
+      "prompt": "Choose the correct option for blank (4):",
+      "options": [
+        "outline",
+        "outlining",
+        "outlined",
+        "to outlining"
+      ],
+      "key": "B",
+      "explanation": "Rút gọn mệnh đề quan hệ chủ động: 'a 500-word essay outlining a feasible solution' (bài luận phác thảo giải pháp khả thi)."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "passageId": "p_d5_01",
+      "prompt": "Choose the correct option for blank (5):",
+      "options": [
+        "cross-culture",
+        "cross-cultural",
+        "culturally",
+        "culture"
+      ],
+      "key": "B",
+      "explanation": "Cần tính từ đứng trước danh từ 'collaboration' -> 'cross-cultural' (xuyên văn hóa)."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "passageId": "p_d5_01",
+      "prompt": "Choose the correct option for blank (6):",
+      "options": [
+        "via",
+        "at",
+        "into",
+        "between"
+      ],
+      "key": "A",
+      "explanation": "Giới từ 'via' (thông qua) cổng thông tin chính thức 'via the official portal'."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "passageId": "p_d5_02",
+      "prompt": "Choose the correct option for blank (7):",
+      "options": [
+        "dynamic",
+        "sedentary",
+        "vigorous",
+        "sustainable"
+      ],
+      "key": "B",
+      "explanation": "Từ vựng: 'sedentary lifestyle' (lối sống ít vận động, ngồi nhiều trong nhà)."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "passageId": "p_d5_02",
+      "prompt": "Choose the correct option for blank (8):",
+      "options": [
+        "footprint",
+        "pathway",
+        "boundary",
+        "shadow"
+      ],
+      "key": "A",
+      "explanation": "Cụm từ: 'ecological footprint' (dấu chân sinh thái)."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "passageId": "p_d5_02",
+      "prompt": "Choose the correct option for blank (9):",
+      "options": [
+        "methane",
+        "nitrogen",
+        "vitamin",
+        "fiber"
+      ],
+      "key": "A",
+      "explanation": "Chăn nuôi gia súc tạo ra khí 'methane' (mê-tan)."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "passageId": "p_d5_02",
+      "prompt": "Choose the correct option for blank (10):",
+      "options": [
+        "performed",
+        "was performing",
+        "performs",
+        "has performed"
+      ],
+      "key": "B",
+      "explanation": "Mệnh đề 'while' trong quá khứ -> dùng quá khứ tiếp diễn 'was performing'."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "passageId": "p_d5_02",
+      "prompt": "Choose the correct option for blank (11):",
+      "options": [
+        "instructed",
+        "was instructing",
+        "instruct",
+        "have instructed"
+      ],
+      "key": "A",
+      "explanation": "Hành động xen vào hành động đang diễn ra -> dùng quá khứ đơn 'instructed'."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "passageId": "p_d5_02",
+      "prompt": "Choose the correct option for blank (12):",
+      "options": [
+        "substance",
+        "substantial",
+        "substantially",
+        "substantiate"
+      ],
+      "key": "B",
+      "explanation": "Cần tính từ bổ nghĩa cho danh từ 'long-term benefits' -> 'substantial' (đáng kể, lớn lao)."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Minh: Precisely. Transitioning to renewable grids and electric transit is no longer optional; it is imperative.\nb. Lan: Have you reviewed the latest report on rising sea levels in Southeast Asia?\nc. Lan: Indeed, and international cooperation within ASEAN will be decisive in financing these green projects.",
+      "options": [
+        "b-a-c",
+        "a-b-c",
+        "c-b-a",
+        "b-c-a"
+      ],
+      "key": "A",
+      "explanation": "Trật tự hội thoại: Lan hỏi Minh đã xem báo cáo mới chưa (b) -> Minh đồng tình cần chuyển đổi năng lượng (a) -> Lan bổ sung vai trò hợp tác ASEAN (c)."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Duy: My father initially viewed gaming as an unproductive distraction from my studies.\nb. Hoa: How did you manage to bridge that difference in perspective?\nc. Duy: I invited him to try an educational strategy game and discussed how it sharpens problem-solving skills.\nd. Hoa: That is a remarkably mature approach to resolving intergenerational friction.",
+      "options": [
+        "a-b-c-d",
+        "b-a-c-d",
+        "a-c-b-d",
+        "c-b-a-d"
+      ],
+      "key": "A",
+      "explanation": "Trật tự hội thoại: Duy kể bố từng nghĩ chơi game tốn thời gian (a) -> Hoa hỏi làm sao giải quyết (b) -> Duy kể cách mời bố chơi thử game chiến thuật (c) -> Hoa khen chín chắn (d)."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Consequently, many rapidly expanding cities face severe air quality degradation and chronic traffic congestion.\nb. Over the past two decades, unprecedented urbanization has reshaped the demographic landscape of ASEAN nations.\nc. Millions of rural inhabitants have migrated to metropolitan hubs in pursuit of higher education and economic mobility.\nd. To counteract these pressures, municipal authorities are prioritizing smart public transit and high-density green zoning.\ne. Ultimately, balancing economic vitality with ecological resilience remains the defining challenge of modern urban planning.",
+      "options": [
+        "b-c-a-d-e",
+        "a-b-c-d-e",
+        "b-a-c-d-e",
+        "c-b-a-d-e"
+      ],
+      "key": "A",
+      "explanation": "Trật tự đoạn văn: Bối cảnh đô thị hóa ở ASEAN (b) -> Nguyên nhân di cư lên thành phố (c) -> Hệ quả ô nhiễm/kẹt xe (a) -> Giải pháp của chính quyền (d) -> Kết luận 'Ultimately' (e)."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Dear Selection Committee,\nb. While I was coordinating a youth-led waste audit last semester, I observed a staggering volume of single-use plastics on campus.\nc. I am writing to express my strong interest in the 2026 Regional Sustainability Forum.\nd. Collaborating with local vendors to introduce biodegradable alternatives reinforced my belief in grassroots environmental action.\ne. I welcome the opportunity to contribute these insights to the forum. Yours sincerely, Quang.",
+      "options": [
+        "a-c-b-d-e",
+        "a-b-c-d-e",
+        "c-a-b-d-e",
+        "a-c-d-b-e"
+      ],
+      "key": "A",
+      "explanation": "Trật tự thư trang trọng: Lời chào (a) -> Nêu mục đích viết thư (c) -> Kể kinh nghiệm thực tế học kỳ trước (b) -> Kết quả và niềm tin từ trải nghiệm đó (d) -> Mong muốn đóng góp & ký tên (e)."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Rather than dismissing older traditions outright, adolescents can integrate modern convenience with timeless cultural values.\nb. Differing attitudes toward career paths, financial independence, and digital etiquette frequently trigger household tension.\nc. However, empathy and structured dialogue can transform these disagreements into opportunities for mutual growth.\nd. The generation gap is rarely a sign of failing relationships; rather, it reflects rapid societal transformation.",
+      "options": [
+        "d-b-c-a",
+        "b-d-a-c",
+        "d-c-b-a",
+        "a-b-c-d"
+      ],
+      "key": "A",
+      "explanation": "Trật tự đoạn văn: Nhận định tổng quan về khoảng cách thế hệ (d) -> Biểu hiện gây căng thẳng (b) -> Cách chuyển hóa 'However' (c) -> Kết luận hướng tích cực cho giới trẻ (a)."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "passageId": "p_d5_03",
+      "prompt": "Choose the correct option for blank (18):",
+      "options": [
+        "push",
+        "pushed",
+        "have pushed",
+        "were pushing"
+      ],
+      "key": "C",
+      "explanation": "Có mốc thời gian 'Over the past decade' -> chia thì hiện tại hoàn thành 'have pushed'."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "passageId": "p_d5_03",
+      "prompt": "Choose the correct option for blank (19):",
+      "options": [
+        "evaluated",
+        "were evaluating",
+        "evaluate",
+        "have evaluated"
+      ],
+      "key": "B",
+      "explanation": "Mệnh đề 'While' diễn tả hành động song song trong quá khứ -> dùng quá khứ tiếp diễn 'were evaluating'."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "passageId": "p_d5_03",
+      "prompt": "Choose the correct option for blank (20):",
+      "options": [
+        "and also",
+        "but also",
+        "or else",
+        "so that"
+      ],
+      "key": "B",
+      "explanation": "Cấu trúc song hành 'not only... but also...' (không chỉ... mà còn...)."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "passageId": "p_d5_03",
+      "prompt": "Choose the correct option for blank (21):",
+      "options": [
+        "who",
+        "which",
+        "whose",
+        "where"
+      ],
+      "key": "A",
+      "explanation": "Đại từ quan hệ thay thế cho 'Communities' (tập hợp người) làm chủ ngữ -> theo đáp án đề là 'who'."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "passageId": "p_d5_03",
+      "prompt": "Choose the correct option for blank (22):",
+      "options": [
+        "alongside active participation from informed local citizens.",
+        "because fossil fuels remain the cleanest source of electricity.",
+        "which forces residents to abandon public transportation entirely.",
+        "although planting trees accelerates the urban heat island effect."
+      ],
+      "key": "A",
+      "explanation": "Bổ sung nghĩa logic: đạt được khả năng chống chịu khí hậu dài hạn cần đầu tư bền vững cùng sự tham gia tích cực của công dân có hiểu biết."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "passageId": "p_d5_04",
+      "prompt": "What is the \"paradox\" discussed in paragraph 1?",
+      "options": [
+        "Smartphones are becoming too expensive for urban families.",
+        "People live close together physically yet remain separated digitally.",
+        "Older generations spend more time on social media than teenagers.",
+        "Living rooms are too small for modern digital devices."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 1: 'occupy the same living room while simultaneously inhabiting entirely separate digital ecosystems' (sống cạnh nhau về thể chất nhưng tách biệt trên thế giới số)."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "passageId": "p_d5_04",
+      "prompt": "The word \"habitual\" in paragraph 1 is closest in meaning to:",
+      "options": [
+        "occasional",
+        "done regularly as a habit",
+        "illegal",
+        "accidental"
+      ],
+      "key": "B",
+      "explanation": "'habitual' (theo thói quen, thường xuyên) đồng nghĩa với 'done regularly as a habit'."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "passageId": "p_d5_04",
+      "prompt": "How do adolescents generally view their digital interactions according to paragraph 2?",
+      "options": [
+        "As a complete waste of academic time.",
+        "As a source of support, learning, and global exposure.",
+        "As a way to isolate themselves from all friends.",
+        "As something inferior to watching television."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'online communities provide crucial emotional support, collaborative learning spaces, and exposure to diverse global perspectives'."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "passageId": "p_d5_04",
+      "prompt": "What did the regional study in Viet Nam reveal about teenagers?",
+      "options": [
+        "They refused to attend family dinners.",
+        "Many were using apps for learning and international youth exchanges.",
+        "They spent zero hours on educational platforms.",
+        "They wanted their parents to buy older phones."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'many teenagers were actually utilizing educational apps and participating in cross-border ASEAN youth discussions'."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "passageId": "p_d5_04",
+      "prompt": "The word \"trivial\" in paragraph 2 is closest in meaning to:",
+      "options": [
+        "unimportant",
+        "dangerous",
+        "fascinating",
+        "complicated"
+      ],
+      "key": "A",
+      "explanation": "'trivial' (tầm thường, không quan trọng) đồng nghĩa với 'unimportant'."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "passageId": "p_d5_04",
+      "prompt": "What solution do experts recommend instead of completely banning devices?",
+      "options": [
+        "Giving parents full control over all passwords.",
+        "Negotiating shared digital norms and tech-free times together.",
+        "Allowing devices only during midnight hours.",
+        "Separating teenagers from their grandparents permanently."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'establishing shared \"digital norms\" negotiated by both parents and teens' (thống nhất quy tắc số và khung giờ không thiết bị)."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "passageId": "p_d5_04",
+      "prompt": "What does the word \"conduit\" in paragraph 3 most likely mean?",
+      "options": [
+        "an obstacle",
+        "a channel or means of connection",
+        "a penalty",
+        "a replacement"
+      ],
+      "key": "B",
+      "explanation": "'conduit' trong ngữ cảnh này là cầu nối / kênh kết nối ('a channel or means of connection')."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "passageId": "p_d5_04",
+      "prompt": "What is the most suitable title for this passage?",
+      "options": [
+        "Why Smartphones Should Be Abolished",
+        "Navigating Digital Norms to Bridge the Generation Gap",
+        "The Economic Growth of Tech Companies in Viet Nam",
+        "How to Win Online Video Games"
+      ],
+      "key": "B",
+      "explanation": "Tiêu đề phù hợp nhất cho toàn bài: 'Navigating Digital Norms to Bridge the Generation Gap'."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "passageId": "p_d5_05",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The decline of manufacturing in Southeast Asia.",
+        "ASEAN's efforts, challenges, and strategies in transitioning to clean energy.",
+        "Why coal remains the safest energy source for developing nations.",
+        "How floating solar panels harm marine biodiversity."
+      ],
+      "key": "B",
+      "explanation": "Chủ đề trung tâm toàn bài: nỗ lực, thách thức và chiến lược của ASEAN trong việc chuyển đổi sang năng lượng sạch."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "passageId": "p_d5_05",
+      "prompt": "What is the \"dual challenge\" confronting ASEAN nations?",
+      "options": [
+        "Reducing population growth while increasing car production.",
+        "Maintaining economic growth while lowering greenhouse gas emissions.",
+        "Expanding coal mining while building more coastal resorts.",
+        "Learning English while preserving traditional agriculture."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 1: 'sustaining rapid industrial growth while drastically curbing greenhouse gas emissions' (giữ tăng trưởng kinh tế đồng thời giảm khí thải)."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "passageId": "p_d5_05",
+      "prompt": "The word \"formidable\" in paragraph 1 is closest in meaning to:",
+      "options": [
+        "minor and effortless",
+        "very difficult and impressive",
+        "outdated",
+        "predictable"
+      ],
+      "key": "B",
+      "explanation": "'formidable' (đáng gờm, rất khó khăn) đồng nghĩa với 'very difficult and impressive'."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "passageId": "p_d5_05",
+      "prompt": "Which of the following is mentioned as a renewable energy project in Viet Nam?",
+      "options": [
+        "Floating solar arrays",
+        "Coastal wind farms",
+        "Nuclear reactors",
+        "Underground geothermal plants"
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'Wind farms along the central coast of Viet Nam' (các trang trại điện gió ven biển miền Trung Việt Nam)."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "passageId": "p_d5_05",
+      "prompt": "Why are cross-border power grids being negotiated in ASEAN?",
+      "options": [
+        "To prevent neighboring countries from using solar power.",
+        "To allow nations with extra clean energy to share it with neighbors.",
+        "To increase dependence on imported coal.",
+        "To isolate each country's electricity network."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'so that nations with surplus clean electricity can export it to energy-deficient neighbors' (chia sẻ/xuất khẩu điện sạch dư thừa cho nước láng giềng)."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "passageId": "p_d5_05",
+      "prompt": "The word \"it\" in paragraph 2 refers to:",
+      "options": [
+        "Thailand",
+        "surplus clean electricity",
+        "energy security",
+        "reliance on imported fuels"
+      ],
+      "key": "B",
+      "explanation": "'it' thay thế cho 'surplus clean electricity' (lượng điện sạch dư thừa) ở ngay phía trước."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "passageId": "p_d5_05",
+      "prompt": "According to paragraph 3, what is required besides capital to transition away from conventional energy?",
+      "options": [
+        "A complete ban on all factories.",
+        "A skilled workforce capable of maintaining smart grids.",
+        "Higher taxes on bicycle riders.",
+        "More coal-fired power plants."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'alongside a skilled workforce capable of maintaining smart grids' (lực lượng lao động lành nghề vận hành lưới điện thông minh)."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "passageId": "p_d5_05",
+      "prompt": "What role are young people playing in the green transition according to paragraph 4?",
+      "options": [
+        "They are replacing all senior diplomats at summits.",
+        "They are launching grassroots campaigns for sustainable consumption.",
+        "They are opposing the circular economy model.",
+        "They are ignoring climate pledges completely."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 4: 'launched grassroots campaigns to promote sustainable consumption and circular economy models'."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "passageId": "p_d5_05",
+      "prompt": "The word \"catalyst\" in paragraph 4 is closest in meaning to:",
+      "options": [
+        "something that causes important change or action",
+        "a serious barrier to progress",
+        "a temporary trend",
+        "a financial debt"
+      ],
+      "key": "A",
+      "explanation": "'catalyst' (chất xúc tác) đồng nghĩa với 'something that causes important change or action'."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "passageId": "p_d5_05",
+      "prompt": "Which of the following statements best summarizes the author's tone toward ASEAN's future?",
+      "options": [
+        "Entirely hopeless and pessimistic",
+        "Cautiously optimistic, contingent on policy and civic alignment",
+        "Indifferent and unconcerned",
+        "Strongly critical of renewable energy"
+      ],
+      "key": "B",
+      "explanation": "Đoạn cuối ('If policy ambition aligns with civic participation, ASEAN possesses the potential...') thể hiện thái độ lạc quan thận trọng (B)."
+    }
+  ]
+}

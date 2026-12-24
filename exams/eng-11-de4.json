@@ -1,0 +1,612 @@
+{
+  "id": "eng-11-de4",
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "eng-11-de4",
+    "title": "Đề 4: Tiếng Anh 11 (Tổng hợp Unit 1-5 - Mức độ Khá)",
+    "subject": "English",
+    "grade": "Lớp 11",
+    "durationMinutes": 50,
+    "totalPoints": 10,
+    "tags": [
+      "English",
+      "Global Success 11",
+      "Unit 1-5",
+      "Review"
+    ]
+  },
+  "passages": [
+    {
+      "id": "p_d4_01",
+      "title": "Read the following advertisement/announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 1 to 6.",
+      "content": "ASEAN FUTURE LEADERS: GREEN INNOVATION CONTEST\nAre you a high school student with big ideas for future cities and climate action? Join the ASEAN Future Leaders Contest 2026! Last summer, hundreds of young teams (1)________ creative solutions to reduce urban heat and pollution.\n• Topics: Renewable energy, smart transport, (2)________ healthy living in green cities.\n• Prizes: Full scholarships to attend the Youth Summit in Kuala Lumpur!\n• How to join: Submit a 3-minute video (3)________ your idea in English.\nStudents (4)________ work together in teams of three can apply online before August 1st. Don't miss this (5)________ opportunity to shine and make a difference (6)________ your community!",
+      "media": null
+    },
+    {
+      "id": "p_d4_02",
+      "title": "Read the following leaflet and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 7 to 12.",
+      "content": "TIPS FOR A HEALTHY, ECO-FRIENDLY GENERATION\nBridge the generation gap while saving the planet! Here are fun activities you can do with your parents this weekend:\n• Cook together: Replace one meat dish with fresh vegetables to (7)________ carbon emissions and boost your vitamins.\n• Walk to the park: Instead of driving, take a walk together. It's a great way to exercise (8)________ talk about your day.\n• Start a balcony garden: Growing herbs and flowers helps clean the air and makes your home feel (9)________.\nYesterday afternoon, while my grandmother (10)________ our flowers on the balcony, I (11)________ her how to use a plant-care app on my phone!\nSmall changes bring (12)________ to both your family and the environment.",
+      "media": null
+    },
+    {
+      "id": "p_d4_03",
+      "title": "Read the following passage about urban life and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 18 to 22.",
+      "content": "Living in a big city offers many opportunities for education and jobs. However, rapid urbanization has also created serious environmental problems. Over the past ten years, traffic congestion (18)________ air quality in many Southeast Asian cities.\n\nWhile city leaders (19)________ ways to solve this, many agreed that building more parks and bike lanes was essential. Green spaces not only make cities look more beautiful (20)________ absorb carbon dioxide from the air. Residents (21)________ live near parks also tend to have lower stress levels and better physical health. Ultimately, creating sustainable cities benefits everyone, (22)________.",
+      "media": null
+    },
+    {
+      "id": "p_d4_04",
+      "title": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "content": "Youth Climate Activists in Southeast Asia\nAcross the ASEAN region, young people are standing up against climate change. Even though they are still in high school or university, many students are leading successful projects in their local communities.\n\nLast year, a group of students in Ho Chi Minh City launched a project called \"Green Bottles.\" They noticed that thousands of plastic cups and bottles were thrown away near schools every day. While they were collecting these recyclables every weekend, they also talked to local shop owners about switching to paper straws and reusable cups. Within six months, more than 30 cafes agreed to join their campaign.\n\nIn Indonesia, another youth group uses social media to teach teenagers about saving energy. Their short videos explain how turning off air conditioners for just two hours a day can lower electricity bills and reduce carbon emissions. Thanks to their creativity, their messages have reached millions of viewers across Southeast Asia.",
+      "media": null
+    },
+    {
+      "id": "p_d4_05",
+      "title": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "content": "The Science of Sleep for Teenagers\nIf you often feel tired during first-period classes, you might not be getting enough sleep. Scientists say that teenagers need about 8 to 10 hours of sleep every night for proper brain development and physical growth. However, due to heavy homework, early school start times, and late-night phone use, most high school students get far less than that.\n\nLack of sleep does more than just make you yawn. It affects your memory, concentration, and mood. Students who regularly sleep less than 6 hours a night are more likely to feel anxious and get lower grades on exams. Moreover, staying up late staring at bright screens tricks your brain into thinking it is still daytime, which makes it much harder to fall asleep.\n\nParents and teens sometimes argue about bedtime. Last week, while I was doing homework at 11 p.m., my mom came in and told me to go to bed immediately. At first, I felt annoyed because I hadn't finished. But after getting a full night's rest, I woke up early the next morning, finished the homework in 20 minutes, and felt much sharper in class!",
+      "media": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "passageId": "p_d4_01",
+      "prompt": "Choose the correct option for blank (1):",
+      "options": [
+        "present",
+        "presented",
+        "were presenting",
+        "have presented"
+      ],
+      "key": "B",
+      "explanation": "Có mốc thời gian trong quá khứ 'Last summer' -> chia thì quá khứ đơn 'presented'."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "passageId": "p_d4_01",
+      "prompt": "Choose the correct option for blank (2):",
+      "options": [
+        "and",
+        "but",
+        "or",
+        "so"
+      ],
+      "key": "A",
+      "explanation": "Liên từ đẳng lập 'and' nối các chủ đề liệt kê: năng lượng tái tạo, giao thông thông minh và sống khỏe."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "passageId": "p_d4_01",
+      "prompt": "Choose the correct option for blank (3):",
+      "options": [
+        "explain",
+        "explaining",
+        "explained",
+        "to explaining"
+      ],
+      "key": "B",
+      "explanation": "Rút gọn mệnh đề quan hệ mang nghĩa chủ động: 'a 3-minute video explaining your idea' (video giải thích ý tưởng của bạn)."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "passageId": "p_d4_01",
+      "prompt": "Choose the correct option for blank (4):",
+      "options": [
+        "who",
+        "which",
+        "whose",
+        "where"
+      ],
+      "key": "A",
+      "explanation": "Đại từ quan hệ chỉ người làm chủ ngữ thay cho 'Students' -> 'who'."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "passageId": "p_d4_01",
+      "prompt": "Choose the correct option for blank (5):",
+      "options": [
+        "excite",
+        "exciting",
+        "excited",
+        "excitement"
+      ],
+      "key": "B",
+      "explanation": "Tính từ đuôi -ing dùng để miêu tả tính chất của sự việc/cơ hội: 'exciting opportunity' (cơ hội thú vị)."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "passageId": "p_d4_01",
+      "prompt": "Choose the correct option for blank (6):",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "with"
+      ],
+      "key": "A",
+      "explanation": "Cụm từ 'make a difference in your community' (tạo nên sự khác biệt trong cộng đồng)."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "passageId": "p_d4_02",
+      "prompt": "Choose the correct option for blank (7):",
+      "options": [
+        "increase",
+        "reduce",
+        "double",
+        "cause"
+      ],
+      "key": "B",
+      "explanation": "Thay một món thịt bằng rau củ giúp 'reduce' (giảm) lượng khí thải carbon."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "passageId": "p_d4_02",
+      "prompt": "Choose the correct option for blank (8):",
+      "options": [
+        "and",
+        "but",
+        "because",
+        "although"
+      ],
+      "key": "A",
+      "explanation": "Liên từ 'and' nối 2 hành động tích cực khi đi dạo: 'exercise and talk about your day'."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "passageId": "p_d4_02",
+      "prompt": "Choose the correct option for blank (9):",
+      "options": [
+        "fresh",
+        "fresher",
+        "freshly",
+        "freshen"
+      ],
+      "key": "B",
+      "explanation": "Dùng tính từ so sánh hơn 'fresher' (trong lành/tươi mát hơn) sau động từ nối 'feel'."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "passageId": "p_d4_02",
+      "prompt": "Choose the correct option for blank (10):",
+      "options": [
+        "watered",
+        "was watering",
+        "waters",
+        "has watered"
+      ],
+      "key": "B",
+      "explanation": "Hành động đang diễn ra trong quá khứ với 'While' -> dùng quá khứ tiếp diễn 'was watering'."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "passageId": "p_d4_02",
+      "prompt": "Choose the correct option for blank (11):",
+      "options": [
+        "showed",
+        "was showing",
+        "show",
+        "have shown"
+      ],
+      "key": "A",
+      "explanation": "Hành động chen vào hành động đang diễn ra trong quá khứ -> dùng quá khứ đơn 'showed'."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "passageId": "p_d4_02",
+      "prompt": "Choose the correct option for blank (12):",
+      "options": [
+        "happy",
+        "happily",
+        "happiness",
+        "unhappy"
+      ],
+      "key": "C",
+      "explanation": "Sau ngoại động từ 'bring' cần một danh từ làm tân ngữ -> 'happiness' (niềm vui/hạnh phúc)."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. An: Yes, I've started cycling to school every day instead of asking my dad to drive me.\nb. Binh: Have you changed any habits to live greener recently, An?\nc. Binh: That's awesome! It saves gas and keeps you fit at the same time.",
+      "options": [
+        "b-a-c",
+        "a-b-c",
+        "c-b-a",
+        "b-c-a"
+      ],
+      "key": "A",
+      "explanation": "Trật tự hội thoại: Bình hỏi An dạo này có đổi thói quen sống xanh không (b) -> An đáp có đạp xe đi học (a) -> Bình khen tuyệt (c)."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Mai: My parents used to complain that I spent too much time on my phone.\nb. Tuan: Really? What did you do to change their mind?\nc. Mai: I started using an app to track my sleep and exercise, and showed them the results.\nd. Tuan: That's so smart! Using technology for a healthy life is a great compromise.",
+      "options": [
+        "a-b-c-d",
+        "b-a-c-d",
+        "a-c-b-d",
+        "c-b-a-d"
+      ],
+      "key": "A",
+      "explanation": "Trật tự hội thoại: Mai kể bố mẹ từng phàn nàn về dùng điện thoại (a) -> Tuấn hỏi đã làm gì (b) -> Mai kể dùng app theo dõi giấc ngủ (c) -> Tuấn khen thông minh (d)."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. First, smart buildings use solar panels and automatic lighting to save electricity.\nb. Future cities will be designed to fight global warming and improve human health.\nc. Second, green spaces and roof gardens will help cool down urban areas naturally.\nd. In addition, public transport will be fully electric, reducing air pollution and noise.\ne. Thanks to these innovations, living in cities will be much healthier and greener.",
+      "options": [
+        "b-a-c-d-e",
+        "a-b-c-d-e",
+        "b-c-a-d-e",
+        "c-b-a-d-e"
+      ],
+      "key": "A",
+      "explanation": "Trật tự đoạn văn: Câu chủ đề về thành phố tương lai (b) -> 'First' (a) -> 'Second' (c) -> 'In addition' (d) -> Kết luận 'Thanks to these innovations' (e)."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Hi Kate,\nb. While I was attending the ASEAN Youth Camp last month, I met students from Thailand and Singapore.\nc. How have you been? I'm excited to share my recent experience with you.\nd. We discussed global warming and exchanged traditional snacks from our countries.\ne. I hope you can join the camp next year! Best wishes, Nam.",
+      "options": [
+        "a-c-b-d-e",
+        "a-b-c-d-e",
+        "c-a-b-d-e",
+        "a-c-d-b-e"
+      ],
+      "key": "A",
+      "explanation": "Trật tự thư: Lời chào (a) -> Hỏi thăm & mở đầu chia sẻ trải nghiệm (c) -> Kể chuyện đi trại thanh niên ASEAN (b) -> Chi tiết hoạt động tại trại (d) -> Chúc & ký tên (e)."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. However, older generations sometimes worry that this makes family communication weaker.\nb. Modern teenagers rely heavily on digital devices for studying and socializing.\nc. If families agree on simple screen-free times, everyone can enjoy the best of both worlds.\nd. They can easily talk to friends worldwide and access information within seconds.",
+      "options": [
+        "b-d-a-c",
+        "a-b-d-c",
+        "b-a-d-c",
+        "d-b-a-c"
+      ],
+      "key": "A",
+      "explanation": "Trật tự đoạn văn: Thanh thiếu niên phụ thuộc vào thiết bị số (b) -> Lợi ích 'They can easily...' (d) -> Mặt trái 'However' (a) -> Giải pháp thống nhất giờ không màn hình (c)."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "passageId": "p_d4_03",
+      "prompt": "Choose the correct option for blank (18):",
+      "options": [
+        "worsen",
+        "worsened",
+        "has worsened",
+        "was worsening"
+      ],
+      "key": "C",
+      "explanation": "Có cụm từ 'Over the past ten years' -> chia thì hiện tại hoàn thành; chủ ngữ số ít 'traffic congestion' -> 'has worsened'."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "passageId": "p_d4_03",
+      "prompt": "Choose the correct option for blank (19):",
+      "options": [
+        "discussed",
+        "were discussing",
+        "discuss",
+        "have discussed"
+      ],
+      "key": "B",
+      "explanation": "Mệnh đề 'While' trong quá khứ -> chia quá khứ tiếp diễn 'were discussing'."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "passageId": "p_d4_03",
+      "prompt": "Choose the correct option for blank (20):",
+      "options": [
+        "and also",
+        "but also",
+        "or else",
+        "so that"
+      ],
+      "key": "B",
+      "explanation": "Cấu trúc song hành 'not only... but also...' (không những... mà còn...)."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "passageId": "p_d4_03",
+      "prompt": "Choose the correct option for blank (21):",
+      "options": [
+        "who",
+        "which",
+        "whose",
+        "where"
+      ],
+      "key": "A",
+      "explanation": "Đại từ quan hệ chỉ người làm chủ ngữ thay cho 'Residents' -> 'who'."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "passageId": "p_d4_03",
+      "prompt": "Choose the correct option for blank (22):",
+      "options": [
+        "especially future generations who will inherit the Earth.",
+        "because trees release harmful greenhouse gases at night.",
+        "so governments should stop building public transport.",
+        "which makes living in cities much more stressful."
+      ],
+      "key": "A",
+      "explanation": "Bổ sung nghĩa hợp lý: xây dựng thành phố bền vững mang lại lợi ích cho mọi người, đặc biệt là thế hệ tương lai."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "passageId": "p_d4_04",
+      "prompt": "What is the main idea of the passage?",
+      "options": [
+        "Why cafes refuse to use paper straws.",
+        "How young people in Southeast Asia are taking action against climate change.",
+        "Why social media is bad for high school students.",
+        "The history of electricity bills in Indonesia."
+      ],
+      "key": "B",
+      "explanation": "Ý chính toàn bài: cách người trẻ Đông Nam Á đang hành động chống lại biến đổi khí hậu."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "passageId": "p_d4_04",
+      "prompt": "Where was the \"Green Bottles\" project launched?",
+      "options": [
+        "In Jakarta",
+        "In Singapore",
+        "In Ho Chi Minh City",
+        "In Bangkok"
+      ],
+      "key": "C",
+      "explanation": "Đoạn 2: 'a group of students in Ho Chi Minh City launched a project called \"Green Bottles.\"'"
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "passageId": "p_d4_04",
+      "prompt": "What did the students in Ho Chi Minh City ask local shop owners to do?",
+      "options": [
+        "Close their shops on weekends.",
+        "Switch to paper straws and reusable cups.",
+        "Sell more plastic bottles to students.",
+        "Move their cafes to another city."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'switching to paper straws and reusable cups' (chuyển sang ống hút giấy và cốc tái sử dụng)."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "passageId": "p_d4_04",
+      "prompt": "How many cafes joined the \"Green Bottles\" campaign within six months?",
+      "options": [
+        "Less than 10",
+        "Exactly 20",
+        "More than 30",
+        "Over 100"
+      ],
+      "key": "C",
+      "explanation": "Đoạn 2: 'more than 30 cafes agreed to join their campaign' (hơn 30 quán cà phê)."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "passageId": "p_d4_04",
+      "prompt": "How does the Indonesian youth group educate teenagers about saving energy?",
+      "options": [
+        "By writing long textbooks.",
+        "By posting short videos on social media.",
+        "By knocking on every door in the city.",
+        "By organizing expensive concerts."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'uses social media to teach teenagers about saving energy. Their short videos...'"
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "passageId": "p_d4_04",
+      "prompt": "The word \"creativity\" in paragraph 3 is closest in meaning to:",
+      "options": [
+        "boredom",
+        "imagination and new ideas",
+        "anger",
+        "laziness"
+      ],
+      "key": "B",
+      "explanation": "'creativity' (sự sáng tạo) đồng nghĩa với 'imagination and new ideas'."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "passageId": "p_d4_04",
+      "prompt": "What is one benefit of turning off air conditioners for two hours a day mentioned in the text?",
+      "options": [
+        "It makes the house warmer for pets.",
+        "It lowers electricity bills and cuts carbon emissions.",
+        "It helps people sleep longer in the morning.",
+        "It increases the price of solar panels."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'lower electricity bills and reduce carbon emissions' (giảm tiền điện và cắt giảm khí thải carbon)."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "passageId": "p_d4_04",
+      "prompt": "Which of the following is TRUE according to the passage?",
+      "options": [
+        "Only university professors can lead environmental projects.",
+        "Youth projects in ASEAN are already achieving real results.",
+        "Indonesian students refuse to use social media.",
+        "Plastic waste is not a problem near schools."
+      ],
+      "key": "B",
+      "explanation": "Toàn bài cho thấy các dự án của giới trẻ ASEAN đã đạt kết quả thực tế (hơn 30 quán tham gia, hàng triệu lượt xem) -> B đúng."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "passageId": "p_d4_05",
+      "prompt": "What is the main topic of the passage?",
+      "options": [
+        "How to finish homework in 20 minutes.",
+        "The importance of sleep for teenagers and the effects of sleep loss.",
+        "Why phones should be banned in bedrooms forever.",
+        "The best time for teachers to give exams."
+      ],
+      "key": "B",
+      "explanation": "Chủ đề chính của bài: tầm quan trọng của giấc ngủ đối với thanh thiếu niên và tác hại khi thiếu ngủ."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "passageId": "p_d4_05",
+      "prompt": "How many hours of sleep do teenagers need every night according to scientists?",
+      "options": [
+        "5 to 6 hours",
+        "6 to 7 hours",
+        "8 to 10 hours",
+        "12 to 14 hours"
+      ],
+      "key": "C",
+      "explanation": "Đoạn 1: 'teenagers need about 8 to 10 hours of sleep every night'."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "passageId": "p_d4_05",
+      "prompt": "Which of the following is NOT mentioned as a reason why teens lack sleep?",
+      "options": [
+        "Heavy homework",
+        "Early school start times",
+        "Late-night phone use",
+        "Playing too many outdoor sports"
+      ],
+      "key": "D",
+      "explanation": "Đoạn 1 nêu bài tập nhiều (A), đi học sớm (B), dùng điện thoại khuya (C). Không nhắc đến chơi thể thao ngoài trời quá nhiều (D)."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "passageId": "p_d4_05",
+      "prompt": "The word \"It\" in paragraph 2 refers to:",
+      "options": [
+        "First-period class",
+        "Lack of sleep",
+        "Your mood",
+        "Homework"
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'Lack of sleep does more than just make you yawn. It affects your memory...' -> 'It' chỉ 'Lack of sleep' (việc thiếu ngủ)."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "passageId": "p_d4_05",
+      "prompt": "What happens when you stare at bright screens late at night?",
+      "options": [
+        "It helps you fall asleep faster.",
+        "It tricks your brain into thinking it is still daytime.",
+        "It improves your eyesight immediately.",
+        "It gives you more energy for the next morning."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'tricks your brain into thinking it is still daytime' (đánh lừa não nghĩ rằng vẫn là ban ngày)."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "passageId": "p_d4_05",
+      "prompt": "What was the writer doing when his/her mom came in at 11 p.m. last week?",
+      "options": [
+        "Playing video games",
+        "Doing homework",
+        "Watching a movie",
+        "Texting friends"
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'while I was doing homework at 11 p.m.' (đang làm bài tập về nhà)."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "passageId": "p_d4_05",
+      "prompt": "How did the writer feel at first when told to go to bed?",
+      "options": [
+        "Happy and relieved",
+        "Annoyed",
+        "Excited",
+        "Sleepy"
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'At first, I felt annoyed because I hadn't finished.' (ban đầu cảm thấy bực mình)."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "passageId": "p_d4_05",
+      "prompt": "What happened the next morning after the writer got a full night's rest?",
+      "options": [
+        "The writer failed the test.",
+        "The writer woke up late and missed school.",
+        "The writer finished the homework quickly and felt sharper.",
+        "The writer argued with his/her mom again."
+      ],
+      "key": "C",
+      "explanation": "Đoạn 3: 'finished the homework in 20 minutes, and felt much sharper in class!' (làm xong nhanh và tỉnh táo hơn)."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "passageId": "p_d4_05",
+      "prompt": "The word \"sharper\" in paragraph 3 is closest in meaning to:",
+      "options": [
+        "more alert and focused",
+        "more tired",
+        "angrier",
+        "slower"
+      ],
+      "key": "A",
+      "explanation": "'sharper' trong ngữ cảnh này nghĩa là 'more alert and focused' (tỉnh táo và tập trung hơn)."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "passageId": "p_d4_05",
+      "prompt": "What would be the best advice based on this passage?",
+      "options": [
+        "Drink more coffee instead of sleeping.",
+        "Prioritize getting enough sleep and put away screens before bed.",
+        "Always stay up past midnight to finish homework.",
+        "Stop going to morning classes."
+      ],
+      "key": "B",
+      "explanation": "Lời khuyên hợp lý nhất từ bài: ưu tiên ngủ đủ giấc và cất điện thoại trước khi ngủ."
+    }
+  ]
+}

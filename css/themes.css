@@ -18,6 +18,3 @@ body[data-motion="full"]:not([data-wallpaper])::before { animation:bgFlow 18s ea
 body[data-motion="minimal"] *, body[data-motion="minimal"] *::before, body[data-motion="minimal"] *::after { transition-duration:.12s !important; }
 body[data-motion="off"] *, body[data-motion="off"] *::before, body[data-motion="off"] *::after { animation:none !important; transition:none !important; }
 @keyframes bgFlow { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
-@media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
-}

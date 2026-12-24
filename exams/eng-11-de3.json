@@ -1,0 +1,612 @@
+{
+  "id": "eng-11-de3",
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "eng-11-de3",
+    "title": "Đề 3: Tiếng Anh 11 (Trọng tâm Unit 5 & Ôn tập Unit 1-2)",
+    "subject": "English",
+    "grade": "Lớp 11",
+    "durationMinutes": 50,
+    "totalPoints": 10,
+    "tags": [
+      "English",
+      "Global Success 11",
+      "Unit 5",
+      "Global Warming"
+    ]
+  },
+  "passages": [
+    {
+      "id": "p_d3_01",
+      "title": "Read the following advertisement/announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 1 to 6.",
+      "content": "GREEN SCHOOL CAMPAIGN 2026: ACT AGAINST GLOBAL WARMING!\nGlobal warming is no longer a distant threat—it is happening right now. Last week, while our teachers (1)________ about climate change in the hall, students were busy planting 50 new trees around the schoolyard!\n• Reduce emissions: Walk, cycle, or take the bus to school to cut down (2)________ carbon dioxide.\n• Save energy: Turn off fans, lights, and air conditioners when leaving the classroom.\n• Say no to plastic: Bring your own reusable water bottle instead of buying (3)________ ones.\nEvery small action counts! Students (4)________ participate actively in this campaign will receive green certificates. Let's work together for a (5)________ future and a (6)________ planet!",
+      "media": null
+    },
+    {
+      "id": "p_d3_02",
+      "title": "Read the following leaflet and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 7 to 12.",
+      "content": "SIMPLE WAYS TO COOL DOWN THE PLANET\nDo you know that your daily habits directly affect the Earth's temperature? Here is how you can help stop global warming at home:\n• Unplug devices: Even when turned off, electronics still use electricity (7)________ they remain plugged in.\n• Eat less meat: Farming animals produces a lot of (8)________, a powerful greenhouse gas. Try having one meat-free day every week!\n• Recycle properly: (9)________ your waste into paper, plastic, and organic trash helps reduce landfill emissions.\nYesterday, my brother (10)________ the lights off before going to bed, and my parents (11)________ very proud of his new eco-friendly habit.\nStart today—protecting the Earth is everyone's (12)________!",
+      "media": null
+    },
+    {
+      "id": "p_d3_03",
+      "title": "Read the following passage about global warming and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 18 to 22.",
+      "content": "Over the past few decades, global warming has become one of the biggest challenges for humanity. Last year, severe heatwaves (18)________ across Europe and Asia, affecting millions of people. While scientists (19)________ the causes of these extreme weather events, they confirmed that human activities were the main reason.\n\nWhen we burn fossil fuels for electricity and transport, greenhouse gases (20)________ into the air. These gases act like a blanket around the Earth, trapping heat inside. (21)________, switching to solar and wind power is a smart solution. In addition, young people can make a big difference by changing daily habits, (22)________.",
+      "media": null
+    },
+    {
+      "id": "p_d3_04",
+      "title": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "content": "Fast Fashion and the Planet\nHave you ever bought a cheap T-shirt online, worn it only once or twice, and then thrown it away? That is part of a trend called \"fast fashion.\" Fast fashion brands produce trendy clothes very quickly and cheaply so that young people can constantly update their wardrobes.\n\nHowever, this trend has a serious impact on global warming. Making clothes requires huge amounts of water and energy. Most fast fashion items are made from synthetic fabrics like polyester, which come from oil. When factories produce these clothes, they release large amounts of carbon dioxide into the atmosphere. Even worse, when people throw unwanted clothes into landfills, they take hundreds of years to break down and release methane gas.\n\nLast month, Linh, a high school student in Ha Noi, decided to stop buying fast fashion for six months. \"While my friends were scrolling through shopping apps, I visited thrift stores with my cousin,\" Linh said. \"I found so many cool vintage jackets at half the price, and I felt great knowing I wasn't hurting the planet.\"",
+      "media": null
+    },
+    {
+      "id": "p_d3_05",
+      "title": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "content": "Healthy Eating, Healthy Planet\nWe all know that eating fruits, vegetables, and whole grains is good for our health. But did you know that choosing healthier food can also help fight global warming?\n\nModern food production is responsible for about a quarter of all greenhouse gas emissions worldwide. Raising livestock like cows and sheep requires huge areas of land, which often leads to deforestation. Moreover, cows produce large amounts of methane gas every day. On the other hand, growing plants like beans, nuts, and vegetables uses much less water and land and produces far fewer emissions.\n\nIn addition to what we eat, food waste is another big problem. Every year, about one-third of all food produced in the world is thrown away. When leftover food rots in landfills, it emits harmful gases that heat up our planet.\n\nParents and teenagers can easily work together on this. Last weekend, while my dad was planning our meals for the week, I suggested trying \"Meatless Monday.\" He loved the idea! We cooked a delicious vegetable curry together. Eating less meat and wasting less food are simple steps that keep both our bodies and the Earth healthy.",
+      "media": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "passageId": "p_d3_01",
+      "prompt": "Choose the correct option for blank (1):",
+      "options": [
+        "talked",
+        "were talking",
+        "talk",
+        "have talked"
+      ],
+      "key": "B",
+      "explanation": "Hành động đang diễn ra song song trong quá khứ với 'students were busy planting' -> dùng quá khứ tiếp diễn 'were talking'."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "passageId": "p_d3_01",
+      "prompt": "Choose the correct option for blank (2):",
+      "options": [
+        "on",
+        "at",
+        "in",
+        "with"
+      ],
+      "key": "A",
+      "explanation": "Cụm động từ 'cut down on' (cắt giảm lượng khí thải carbon dioxide)."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "passageId": "p_d3_01",
+      "prompt": "Choose the correct option for blank (3):",
+      "options": [
+        "single-use",
+        "natural",
+        "renewable",
+        "organic"
+      ],
+      "key": "A",
+      "explanation": "'single-use' (dùng một lần) trái nghĩa với 'reusable water bottle' (bình nước tái sử dụng)."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "passageId": "p_d3_01",
+      "prompt": "Choose the correct option for blank (4):",
+      "options": [
+        "which",
+        "who",
+        "where",
+        "whose"
+      ],
+      "key": "B",
+      "explanation": "Đại từ quan hệ chỉ người làm chủ ngữ thay thế cho 'Students' -> dùng 'who'."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "passageId": "p_d3_01",
+      "prompt": "Choose the correct option for blank (5):",
+      "options": [
+        "sustain",
+        "sustainable",
+        "sustainability",
+        "sustainably"
+      ],
+      "key": "B",
+      "explanation": "Cần tính từ đứng trước danh từ 'future' -> 'sustainable' (bền vững)."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "passageId": "p_d3_01",
+      "prompt": "Choose the correct option for blank (6):",
+      "options": [
+        "health",
+        "healthy",
+        "healthily",
+        "unhealthy"
+      ],
+      "key": "B",
+      "explanation": "Cần tính từ đứng trước danh từ 'planet' -> 'healthy' (khỏe mạnh, xanh sạch)."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "passageId": "p_d3_02",
+      "prompt": "Choose the correct option for blank (7):",
+      "options": [
+        "if",
+        "although",
+        "unless",
+        "because of"
+      ],
+      "key": "A",
+      "explanation": "Liên từ điều kiện 'if' (nếu chúng vẫn còn cắm điện thì thiết bị vẫn tiêu thụ điện)."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "passageId": "p_d3_02",
+      "prompt": "Choose the correct option for blank (8):",
+      "options": [
+        "oxygen",
+        "methane",
+        "water",
+        "vitamin"
+      ],
+      "key": "B",
+      "explanation": "Chăn nuôi gia súc tạo ra nhiều khí 'methane' (mê-tan), một loại khí nhà kính mạnh."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "passageId": "p_d3_02",
+      "prompt": "Choose the correct option for blank (9):",
+      "options": [
+        "Sort",
+        "Sorting",
+        "Sorted",
+        "To sorting"
+      ],
+      "key": "B",
+      "explanation": "Dùng danh động từ (Gerund) 'Sorting' làm chủ ngữ đầu câu: 'Sorting your waste... helps reduce...'."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "passageId": "p_d3_02",
+      "prompt": "Choose the correct option for blank (10):",
+      "options": [
+        "turned",
+        "was turning",
+        "turns",
+        "has turned"
+      ],
+      "key": "A",
+      "explanation": "Có mốc thời gian quá khứ 'Yesterday' -> chia thì quá khứ đơn 'turned'."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "passageId": "p_d3_02",
+      "prompt": "Choose the correct option for blank (11):",
+      "options": [
+        "feel",
+        "felt",
+        "were feeling",
+        "have felt"
+      ],
+      "key": "B",
+      "explanation": "Song song với hành động trong quá khứ 'turned' -> chia quá khứ đơn 'felt'."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "passageId": "p_d3_02",
+      "prompt": "Choose the correct option for blank (12):",
+      "options": [
+        "responsible",
+        "responsibly",
+        "responsibility",
+        "irresponsible"
+      ],
+      "key": "C",
+      "explanation": "Sau sở hữu cách 'everyone's' cần một danh từ -> 'responsibility' (trách nhiệm)."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Hoa: I'm using a cloth bag instead of plastic ones when I go shopping.\nb. Nam: What are you doing to reduce your carbon footprint, Hoa?\nc. Nam: That's a great idea! It's simple and really helps the environment.",
+      "options": [
+        "b-a-c",
+        "a-b-c",
+        "c-b-a",
+        "b-c-a"
+      ],
+      "key": "A",
+      "explanation": "Trật tự hội thoại: Nam hỏi Hoa đang làm gì để giảm dấu chân carbon (b) -> Hoa trả lời dùng túi vải (a) -> Nam khen hay (c)."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Minh: Exactly! If we don't act now, extreme weather events will get even worse.\nb. Lan: Did you see the news? This summer was the hottest one in history.\nc. Minh: Yes, it's really worrying. Global warming is making temperatures rise fast.\nd. Lan: So let's join our school's tree-planting event this Saturday!",
+      "options": [
+        "b-c-a-d",
+        "a-b-c-d",
+        "b-a-c-d",
+        "c-b-a-d"
+      ],
+      "key": "A",
+      "explanation": "Trật tự hội thoại: Lan hỏi Minh xem tin tức chưa (b) -> Minh đồng ý, thấy đáng lo (c) -> Minh nói tiếp cần hành động (a) -> Lan rủ tham gia trồng cây (d)."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. First, burning fossil fuels like coal and oil releases huge amounts of CO2 into the atmosphere.\nb. Global warming is caused mainly by human activities over the past century.\nc. These gases trap heat from the sun, making the Earth's surface warmer every year.\nd. Second, deforestation reduces the number of trees that can absorb carbon dioxide.\ne. To solve this, we must switch to renewable energy and protect our forests.",
+      "options": [
+        "b-a-c-d-e",
+        "a-b-c-d-e",
+        "b-d-a-c-e",
+        "c-b-a-d-e"
+      ],
+      "key": "A",
+      "explanation": "Trật tự đoạn văn: Câu chủ đề về nóng lên toàn cầu (b) -> Nguyên nhân thứ nhất 'First' (a) -> Giải thích cơ chế giữ nhiệt (c) -> Nguyên nhân thứ hai 'Second' (d) -> Giải pháp (e)."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. Dear Emma,\nb. While I was walking home from school yesterday, I noticed how polluted the air was from traffic jams.\nc. I hope you are doing well! I'm writing to tell you about our new environmental project.\nd. So my friends and I decided to start a \"Bike to School\" club to reduce emissions.\ne. Do you have similar clubs in your city? Write back soon! Best, Huy.",
+      "options": [
+        "a-c-b-d-e",
+        "a-b-c-d-e",
+        "c-a-b-d-e",
+        "a-c-d-b-e"
+      ],
+      "key": "A",
+      "explanation": "Trật tự thư: Lời chào (a) -> Mở đầu hỏi thăm, nêu lý do viết thư (c) -> Kể chuyện hôm qua đi học về thấy ô nhiễm (b) -> Nêu giải pháp lập câu lạc bộ đạp xe (d) -> Hỏi thăm lại và ký tên (e)."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "passageId": null,
+      "prompt": "Mark the best arrangement of utterances or sentences:\n\na. As a result, sea levels are rising and threatening coastal cities worldwide.\nb. Rising global temperatures are causing ice caps in the Arctic to melt quickly.\nc. This also destroys the natural habitats of animals like polar bears.\nd. Therefore, cutting down greenhouse gas emissions is more urgent than ever.",
+      "options": [
+        "b-a-c-d",
+        "a-b-c-d",
+        "b-c-a-d",
+        "d-b-a-c"
+      ],
+      "key": "A",
+      "explanation": "Trật tự đoạn văn: Nhiệt độ tăng làm tan băng Bắc Cực (b) -> Hệ quả mực nước biển dâng (a) -> Hệ quả thêm về môi trường sống của gấu Bắc Cực (c) -> Kết luận 'Therefore' (d)."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "passageId": "p_d3_03",
+      "prompt": "Choose the correct option for blank (18):",
+      "options": [
+        "occur",
+        "occurred",
+        "were occurring",
+        "have occurred"
+      ],
+      "key": "B",
+      "explanation": "Có mốc thời gian 'Last year' -> chia thì quá khứ đơn 'occurred'."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "passageId": "p_d3_03",
+      "prompt": "Choose the correct option for blank (19):",
+      "options": [
+        "studied",
+        "were studying",
+        "study",
+        "have studied"
+      ],
+      "key": "B",
+      "explanation": "Hành động đang diễn ra trong quá khứ 'While scientists were studying...' thì có kết quả xác nhận 'confirmed'."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "passageId": "p_d3_03",
+      "prompt": "Choose the correct option for blank (20):",
+      "options": [
+        "release",
+        "are released",
+        "released",
+        "releasing"
+      ],
+      "key": "B",
+      "explanation": "Câu bị động ở hiện tại đơn: khí nhà kính 'are released' (được thải ra) không khí."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "passageId": "p_d3_03",
+      "prompt": "Choose the correct option for blank (21):",
+      "options": [
+        "Therefore",
+        "However",
+        "Although",
+        "Because"
+      ],
+      "key": "A",
+      "explanation": "Trạng từ liên kết chỉ kết quả 'Therefore' (Vì vậy, việc chuyển sang năng lượng mặt trời và gió là giải pháp thông minh)."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "passageId": "p_d3_03",
+      "prompt": "Choose the correct option for blank (22):",
+      "options": [
+        "such as saving electricity and reducing food waste.",
+        "which makes the planet even hotter and more polluted.",
+        "so they should use more plastic bags every day.",
+        "because riding a bicycle is very bad for your health."
+      ],
+      "key": "A",
+      "explanation": "Mệnh đề bổ sung ví dụ cho việc thay đổi thói quen hàng ngày: 'such as saving electricity and reducing food waste' (như tiết kiệm điện và giảm lãng phí thực phẩm)."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "passageId": "p_d3_04",
+      "prompt": "What is the main idea of paragraph 1?",
+      "options": [
+        "Why cheap T-shirts are always the best quality.",
+        "What fast fashion is and why young people buy it.",
+        "How to start a fashion brand online.",
+        "Why teenagers should stop wearing clothes."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 1 định nghĩa 'fast fashion' là gì và lý do người trẻ hay mua (rẻ, nhanh, dễ cập nhật tủ đồ)."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "passageId": "p_d3_04",
+      "prompt": "The word \"constantly\" in paragraph 1 is closest in meaning to:",
+      "options": [
+        "rarely",
+        "continuously",
+        "slowly",
+        "carefully"
+      ],
+      "key": "B",
+      "explanation": "'constantly' (liên tục) đồng nghĩa với 'continuously'."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "passageId": "p_d3_04",
+      "prompt": "What material are most fast fashion items made from?",
+      "options": [
+        "Organic cotton",
+        "Synthetic fabrics like polyester",
+        "Recycled paper",
+        "Natural wool"
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'Most fast fashion items are made from synthetic fabrics like polyester'."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "passageId": "p_d3_04",
+      "prompt": "Which of the following is NOT mentioned as an environmental problem of fast fashion?",
+      "options": [
+        "It uses huge amounts of water and energy.",
+        "Factories release carbon dioxide.",
+        "Old clothes in landfills release methane gas.",
+        "It causes noisy traffic jams in big cities."
+      ],
+      "key": "D",
+      "explanation": "Đoạn 2 nhắc đến tốn nước/năng lượng (A), thải CO2 (B), thải khí mê-tan ở bãi rác (C). Không nhắc đến kẹt xe ồn ào (D)."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "passageId": "p_d3_04",
+      "prompt": "How long did Linh decide to stop buying fast fashion?",
+      "options": [
+        "Six weeks",
+        "Six months",
+        "One year",
+        "Two months"
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'decided to stop buying fast fashion for six months' (6 tháng)."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "passageId": "p_d3_04",
+      "prompt": "What did Linh do instead of shopping on apps?",
+      "options": [
+        "She made her own shoes.",
+        "She visited thrift stores with her cousin.",
+        "She borrowed all her clothes from her friends.",
+        "She bought luxury brands at the mall."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'I visited thrift stores with my cousin' (đi cửa hàng đồ cũ cùng em/anh họ)."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "passageId": "p_d3_04",
+      "prompt": "The word \"hurt\" in paragraph 3 (form: hurting) is closest in meaning to:",
+      "options": [
+        "protect",
+        "damage",
+        "clean",
+        "save"
+      ],
+      "key": "B",
+      "explanation": "'hurt' / 'hurting' (làm hại) đồng nghĩa với 'damage'."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "passageId": "p_d3_04",
+      "prompt": "What is the best title for the passage?",
+      "options": [
+        "The Hidden Environmental Cost of Fast Fashion",
+        "How to Become a Fashion Model in Ha Noi",
+        "Why Shopping Apps Are Always Better",
+        "The History of Polyester"
+      ],
+      "key": "A",
+      "explanation": "Toàn bài nói về tác hại môi trường ẩn sau thời trang nhanh -> tiêu đề phù hợp là A."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "passageId": "p_d3_05",
+      "prompt": "What is the main purpose of the passage?",
+      "options": [
+        "To force everyone to stop eating completely.",
+        "To show how our food choices and habits can help fight global warming.",
+        "To teach people how to become professional farmers.",
+        "To explain why vegetables taste better than meat."
+      ],
+      "key": "B",
+      "explanation": "Mục đích chính của bài: chỉ ra cách lựa chọn thực phẩm và thói quen ăn uống giúp chống lại nóng lên toàn cầu."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "passageId": "p_d3_05",
+      "prompt": "What fraction of global greenhouse gas emissions comes from food production?",
+      "options": [
+        "About one-half",
+        "About one-quarter",
+        "About one-tenth",
+        "Almost zero"
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'about a quarter of all greenhouse gas emissions worldwide' (khoảng một phần tư)."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "passageId": "p_d3_05",
+      "prompt": "Why does raising cows contribute heavily to global warming?",
+      "options": [
+        "Because cows eat too much plastic.",
+        "Because it requires lots of land and cows produce methane.",
+        "Because cows drink only bottled water.",
+        "Because farms do not have enough sunlight."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 2: 'Raising livestock like cows and sheep requires huge areas of land... Moreover, cows produce large amounts of methane gas'."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "passageId": "p_d3_05",
+      "prompt": "The word \"it\" in paragraph 3 refers to:",
+      "options": [
+        "the world",
+        "leftover food",
+        "a landfill",
+        "one-third of all water"
+      ],
+      "key": "B",
+      "explanation": "Trong câu 'When leftover food rots in landfills, it emits harmful gases...', từ 'it' chỉ 'leftover food' (thức ăn thừa)."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "passageId": "p_d3_05",
+      "prompt": "How much food produced globally is thrown away every year?",
+      "options": [
+        "About one-third",
+        "About one-half",
+        "About two-thirds",
+        "Almost none"
+      ],
+      "key": "A",
+      "explanation": "Đoạn 3: 'about one-third of all food produced in the world is thrown away' (khoảng một phần ba)."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "passageId": "p_d3_05",
+      "prompt": "What happens when leftover food rots in landfills?",
+      "options": [
+        "It turns into clean electricity.",
+        "It emits harmful gases that warm the Earth.",
+        "It cools down the air around the landfill.",
+        "It helps new trees grow immediately."
+      ],
+      "key": "B",
+      "explanation": "Đoạn 3: 'it emits harmful gases that heat up our planet' (thải ra khí độc hại làm Trái Đất nóng lên)."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "passageId": "p_d3_05",
+      "prompt": "What did the writer suggest to his/her dad last weekend?",
+      "options": [
+        "Ordering fast food every night",
+        "Trying \"Meatless Monday\"",
+        "Going on a strict water-only diet",
+        "Throwing away all old vegetables"
+      ],
+      "key": "B",
+      "explanation": "Đoạn 4: 'I suggested trying \"Meatless Monday.\"' (thử ngày thứ Hai không thịt)."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "passageId": "p_d3_05",
+      "prompt": "Which of the following is TRUE according to the passage?",
+      "options": [
+        "Growing plants uses more water and land than raising cows.",
+        "Only adults can help reduce food waste.",
+        "Eating less meat is good for both personal health and the planet.",
+        "Vegetables produce more methane than livestock."
+      ],
+      "key": "C",
+      "explanation": "Đoạn 4 khẳng định ăn ít thịt và giảm lãng phí giúp cả cơ thể và Trái Đất đều khỏe mạnh -> C đúng."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "passageId": "p_d3_05",
+      "prompt": "The word \"delicious\" in paragraph 4 is closest in meaning to:",
+      "options": [
+        "tasty",
+        "awful",
+        "boring",
+        "salty"
+      ],
+      "key": "A",
+      "explanation": "'delicious' (ngon miệng) đồng nghĩa với 'tasty'."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "passageId": "p_d3_05",
+      "prompt": "Which of the following would be the best alternative title for this passage?",
+      "options": [
+        "How to Cook Beef Curry",
+        "Why Farming Should Be Banned",
+        "Eating Green to Save Our Planet",
+        "The Dangers of Vegetable Diets"
+      ],
+      "key": "C",
+      "explanation": "Tiêu đề thay thế hay nhất: 'Eating Green to Save Our Planet' (Ăn xanh để cứu hành tinh)."
+    }
+  ]
+}
