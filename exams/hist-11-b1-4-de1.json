@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "hist-11-b1-4-de1",
+    "title": "Đề 1: Tổng hợp Lịch sử 11 (Bài 1 - 4)",
+    "subject": "Mixed",
+    "grade": "Lớp 11",
+    "durationMinutes": 45,
+    "totalPoints": 10,
+    "tags": ["Mixed", "Lịch sử", "Bài 1-4"]
+  },
+  "passages": [],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Ngày 14-7-1789 gắn với sự kiện mở đầu cuộc cách mạng tư sản nào?",
+      "options": [
+        "Cách mạng tư sản Anh",
+        "Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ",
+        "Cách mạng tư sản Pháp",
+        "Cách mạng Tân Hợi"
+      ],
+      "key": "C",
+      "explanation": "Ngày 14-7-1789 là ngày phá ngục Ba-xti, mở đầu Cách mạng tư sản Pháp cuối thế kỉ XVIII[cite: 26, 28, 32]."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "Nền tảng hệ tư tưởng dân chủ tư sản ở Pháp thế kỉ XVIII là trào lưu nào?",
+      "options": [
+        "Thanh giáo",
+        "Đạo Tin Lành",
+        "Triết học Ánh sáng",
+        "Chủ nghĩa trọng thương"
+      ],
+      "key": "C",
+      "explanation": "Ở Pháp, Triết học Ánh sáng (Mông-te-xki-ơ, Vôn-te, Rút-xô) là nền tảng tư tưởng chuẩn bị cho cách mạng[cite: 31]."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "Cuộc Duy tân Minh Trị ở Nhật Bản bắt đầu từ năm nào?",
+      "options": [
+        "1851",
+        "1868",
+        "1871",
+        "1911"
+      ],
+      "key": "B",
+      "explanation": "Duy tân Minh Trị bắt đầu năm 1868, đưa Nhật Bản từ nước phong kiến thành nước tư bản chủ nghĩa[cite: 38]."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "prompt": "Đại hội lần thứ nhất các Xô viết toàn Liên bang thông qua Tuyên ngôn thành lập Liên Xô vào ngày nào?",
+      "options": [
+        "7-11-1917",
+        "30-12-1922",
+        "21-1-1924",
+        "12-1991"
+      ],
+      "key": "B",
+      "explanation": "Ngày 30-12-1922 tại Mát-xcơ-va, Đại hội thông qua Tuyên ngôn và Hiệp ước thành lập Liên Xô[cite: 43]."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "prompt": "Sự kiện nào đánh dấu sự sụp đổ của Bức tường Béc-lin?",
+      "options": [
+        "1949",
+        "1975",
+        "1989",
+        "1991"
+      ],
+      "key": "C",
+      "explanation": "Bức tường Béc-lin bị phá bỏ tháng 11-1989, tạo tiền đề thống nhất nước Đức năm 1990[cite: 47]."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "prompt": "Trung Quốc bắt đầu công cuộc cải cách mở cửa từ thời điểm nào?",
+      "options": [
+        "10-1949",
+        "12-1978",
+        "1986",
+        "1991"
+      ],
+      "key": "B",
+      "explanation": "Từ tháng 12-1978, Trung Quốc thực hiện cải cách mở cửa, chuyển sang kinh tế thị trường xã hội chủ nghĩa[cite: 50]."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "prompt": "Về cách mạng tư sản và chủ nghĩa tư bản (Bài 1 - 2), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Hai nhiệm vụ cơ bản của cách mạng tư sản là dân tộc và dân chủ.", "answer": true },
+        { "id": "b", "text": "Trong Cách mạng tư sản Pháp, quý tộc mới giữ độc quyền lãnh đạo.", "answer": false },
+        { "id": "c", "text": "Cuối thế kỉ XIX - đầu thế kỉ XX, chủ nghĩa tư bản chuyển sang giai đoạn độc quyền.", "answer": true },
+        { "id": "d", "text": "Chủ nghĩa tư bản hiện đại không còn đối mặt với khủng hoảng hay bất bình đẳng xã hội.", "answer": false }
+      ],
+      "explanation": "Pháp do tư sản giành độc quyền lãnh đạo[cite: 32]; CNTB hiện đại vẫn gặp khủng hoảng toàn cầu, phân hóa giàu nghèo và vấn đề xã hội[cite: 40, 41]."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "prompt": "Về Liên Xô và chủ nghĩa xã hội từ sau CTTG II (Bài 3 - 4), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Khi mới thành lập năm 1922, Liên Xô gồm 4 nước cộng hoà Xô viết.", "answer": true },
+        { "id": "b", "text": "Hiến pháp đầu tiên của Liên Xô được thông qua vào tháng 1-1924.", "answer": true },
+        { "id": "c", "text": "Sau CTTG II, chủ nghĩa xã hội chỉ tồn tại trong phạm vi Liên Xô.", "answer": false },
+        { "id": "d", "text": "Tháng 12-1991, Nhà nước Liên bang Xô viết tan rã.", "answer": true }
+      ],
+      "explanation": "Sau CTTG II, CNXH mở rộng sang Đông Âu, châu Á và Mỹ La-tinh thành hệ thống thế giới[cite: 45, 47, 48]."
+    }
+  ]
+}

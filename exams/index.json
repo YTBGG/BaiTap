@@ -29,6 +29,18 @@
       "id": "eng-11-de5",
       "title": "Đề 5: Tiếng Anh 11 (Tổng hợp Unit 1-5 - Nâng cao B1+)",
       "subject": "English"
+    },
+    {
+      "id": "hist-11-b1-4-de1",
+      "file": "exams/hist-11-b1-4-de1.json",
+      "subject": "Mixed",
+      "title": "Đề 1: Tổng hợp Lịch sử 11 (Bài 1 - 4)"
+    },
+    {
+      "id": "hist-11-b1-4-de2",
+      "file": "exams/hist-11-b1-4-de2.json",
+      "subject": "Mixed",
+      "title": "Đề 2: Tổng hợp Lịch sử 11 (Bài 1 - 4)"
     }
   ]
 }

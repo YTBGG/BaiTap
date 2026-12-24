@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "hist-11-b1-4-de2",
+    "title": "Đề 2: Tổng hợp Lịch sử 11 (Bài 1 - 4)",
+    "subject": "Mixed",
+    "grade": "Lớp 11",
+    "durationMinutes": 45,
+    "totalPoints": 10,
+    "tags": ["Mixed", "Lịch sử", "Bài 1-4"]
+  },
+  "passages": [],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Ở Anh trước cách mạng, tư sản và quý tộc mới mượn ngọn cờ tôn giáo nào để tập hợp quần chúng?",
+      "options": [
+        "Đạo Tin Lành",
+        "Thanh giáo",
+        "Công giáo",
+        "Phật giáo"
+      ],
+      "key": "B",
+      "explanation": "Ở Anh là Thanh giáo, còn ở Hà Lan là đạo Tin Lành[cite: 31]."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "Hình thức tổ chức độc quyền tiêu biểu ở Mỹ đầu thế kỉ XX là gì?",
+      "options": [
+        "Các-ten",
+        "Xanh-đi-ca",
+        "Tơ-rớt",
+        "Công xã"
+      ],
+      "key": "C",
+      "explanation": "Các-ten, xanh-đi-ca phổ biến ở Đức và Pháp; tơ-rớt tiêu biểu ở Mỹ[cite: 39]."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "Cuộc cách mạng nào lật đổ triều đại Mãn Thanh ở Trung Quốc năm 1911?",
+      "options": [
+        "Duy tân Minh Trị",
+        "Cách mạng Tân Hợi",
+        "Cách mạng tháng Mười",
+        "Chiến tranh Nha phiến"
+      ],
+      "key": "B",
+      "explanation": "Cách mạng Tân Hợi (1911) chấm dứt chế độ quân chủ chuyên chế lâu đời ở Trung Quốc[cite: 38]."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "prompt": "Nhiệm vụ hàng đầu của Chính quyền Xô viết sau thắng lợi Cách mạng tháng Mười Nga là gì?",
+      "options": [
+        "Kí hiệp ước phân chia thuộc địa",
+        "Đập tan bộ máy nhà nước cũ, xây dựng nhà nước mới của người lao động",
+        "Gia nhập khối quân sự phương Tây",
+        "Giải thể các Xô viết địa phương"
+      ],
+      "key": "B",
+      "explanation": "Sau Cách mạng tháng Mười, Chính quyền Xô viết đập tan bộ máy cũ và lập nhà nước của người lao động[cite: 42]."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "prompt": "Nước nào ở khu vực Mỹ La-tinh bước vào thời kì xây dựng chủ nghĩa xã hội từ năm 1961?",
+      "options": [
+        "Bra-xin",
+        "Cu-ba",
+        "Mê-hi-cô",
+        "Ác-hen-ti-na"
+      ],
+      "key": "B",
+      "explanation": "Sau cách mạng năm 1959, từ năm 1961 Cu-ba bước vào thời kì xây dựng xã hội chủ nghĩa[cite: 47]."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "prompt": "Nhóm G7 được sáng lập vào năm nào?",
+      "options": [
+        "1949",
+        "1973",
+        "1976",
+        "1991"
+      ],
+      "key": "C",
+      "explanation": "SGK ghi nhóm G7 được sáng lập năm 1976[cite: 40]."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "prompt": "Về sự phát triển của chủ nghĩa tư bản (Bài 1 - 2), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Đầu thập kỉ 70 của thế kỉ XIX, chủ nghĩa tư bản được xác lập trên phạm vi thế giới.", "answer": true },
+        { "id": "b", "text": "Lễ đăng quang Hoàng đế Đức thống nhất diễn ra tại Cung điện Véc-xai năm 1871.", "answer": true },
+        { "id": "c", "text": "Cách mạng công nghiệp bắt đầu từ Pháp vào thập kỉ 60 của thế kỉ XVIII.", "answer": false },
+        { "id": "d", "text": "Phong trào 'Chiếm lấy phố Uôn' xuất hiện ở Mỹ đầu năm 2011.", "answer": true }
+      ],
+      "explanation": "Cách mạng công nghiệp bắt đầu từ Anh[cite: 36]; các mốc còn lại khớp SGK[cite: 33, 36, 41]."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "prompt": "Về mô hình chủ nghĩa xã hội (Bài 3 - 4), các nhận định sau đúng hay sai?",
+      "statements": [
+        { "id": "a", "text": "Áp dụng máy móc mô hình tập trung, quan liêu, bao cấp kéo dài là một nguyên nhân dẫn tới khủng hoảng ở Liên Xô và Đông Âu.", "answer": true },
+        { "id": "b", "text": "Chậm áp dụng thành tựu khoa học - công nghệ hiện đại góp phần làm kinh tế trì trệ.", "answer": true },
+        { "id": "c", "text": "Sau năm 1991, Việt Nam, Trung Quốc và Lào đều từ bỏ con đường xã hội chủ nghĩa.", "answer": false },
+        { "id": "d", "text": "Từ năm 2010, quy mô GDP Trung Quốc vươn lên vị trí thứ hai thế giới.", "answer": true }
+      ],
+      "explanation": "Sau năm 1991, Việt Nam, Trung Quốc, Lào vẫn kiên định đổi mới/cải cách theo định hướng XHCN[cite: 48, 50]."
+    }
+  ]
+}
