@@ -1,220 +1,219 @@
 {
-  "id": "toan11-kntt-de4",
-  "title": "Toán 11 (KNTT) - Đề số 4",
-  "subject": "math",
-  "grade": 11,
-  "duration": 90,
-  "description": "Đề kiểm tra tổng hợp Toán 11 Tập 1 (Bài 1–17) gồm 3 phần: Trắc nghiệm 4 phương án, Đúng/Sai 4 ý và Trả lời ngắn.",
-  "passages": {
-    "p_tf_1": {
-      "label": "Phần II · Câu 1 (Phương trình lượng giác)",
-      "title": "Phương trình sin 3x = sin x",
-      "content": [
-        "Xét phương trình $\\sin 3x = \\sin x$."
-      ],
-      "svg": null
-    },
-    "p_tf_2": {
-      "label": "Phần II · Câu 2 (Dãy số)",
-      "title": "Dãy số bị chặn",
-      "content": [
-        "Cho dãy số $(u_n)$ với $u_n = \\frac{n+1}{n}$ ($\\forall n \\in \\mathbb{N}^*$)."
-      ],
-      "svg": null
-    },
-    "p_tf_3": {
-      "label": "Phần II · Câu 3 (Hình học không gian)",
-      "title": "Tứ diện ABCD",
-      "content": [
-        "Cho tứ diện $ABCD$. Gọi $M, N, P, Q$ lần lượt là trung điểm của $AB, CD, AD, BC$."
-      ],
-      "svg": null
-    },
-    "p_tf_4": {
-      "label": "Phần II · Câu 4 (Giới hạn)",
-      "title": "Hàm số f(x)",
-      "content": [
-        "Cho $f(x) = \\frac{x^2 - 1}{x - 1}$ khi $x \\neq 1$."
-      ],
-      "svg": null
-    }
+  "schemaVersion": "1.0",
+  "id": "toan-de4",
+  "meta": {
+    "id": "toan-de4",
+    "title": "Toán 11 (KNTT) - Đề số 4",
+    "subject": "Math",
+    "grade": "Lớp 11",
+    "durationMinutes": 90,
+    "totalPoints": 10,
+    "questionCount": 22,
+    "description": "Đề kiểm tra tổng hợp Toán 11 Tập 1 (Bài 1–17) gồm 3 phần: Trắc nghiệm 4 phương án, Đúng/Sai 4 ý và Trả lời ngắn.",
+    "tags": [
+      "KNTT",
+      "Tập 1"
+    ]
   },
+  "passages": [
+    {
+      "id": "p_tf_1",
+      "title": "Phần II · Câu 1 (Phương trình lượng giác) — Phương trình sin 3x = sin x",
+      "content": "Xét phương trình $\\sin 3x = \\sin x$."
+    },
+    {
+      "id": "p_tf_2",
+      "title": "Phần II · Câu 2 (Dãy số) — Dãy số bị chặn",
+      "content": "Cho dãy số $(u_n)$ với $u_n = \\frac{n+1}{n}$ ($\\forall n \\in \\mathbb{N}^*$)."
+    },
+    {
+      "id": "p_tf_3",
+      "title": "Phần II · Câu 3 (Hình học không gian) — Tứ diện ABCD",
+      "content": "Cho tứ diện $ABCD$. Gọi $M, N, P, Q$ lần lượt là trung điểm của $AB, CD, AD, BC$."
+    },
+    {
+      "id": "p_tf_4",
+      "title": "Phần II · Câu 4 (Giới hạn) — Hàm số f(x)",
+      "content": "Cho $f(x) = \\frac{x^2 - 1}{x - 1}$ khi $x \\neq 1$."
+    }
+  ],
   "questions": [
     {
       "id": "q1",
       "type": "mcq",
       "part": "I",
-      "text": "Một bánh xe quay được 11 vòng trong 5 giây. Góc (theo rađian) bánh xe quay được trong 1 giây là:",
+      "prompt": "Một bánh xe quay được 11 vòng trong 5 giây. Góc (theo rađian) bánh xe quay được trong 1 giây là:",
+      "explanation": "1 giây quay được $\\frac{11}{5}$ vòng, tương ứng góc $\\frac{11}{5} \\cdot 2\\pi = \\frac{22\\pi}{5}$ rad.",
       "options": [
         "$\\frac{22\\pi}{5}$",
         "$\\frac{11\\pi}{5}$",
         "$22\\pi$",
         "$\\frac{11\\pi}{10}$"
       ],
-      "answer": 0,
-      "explanation": "1 giây quay được $\\frac{11}{5}$ vòng, tương ứng góc $\\frac{11}{5} \\cdot 2\\pi = \\frac{22\\pi}{5}$ rad."
+      "key": "A"
     },
     {
       "id": "q2",
       "type": "mcq",
       "part": "I",
-      "text": "Giá trị của $\\cos \\frac{\\pi}{12}$ là:",
+      "prompt": "Giá trị của $\\cos \\frac{\\pi}{12}$ là:",
+      "explanation": "$\\cos(\\frac{\\pi}{3} - \\frac{\\pi}{4}) = \\cos\\frac{\\pi}{3}\\cos\\frac{\\pi}{4} + \\sin\\frac{\\pi}{3}\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}+\\sqrt{6}}{4}$.",
       "options": [
         "$\\frac{\\sqrt{6}+\\sqrt{2}}{4}$",
         "$\\frac{\\sqrt{6}-\\sqrt{2}}{4}$",
         "$\\frac{\\sqrt{3}+1}{2}$",
         "$\\frac{\\sqrt{3}-1}{2}$"
       ],
-      "answer": 0,
-      "explanation": "$\\cos(\\frac{\\pi}{3} - \\frac{\\pi}{4}) = \\cos\\frac{\\pi}{3}\\cos\\frac{\\pi}{4} + \\sin\\frac{\\pi}{3}\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}+\\sqrt{6}}{4}$."
+      "key": "A"
     },
     {
       "id": "q3",
       "type": "mcq",
       "part": "I",
-      "text": "Chu kì của hàm số $y = \\tan 2x$ là:",
+      "prompt": "Chu kì của hàm số $y = \\tan 2x$ là:",
+      "explanation": "$T = \\frac{\\pi}{|a|} = \\frac{\\pi}{2}$.",
       "options": [
         "$2\\pi$",
         "$\\pi$",
         "$\\frac{\\pi}{2}$",
         "$4\\pi$"
       ],
-      "answer": 2,
-      "explanation": "$T = \\frac{\\pi}{|a|} = \\frac{\\pi}{2}$."
+      "key": "C"
     },
     {
       "id": "q4",
       "type": "mcq",
       "part": "I",
-      "text": "Nghiệm của phương trình $\\cot x = -\\sqrt{3}$ là:",
+      "prompt": "Nghiệm của phương trình $\\cot x = -\\sqrt{3}$ là:",
+      "explanation": "$\\cot x = \\cot(-\\frac{\\pi}{6}) \\Leftrightarrow x = -\\frac{\\pi}{6} + k\\pi$ ($k \\in \\mathbb{Z}$).",
       "options": [
         "$x = -\\frac{\\pi}{6} + k\\pi$",
         "$x = \\frac{\\pi}{6} + k\\pi$",
         "$x = -\\frac{\\pi}{3} + k\\pi$",
         "$x = \\frac{\\pi}{3} + k\\pi$"
       ],
-      "answer": 0,
-      "explanation": "$\\cot x = \\cot(-\\frac{\\pi}{6}) \\Leftrightarrow x = -\\frac{\\pi}{6} + k\\pi$ ($k \\in \\mathbb{Z}$)."
+      "key": "A"
     },
     {
       "id": "q5",
       "type": "mcq",
       "part": "I",
-      "text": "Dãy số nào sau đây là dãy số giảm?",
+      "prompt": "Dãy số nào sau đây là dãy số giảm?",
+      "explanation": "$u_{n+1} - u_n = -3 < 0$.",
       "options": [
         "$u_n = 2n$",
         "$u_n = -3n + 2$",
         "$u_n = n^2$",
         "$u_n = 2^n$"
       ],
-      "answer": 1,
-      "explanation": "$u_{n+1} - u_n = -3 < 0$."
+      "key": "B"
     },
     {
       "id": "q6",
       "type": "mcq",
       "part": "I",
-      "text": "Tổng 100 số hạng đầu của dãy số $(u_n)$ với $u_n = 2n - 1$ là:",
+      "prompt": "Tổng 100 số hạng đầu của dãy số $(u_n)$ với $u_n = 2n - 1$ là:",
+      "explanation": "$u_1 = 1, u_{100} = 199 \\Rightarrow S_{100} = \\frac{100(1 + 199)}{2} = 10000$.",
       "options": [
         "$199$",
         "$10000$",
         "$9999$",
         "$5050$"
       ],
-      "answer": 1,
-      "explanation": "$u_1 = 1, u_{100} = 199 \\Rightarrow S_{100} = \\frac{100(1 + 199)}{2} = 10000$."
+      "key": "B"
     },
     {
       "id": "q7",
       "type": "mcq",
       "part": "I",
-      "text": "Một lọ nuôi cấy ban đầu có 5000 con vi khuẩn, tăng thêm 8% mỗi giờ. Sau 5 giờ số vi khuẩn (làm tròn hàng đơn vị) là:",
+      "prompt": "Một lọ nuôi cấy ban đầu có 5000 con vi khuẩn, tăng thêm 8% mỗi giờ. Sau 5 giờ số vi khuẩn (làm tròn hàng đơn vị) là:",
+      "explanation": "$5000 \\cdot (1,08)^5 \\approx 7347$ con.",
       "options": [
         "$7347$",
         "$7000$",
         "$6802$",
         "$7500$"
       ],
-      "answer": 0,
-      "explanation": "$5000 \\cdot (1,08)^5 \\approx 7347$ con."
+      "key": "A"
     },
     {
       "id": "q8",
       "type": "mcq",
       "part": "I",
-      "text": "Cho bảng số liệu rời rạc gồm nhóm điểm thi $1 - 4$. Sau khi hiệu chỉnh về dạng liên tục ta được nhóm:",
+      "prompt": "Cho bảng số liệu rời rạc gồm nhóm điểm thi $1 - 4$. Sau khi hiệu chỉnh về dạng liên tục ta được nhóm:",
+      "explanation": "Hiệu chỉnh hai đầu mút trừ/cộng $0,5$ ta được $[0,5; 4,5)$.",
       "options": [
         "$[1; 4)$",
         "$[0,5; 4,5)$",
         "$[1,5; 3,5)$",
         "$[0; 5)$"
       ],
-      "answer": 1,
-      "explanation": "Hiệu chỉnh hai đầu mút trừ/cộng $0,5$ ta được $[0,5; 4,5)$."
+      "key": "B"
     },
     {
       "id": "q9",
       "type": "mcq",
       "part": "I",
-      "text": "Hình tứ diện có số cạnh và số mặt lần lượt là:",
+      "prompt": "Hình tứ diện có số cạnh và số mặt lần lượt là:",
+      "explanation": "Tứ diện có 4 đỉnh, 6 cạnh, 4 mặt tam giác.",
       "options": [
         "4 cạnh, 4 mặt",
         "6 cạnh, 4 mặt",
         "6 cạnh, 6 mặt",
         "8 cạnh, 5 mặt"
       ],
-      "answer": 1,
-      "explanation": "Tứ diện có 4 đỉnh, 6 cạnh, 4 mặt tam giác."
+      "key": "B"
     },
     {
       "id": "q10",
       "type": "mcq",
       "part": "I",
-      "text": "Trong không gian, hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì:",
+      "prompt": "Trong không gian, hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì:",
+      "explanation": "Tính chất bắc cầu của quan hệ song song.",
       "options": [
         "Cắt nhau",
         "Chéo nhau",
         "Song song với nhau",
         "Vuông góc với nhau"
       ],
-      "answer": 2,
-      "explanation": "Tính chất bắc cầu của quan hệ song song."
+      "key": "C"
     },
     {
       "id": "q11",
       "type": "mcq",
       "part": "I",
-      "text": "Ba mặt phẳng đôi một song song chắn trên hai cát tuyến phân biệt những đoạn thẳng:",
+      "prompt": "Ba mặt phẳng đôi một song song chắn trên hai cát tuyến phân biệt những đoạn thẳng:",
+      "explanation": "Nội dung định lí Thalès trong không gian.",
       "options": [
         "Bằng nhau",
         "Tương ứng tỉ lệ",
         "Song song",
         "Vuông góc"
       ],
-      "answer": 1,
-      "explanation": "Nội dung định lí Thalès trong không gian."
+      "key": "B"
     },
     {
       "id": "q12",
       "type": "mcq",
       "part": "I",
-      "text": "Hàm số nào sau đây liên tục trên $\\mathbb{R}$?",
+      "prompt": "Hàm số nào sau đây liên tục trên $\\mathbb{R}$?",
+      "explanation": "Hàm đa thức liên tục trên toàn bộ $\\mathbb{R}$.",
       "options": [
         "$y = \\frac{1}{x}$",
         "$y = \\tan x$",
         "$y = \\sqrt{x}$",
         "$y = x^3 - 2x + 1$"
       ],
-      "answer": 3,
-      "explanation": "Hàm đa thức liên tục trên toàn bộ $\\mathbb{R}$."
+      "key": "D"
     },
     {
       "id": "q13",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "d) Sai vì các nghiệm trên $[0; \\pi]$ là $0, \\frac{\\pi}{4}, \\frac{3\\pi}{4}, \\pi$ (4 nghiệm).",
       "passageId": "p_tf_1",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "Phương trình tương đương với $3x = x + k2\\pi$ hoặc $3x = \\pi - x + k2\\pi$.",
@@ -235,16 +234,16 @@
           "text": "Phương trình chỉ có 1 nghiệm trên $[0; \\pi]$.",
           "answer": false
         }
-      ],
-      "explanation": "d) Sai vì các nghiệm trên $[0; \\pi]$ là $0, \\frac{\\pi}{4}, \\frac{3\\pi}{4}, \\pi$ (4 nghiệm)."
+      ]
     },
     {
       "id": "q14",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "d) Sai vì $u_n = 1 + \\frac{1}{n} > 1$ với mọi $n \\ge 1$, nên bị chặn dưới bởi $1$.",
       "passageId": "p_tf_2",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "$u_1 = 2$.",
@@ -265,16 +264,16 @@
           "text": "Dãy số không bị chặn dưới.",
           "answer": false
         }
-      ],
-      "explanation": "d) Sai vì $u_n = 1 + \\frac{1}{n} > 1$ với mọi $n \\ge 1$, nên bị chặn dưới bởi $1$."
+      ]
     },
     {
       "id": "q15",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "Cả 4 mệnh đề đều đúng dựa trên tính chất đường trung bình.",
       "passageId": "p_tf_3",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "$MQ // AC$ và $MQ = \\frac{1}{2}AC$.",
@@ -295,16 +294,16 @@
           "text": "$AC$ song song với mặt phẳng $(MPNQ)$.",
           "answer": true
         }
-      ],
-      "explanation": "Cả 4 mệnh đề đều đúng dựa trên tính chất đường trung bình."
+      ]
     },
     {
       "id": "q16",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "c) Sai vì cần $f(1) = \\lim_{x \\to 1} f(x) = 2$.",
       "passageId": "p_tf_4",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "$\\lim_{x \\to 1} f(x) = 2$.",
@@ -325,56 +324,61 @@
           "text": "$\\lim_{x \\to 2} f(x) = 3$.",
           "answer": true
         }
-      ],
-      "explanation": "c) Sai vì cần $f(1) = \\lim_{x \\to 1} f(x) = 2$."
+      ]
     },
     {
       "id": "q17",
       "type": "short_answer",
       "part": "III",
-      "text": "Cho $\\cos \\alpha = \\frac{1}{5}$ ($0 < \\alpha < \\frac{\\pi}{2}$). Tính giá trị của $25\\sin^2 \\alpha$.",
+      "prompt": "Cho $\\cos \\alpha = \\frac{1}{5}$ ($0 < \\alpha < \\frac{\\pi}{2}$). Tính giá trị của $25\\sin^2 \\alpha$.",
+      "explanation": "$25(1 - \\cos^2 \\alpha) = 25(1 - \\frac{1}{25}) = 24$.",
       "answer": "24",
-      "explanation": "$25(1 - \\cos^2 \\alpha) = 25(1 - \\frac{1}{25}) = 24$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q18",
       "type": "short_answer",
       "part": "III",
-      "text": "Tìm giá trị lớn nhất của hàm số $y = 3\\cos\\left(2x + \\frac{\\pi}{3}\\right) + 5$.",
+      "prompt": "Tìm giá trị lớn nhất của hàm số $y = 3\\cos\\left(2x + \\frac{\\pi}{3}\\right) + 5$.",
+      "explanation": "$\\max y = 3(1) + 5 = 8$.",
       "answer": "8",
-      "explanation": "$\\max y = 3(1) + 5 = 8$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q19",
       "type": "short_answer",
       "part": "III",
-      "text": "Một hội trường có hàng đầu 15 ghế, mỗi hàng sau nhiều hơn hàng trước 3 ghế. Nếu muốn có ít nhất 870 ghế thì cần tối thiểu bao nhiêu hàng ghế?",
+      "prompt": "Một hội trường có hàng đầu 15 ghế, mỗi hàng sau nhiều hơn hàng trước 3 ghế. Nếu muốn có ít nhất 870 ghế thì cần tối thiểu bao nhiêu hàng ghế?",
+      "explanation": "$\\frac{n(30 + 3(n-1))}{2} \\ge 870 \\Leftrightarrow 3n^2 + 27n - 1740 \\ge 0 \\Rightarrow n \\ge 20$.",
       "answer": "20",
-      "explanation": "$\\frac{n(30 + 3(n-1))}{2} \\ge 870 \\Leftrightarrow 3n^2 + 27n - 1740 \\ge 0 \\Rightarrow n \\ge 20$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q20",
       "type": "short_answer",
       "part": "III",
-      "text": "Với dữ liệu ở Đề 2 Phần II Câu 3 (56 học sinh truy cập Internet), tính tứ phân vị thứ ba $Q_3$.",
+      "prompt": "Với dữ liệu ở Đề 2 Phần II Câu 3 (56 học sinh truy cập Internet), tính tứ phân vị thứ ba $Q_3$.",
+      "explanation": "$\\frac{3n}{4} = 42$, nhóm chứa $Q_3$ là $[18,5; 21,5)$. $Q_3 = 18,5 + \\frac{42 - 30}{24} \\cdot 3 = 18,5 + 1,5 = 20$.",
       "answer": "20",
-      "explanation": "$\\frac{3n}{4} = 42$, nhóm chứa $Q_3$ là $[18,5; 21,5)$. $Q_3 = 18,5 + \\frac{42 - 30}{24} \\cdot 3 = 18,5 + 1,5 = 20$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q21",
       "type": "short_answer",
       "part": "III",
-      "text": "Tính giới hạn $L = \\lim \\frac{\\sqrt{4n^2 + 1}}{n + 2}$.",
+      "prompt": "Tính giới hạn $L = \\lim \\frac{\\sqrt{4n^2 + 1}}{n + 2}$.",
+      "explanation": "Chia tử và mẫu cho $n$, ta được $L = \\frac{\\sqrt{4}}{1} = 2$.",
       "answer": "2",
-      "explanation": "Chia tử và mẫu cho $n$, ta được $L = \\frac{\\sqrt{4}}{1} = 2$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q22",
       "type": "short_answer",
       "part": "III",
-      "text": "Tính giới hạn $\\lim_{x \\to 0} \\frac{\\sqrt{x + 4} - 2}{x}$.",
+      "prompt": "Tính giới hạn $\\lim_{x \\to 0} \\frac{\\sqrt{x + 4} - 2}{x}$.",
+      "explanation": "Nhân lượng liên hợp: $\\lim_{x \\to 0} \\frac{1}{\\sqrt{x + 4} + 2} = \\frac{1}{4} = 0,25$.",
       "answer": "0.25",
-      "explanation": "Nhân lượng liên hợp: $\\lim_{x \\to 0} \\frac{1}{\\sqrt{x + 4} + 2} = \\frac{1}{4} = 0,25$."
+      "answerMode": "numeric_value"
     }
   ]
 }

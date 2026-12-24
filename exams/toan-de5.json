@@ -1,220 +1,219 @@
 {
-  "id": "toan11-kntt-de5",
-  "title": "Toán 11 (KNTT) - Đề số 5",
-  "subject": "math",
-  "grade": 11,
-  "duration": 90,
-  "description": "Đề kiểm tra tổng hợp Toán 11 Tập 1 (Bài 1–17) gồm 3 phần: Trắc nghiệm 4 phương án, Đúng/Sai 4 ý và Trả lời ngắn.",
-  "passages": {
-    "p_tf_1": {
-      "label": "Phần II · Câu 1 (Ứng dụng lượng giác)",
-      "title": "Mô hình huyết áp",
-      "content": [
-        "Cho huyết áp của một người được mô hình hóa bởi $p(t) = 115 + 25\\sin(160\\pi t)$ ($t$ tính theo phút)."
-      ],
-      "svg": null
-    },
-    "p_tf_2": {
-      "label": "Phần II · Câu 2 (Cấp số cộng)",
-      "title": "Ba số lập thành cấp số cộng",
-      "content": [
-        "Cho ba số $x, y, z$ theo thứ tự lập thành cấp số cộng có tổng bằng $21$."
-      ],
-      "svg": null
-    },
-    "p_tf_3": {
-      "label": "Phần II · Câu 3 (Hình học không gian)",
-      "title": "Hình chóp đáy hình thang",
-      "content": [
-        "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang ($AB // CD$). Gọi $M$ là trung điểm $SD$."
-      ],
-      "svg": null
-    },
-    "p_tf_4": {
-      "label": "Phần II · Câu 4 (Giới hạn & Liên tục)",
-      "title": "Giới hạn một bên và vô cực",
-      "content": [
-        "Xét các giới hạn hàm số và dãy số sau."
-      ],
-      "svg": null
-    }
+  "schemaVersion": "1.0",
+  "id": "toan-de5",
+  "meta": {
+    "id": "toan-de5",
+    "title": "Toán 11 (KNTT) - Đề số 5",
+    "subject": "Math",
+    "grade": "Lớp 11",
+    "durationMinutes": 90,
+    "totalPoints": 10,
+    "questionCount": 22,
+    "description": "Đề kiểm tra tổng hợp Toán 11 Tập 1 (Bài 1–17) gồm 3 phần: Trắc nghiệm 4 phương án, Đúng/Sai 4 ý và Trả lời ngắn.",
+    "tags": [
+      "KNTT",
+      "Tập 1"
+    ]
   },
+  "passages": [
+    {
+      "id": "p_tf_1",
+      "title": "Phần II · Câu 1 (Ứng dụng lượng giác) — Mô hình huyết áp",
+      "content": "Cho huyết áp của một người được mô hình hóa bởi $p(t) = 115 + 25\\sin(160\\pi t)$ ($t$ tính theo phút)."
+    },
+    {
+      "id": "p_tf_2",
+      "title": "Phần II · Câu 2 (Cấp số cộng) — Ba số lập thành cấp số cộng",
+      "content": "Cho ba số $x, y, z$ theo thứ tự lập thành cấp số cộng có tổng bằng $21$."
+    },
+    {
+      "id": "p_tf_3",
+      "title": "Phần II · Câu 3 (Hình học không gian) — Hình chóp đáy hình thang",
+      "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang ($AB // CD$). Gọi $M$ là trung điểm $SD$."
+    },
+    {
+      "id": "p_tf_4",
+      "title": "Phần II · Câu 4 (Giới hạn & Liên tục) — Giới hạn một bên và vô cực",
+      "content": "Xét các giới hạn hàm số và dãy số sau."
+    }
+  ],
   "questions": [
     {
       "id": "q1",
       "type": "mcq",
       "part": "I",
-      "text": "Hệ thức cơ bản nào sau đây đúng?",
+      "prompt": "Hệ thức cơ bản nào sau đây đúng?",
+      "explanation": "Hệ thức lượng giác cơ bản: $1 + \\tan^2 \\alpha = \\frac{1}{\\cos^2 \\alpha}$.",
       "options": [
         "$\\sin^2 \\alpha - \\cos^2 \\alpha = 1$",
         "$1 + \\tan^2 \\alpha = \\frac{1}{\\cos^2 \\alpha}$",
         "$1 + \\cot^2 \\alpha = \\frac{1}{\\cos^2 \\alpha}$",
         "$\\tan \\alpha \\cdot \\cot \\alpha = -1$"
       ],
-      "answer": 1,
-      "explanation": "Hệ thức lượng giác cơ bản: $1 + \\tan^2 \\alpha = \\frac{1}{\\cos^2 \\alpha}$."
+      "key": "B"
     },
     {
       "id": "q2",
       "type": "mcq",
       "part": "I",
-      "text": "Biểu thức $\\sin 2a$ bằng:",
+      "prompt": "Biểu thức $\\sin 2a$ bằng:",
+      "explanation": "Công thức nhân đôi: $\\sin 2a = 2\\sin a \\cos a$.",
       "options": [
         "$2\\sin a \\cos a$",
         "$\\sin a \\cos a$",
         "$\\cos^2 a - \\sin^2 a$",
         "$1 - 2\\sin^2 a$"
       ],
-      "answer": 0,
-      "explanation": "Công thức nhân đôi: $\\sin 2a = 2\\sin a \\cos a$."
+      "key": "A"
     },
     {
       "id": "q3",
       "type": "mcq",
       "part": "I",
-      "text": "Hàm số $y = \\cot x$ nghịch biến trên mỗi khoảng nào sau đây?",
+      "prompt": "Hàm số $y = \\cot x$ nghịch biến trên mỗi khoảng nào sau đây?",
+      "explanation": "Hàm $y = \\cot x$ nghịch biến trên mỗi khoảng $(k\\pi; \\pi + k\\pi)$.",
       "options": [
         "$\\left(-\\frac{\\pi}{2} + k\\pi; \\frac{\\pi}{2} + k\\pi\\right)$",
         "$(k\\pi; \\pi + k\\pi)$",
         "$(k2\\pi; \\pi + k2\\pi)$",
         "$(-\\pi + k2\\pi; k2\\pi)$"
       ],
-      "answer": 1,
-      "explanation": "Hàm $y = \\cot x$ nghịch biến trên mỗi khoảng $(k\\pi; \\pi + k\\pi)$."
+      "key": "B"
     },
     {
       "id": "q4",
       "type": "mcq",
       "part": "I",
-      "text": "Phương trình $\\cos x = -1$ có nghiệm là:",
+      "prompt": "Phương trình $\\cos x = -1$ có nghiệm là:",
+      "explanation": "Phương trình đặc biệt $\\cos x = -1 \\Leftrightarrow x = \\pi + k2\\pi$.",
       "options": [
         "$x = \\pi + k2\\pi$",
         "$x = k2\\pi$",
         "$x = \\frac{\\pi}{2} + k\\pi$",
         "$x = \\pi + k\\pi$"
       ],
-      "answer": 0,
-      "explanation": "Phương trình đặc biệt $\\cos x = -1 \\Leftrightarrow x = \\pi + k2\\pi$."
+      "key": "A"
     },
     {
       "id": "q5",
       "type": "mcq",
       "part": "I",
-      "text": "Cho dãy số $u_n = \\frac{(-1)^n}{n}$. Số hạng thứ 100 của dãy là:",
+      "prompt": "Cho dãy số $u_n = \\frac{(-1)^n}{n}$. Số hạng thứ 100 của dãy là:",
+      "explanation": "$u_{100} = \\frac{(-1)^{100}}{100} = \\frac{1}{100}$.",
       "options": [
         "$-\\frac{1}{100}$",
         "$\\frac{1}{100}$",
         "$-100$",
         "$100$"
       ],
-      "answer": 1,
-      "explanation": "$u_{100} = \\frac{(-1)^{100}}{100} = \\frac{1}{100}$."
+      "key": "B"
     },
     {
       "id": "q6",
       "type": "mcq",
       "part": "I",
-      "text": "Số hạng thứ 10 của cấp số cộng bằng 48, số hạng thứ 18 bằng 88. Công sai $d$ bằng:",
+      "prompt": "Số hạng thứ 10 của cấp số cộng bằng 48, số hạng thứ 18 bằng 88. Công sai $d$ bằng:",
+      "explanation": "$u_{18} - u_{10} = 8d = 40 \\Rightarrow d = 5$.",
       "options": [
         "$3$",
         "$4$",
         "$5$",
         "$6$"
       ],
-      "answer": 2,
-      "explanation": "$u_{18} - u_{10} = 8d = 40 \\Rightarrow d = 5$."
+      "key": "C"
     },
     {
       "id": "q7",
       "type": "mcq",
       "part": "I",
-      "text": "Tế bào E. Coli cứ 20 phút phân đôi 1 lần. Từ 1 tế bào ban đầu, sau 2 giờ có bao nhiêu tế bào?",
+      "prompt": "Tế bào E. Coli cứ 20 phút phân đôi 1 lần. Từ 1 tế bào ban đầu, sau 2 giờ có bao nhiêu tế bào?",
+      "explanation": "2 giờ = 120 phút = 6 lần phân đôi $\\Rightarrow 2^6 = 64$ tế bào.",
       "options": [
         "$32$",
         "$64$",
         "$128$",
         "$16$"
       ],
-      "answer": 1,
-      "explanation": "2 giờ = 120 phút = 6 lần phân đôi $\\Rightarrow 2^6 = 64$ tế bào."
+      "key": "B"
     },
     {
       "id": "q8",
       "type": "mcq",
       "part": "I",
-      "text": "Cho bảng phân bố tần số ghép nhóm thời gian tập thể dục: $[0;20): 5$; $[20;40): 9$; $[40;60): 12$; $[60;80): 10$; $[80;100): 6$. Nhóm chứa mốt là:",
+      "prompt": "Cho bảng phân bố tần số ghép nhóm thời gian tập thể dục: $[0;20): 5$; $[20;40): 9$; $[40;60): 12$; $[60;80): 10$; $[80;100): 6$. Nhóm chứa mốt là:",
+      "explanation": "Nhóm $[40; 60)$ có tần số lớn nhất (12).",
       "options": [
         "$[20; 40)$",
         "$[40; 60)$",
         "$[60; 80)$",
         "$[80; 100)$"
       ],
-      "answer": 1,
-      "explanation": "Nhóm $[40; 60)$ có tần số lớn nhất (12)."
+      "key": "B"
     },
     {
       "id": "q9",
       "type": "mcq",
       "part": "I",
-      "text": "Phát biểu nào sau đây đúng?",
+      "prompt": "Phát biểu nào sau đây đúng?",
+      "explanation": "Tiên đề xác định mặt phẳng trong không gian.",
       "options": [
         "Có duy nhất 1 mặt phẳng đi qua 3 điểm thẳng hàng.",
         "Nếu một đường thẳng có 1 điểm thuộc mặt phẳng thì nó nằm trong mặt phẳng.",
         "Có một và chỉ một mặt phẳng đi qua 3 điểm không thẳng hàng.",
         "Hai mặt phẳng phân biệt có 1 điểm chung thì có duy nhất 1 điểm chung đó."
       ],
-      "answer": 2,
-      "explanation": "Tiên đề xác định mặt phẳng trong không gian."
+      "key": "C"
     },
     {
       "id": "q10",
       "type": "mcq",
       "part": "I",
-      "text": "Cho hai đường thẳng chéo nhau $a$ và $b$. Có bao nhiêu mặt phẳng chứa $a$ và song song với $b$?",
+      "prompt": "Cho hai đường thẳng chéo nhau $a$ và $b$. Có bao nhiêu mặt phẳng chứa $a$ và song song với $b$?",
+      "explanation": "Có duy nhất 1 mặt phẳng chứa $a$ và song song với $b$.",
       "options": [
         "$0$",
         "$1$",
         "$2$",
         "Vô số"
       ],
-      "answer": 1,
-      "explanation": "Có duy nhất 1 mặt phẳng chứa $a$ và song song với $b$."
+      "key": "B"
     },
     {
       "id": "q11",
       "type": "mcq",
       "part": "I",
-      "text": "Hình biểu diễn của một hình bình hành qua phép chiếu song song (không song song với phương chiếu) là:",
+      "prompt": "Hình biểu diễn của một hình bình hành qua phép chiếu song song (không song song với phương chiếu) là:",
+      "explanation": "Phép chiếu song song giữ nguyên tính song song và tỉ số đoạn thẳng.",
       "options": [
         "Hình vuông",
         "Hình chữ nhật",
         "Hình bình hành",
         "Hình thang"
       ],
-      "answer": 2,
-      "explanation": "Phép chiếu song song giữ nguyên tính song song và tỉ số đoạn thẳng."
+      "key": "C"
     },
     {
       "id": "q12",
       "type": "mcq",
       "part": "I",
-      "text": "Giá trị của $\\lim \\frac{-3n^3 + n}{n^3 + 2n^2}$ bằng:",
+      "prompt": "Giá trị của $\\lim \\frac{-3n^3 + n}{n^3 + 2n^2}$ bằng:",
+      "explanation": "Chia cả tử và mẫu cho $n^3$, được $-3$.",
       "options": [
         "$0$",
         "$3$",
         "$-3$",
         "$-\\infty$"
       ],
-      "answer": 2,
-      "explanation": "Chia cả tử và mẫu cho $n^3$, được $-3$."
+      "key": "C"
     },
     {
       "id": "q13",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "d) Sai vì huyết áp tâm trương là $115 - 25 = 90\\text{ mmHg}$.",
       "passageId": "p_tf_1",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "Chu kì của hàm $p(t)$ là $T = \\frac{1}{80}$ phút.",
@@ -235,16 +234,16 @@
           "text": "Huyết áp tâm trương (nhỏ nhất) là $80\\text{ mmHg}$.",
           "answer": false
         }
-      ],
-      "explanation": "d) Sai vì huyết áp tâm trương là $115 - 25 = 90\\text{ mmHg}$."
+      ]
     },
     {
       "id": "q14",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "Vì $x + z = 2y \\Rightarrow 3y = 21 \\Rightarrow y = 7$.",
       "passageId": "p_tf_2",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "$x + y + z = 21$.",
@@ -265,16 +264,16 @@
           "text": "Nếu công sai $d = 4$ thì ba số là $3, 7, 11$.",
           "answer": true
         }
-      ],
-      "explanation": "Vì $x + z = 2y \\Rightarrow 3y = 21 \\Rightarrow y = 7$."
+      ]
     },
     {
       "id": "q15",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "Cả 4 mệnh đề đều đúng.",
       "passageId": "p_tf_3",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "$AB$ và $CD$ đồng phẳng.",
@@ -295,16 +294,16 @@
           "text": "$(MAB)$ cắt $SC$ tại $N$ thì $N$ là trung điểm $SC$.",
           "answer": true
         }
-      ],
-      "explanation": "Cả 4 mệnh đề đều đúng."
+      ]
     },
     {
       "id": "q16",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "c) Sai vì bậc lẻ $x^3$ khi $x \\to -\\infty$ tiến tới $-\\infty$.",
       "passageId": "p_tf_4",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "$\\lim_{x \\to 2^+} \\frac{1}{x - 2} = +\\infty$.",
@@ -325,56 +324,61 @@
           "text": "Hàm số $y = \\frac{x - 1}{x^2 + 1}$ liên tục trên $\\mathbb{R}$.",
           "answer": true
         }
-      ],
-      "explanation": "c) Sai vì bậc lẻ $x^3$ khi $x \\to -\\infty$ tiến tới $-\\infty$."
+      ]
     },
     {
       "id": "q17",
       "type": "short_answer",
       "part": "III",
-      "text": "Biết $\\sin a + \\cos a = \\frac{1}{2}$. Tính giá trị của $\\sin 2a$.",
-      "answer": "-0.75",
-      "explanation": "Bình phương hai vế: $1 + \\sin 2a = \\frac{1}{4} \\Rightarrow \\sin 2a = -\\frac{3}{4} = -0,75$."
+      "prompt": "Biết $\\sin a + \\cos a = \\frac{1}{2}$. Tính giá trị của $\\sin 2a$ (làm tròn 1 chữ số thập phân).",
+      "explanation": "Bình phương hai vế: $1 + \\sin 2a = \\frac{1}{4} \\Rightarrow \\sin 2a = -\\frac{3}{4} = -0,8$.",
+      "answer": "-0.8",
+      "answerMode": "numeric_value"
     },
     {
       "id": "q18",
       "type": "short_answer",
       "part": "III",
-      "text": "Một vật dao động điều hòa với phương trình $x = 2\\cos\\left(5t - \\frac{\\pi}{6}\\right)$. Trong khoảng thời gian từ $0$ đến $6$ giây, vật đi qua vị trí cân bằng ($x=0$) bao nhiêu lần?",
+      "prompt": "Một vật dao động điều hòa với phương trình $x = 2\\cos\\left(5t - \\frac{\\pi}{6}\\right)$. Trong khoảng thời gian từ $0$ đến $6$ giây, vật đi qua vị trí cân bằng ($x=0$) bao nhiêu lần?",
+      "explanation": "$5t - \\frac{\\pi}{6} = \\frac{\\pi}{2} + k\\pi \\Leftrightarrow t = \\frac{2\\pi}{15} + \\frac{k\\pi}{5}$. Với $0 < t < 6$, $k \\in \\{0, 1, \\dots, 9\\}$ nên có $10$ lần.",
       "answer": "10",
-      "explanation": "$5t - \\frac{\\pi}{6} = \\frac{\\pi}{2} + k\\pi \\Leftrightarrow t = \\frac{2\\pi}{15} + \\frac{k\\pi}{5}$. Với $0 < t < 6$, $k \\in \\{0, 1, \\dots, 9\\}$ nên có $10$ lần."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q19",
       "type": "short_answer",
       "part": "III",
-      "text": "Từ 0 giờ đến 12 giờ trưa, đồng hồ quả lắc đánh tất cả bao nhiêu tiếng chuông (chỉ đánh báo giờ, số tiếng bằng số giờ)?",
+      "prompt": "Từ 0 giờ đến 12 giờ trưa, đồng hồ quả lắc đánh tất cả bao nhiêu tiếng chuông (chỉ đánh báo giờ, số tiếng bằng số giờ)?",
+      "explanation": "$1 + 2 + \\dots + 12 = \\frac{12 \\cdot 13}{2} = 78$ tiếng.",
       "answer": "78",
-      "explanation": "$1 + 2 + \\dots + 12 = \\frac{12 \\cdot 13}{2} = 78$ tiếng."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q20",
       "type": "short_answer",
       "part": "III",
-      "text": "Với bảng số liệu tuổi thọ (năm) của 50 bình ắc quy: $[2;2,5): 4$; $[2,5;3): 9$; $[3;3,5): 14$; $[3,5;4): 11$; $[4;4,5): 7$; $[4,5;5): 5$. Tính tuổi thọ trung bình.",
+      "prompt": "Với bảng số liệu tuổi thọ (năm) của 50 bình ắc quy: $[2;2,5): 4$; $[2,5;3): 9$; $[3;3,5): 14$; $[3,5;4): 11$; $[4;4,5): 7$; $[4,5;5): 5$. Tính tuổi thọ trung bình.",
+      "explanation": "$\\bar{x} = \\frac{4\\cdot 2,25 + 9\\cdot 2,75 + 14\\cdot 3,25 + 11\\cdot 3,75 + 7\\cdot 4,25 + 5\\cdot 4,75}{50} = \\frac{174}{50} = 3,48$.",
       "answer": "3.48",
-      "explanation": "$\\bar{x} = \\frac{4\\cdot 2,25 + 9\\cdot 2,75 + 14\\cdot 3,25 + 11\\cdot 3,75 + 7\\cdot 4,25 + 5\\cdot 4,75}{50} = \\frac{174}{50} = 3,48$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q21",
       "type": "short_answer",
       "part": "III",
-      "text": "Tính giới hạn $L = \\lim (\\sqrt{n^2 + 2n} - n)$.",
+      "prompt": "Tính giới hạn $L = \\lim (\\sqrt{n^2 + 2n} - n)$.",
+      "explanation": "Nhân lượng liên hợp: $\\lim \\frac{2n}{\\sqrt{n^2 + 2n} + n} = \\frac{2}{1 + 1} = 1$.",
       "answer": "1",
-      "explanation": "Nhân lượng liên hợp: $\\lim \\frac{2n}{\\sqrt{n^2 + 2n} + n} = \\frac{2}{1 + 1} = 1$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q22",
       "type": "short_answer",
       "part": "III",
-      "text": "Tìm $m$ để hàm số $f(x) = \\begin{cases} \\frac{x^2 - 1}{x + 1} & \\text{khi } x \\neq -1 \\\\ 2m + 1 & \\text{khi } x = -1 \\end{cases}$ liên tục tại $x = -1$.",
+      "prompt": "Tìm $m$ để hàm số $f(x) = \\begin{cases} \\frac{x^2 - 1}{x + 1} & \\text{khi } x \\neq -1 \\\\ 2m + 1 & \\text{khi } x = -1 \\end{cases}$ liên tục tại $x = -1$.",
+      "explanation": "$\\lim_{x \\to -1} (x - 1) = -2$. Liên tục khi $2m + 1 = -2 \\Rightarrow m = -1,5$.",
       "answer": "-1.5",
-      "explanation": "$\\lim_{x \\to -1} (x - 1) = -2$. Liên tục khi $2m + 1 = -2 \\Rightarrow m = -1,5$."
+      "answerMode": "numeric_value"
     }
   ]
 }

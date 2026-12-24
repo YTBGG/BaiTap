@@ -1,220 +1,219 @@
 {
-  "id": "toan11-kntt-de2",
-  "title": "Toán 11 (KNTT) - Đề số 2",
-  "subject": "math",
-  "grade": 11,
-  "duration": 90,
-  "description": "Đề kiểm tra tổng hợp Toán 11 Tập 1 (Bài 1–17) gồm 3 phần: Trắc nghiệm 4 phương án, Đúng/Sai 4 ý và Trả lời ngắn.",
-  "passages": {
-    "p_tf_1": {
-      "label": "Phần II · Câu 1 (Hàm số lượng giác)",
-      "title": "Hàm số y = cos 2x",
-      "content": [
-        "Cho hàm số $y = \\cos 2x$."
-      ],
-      "svg": null
-    },
-    "p_tf_2": {
-      "label": "Phần II · Câu 2 (Cấp số nhân)",
-      "title": "Bài toán tăng lương",
-      "content": [
-        "Một công ty tuyển chuyên gia với lương năm đầu 240 triệu đồng, mỗi năm tăng 5% so với năm liền trước."
-      ],
-      "svg": null
-    },
-    "p_tf_3": {
-      "label": "Phần II · Câu 3 (Thống kê ghép nhóm)",
-      "title": "Thời gian truy cập Internet",
-      "content": [
-        "Thời gian truy cập Internet (phút) của 56 học sinh: $[9,5;12,5): 3$; $[12,5;15,5): 12$; $[15,5;18,5): 15$; $[18,5;21,5): 24$; $[21,5;24,5): 2$."
-      ],
-      "svg": null
-    },
-    "p_tf_4": {
-      "label": "Phần II · Câu 4 (Hình học không gian)",
-      "title": "Hình lăng trụ tam giác",
-      "content": [
-        "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M, N, P$ lần lượt là trung điểm của $AA', BB', CC'$."
-      ],
-      "svg": null
-    }
+  "schemaVersion": "1.0",
+  "id": "toan-de2",
+  "meta": {
+    "id": "toan-de2",
+    "title": "Toán 11 (KNTT) - Đề số 2",
+    "subject": "Math",
+    "grade": "Lớp 11",
+    "durationMinutes": 90,
+    "totalPoints": 10,
+    "questionCount": 22,
+    "description": "Đề kiểm tra tổng hợp Toán 11 Tập 1 (Bài 1–17) gồm 3 phần: Trắc nghiệm 4 phương án, Đúng/Sai 4 ý và Trả lời ngắn.",
+    "tags": [
+      "KNTT",
+      "Tập 1"
+    ]
   },
+  "passages": [
+    {
+      "id": "p_tf_1",
+      "title": "Phần II · Câu 1 (Hàm số lượng giác) — Hàm số y = cos 2x",
+      "content": "Cho hàm số $y = \\cos 2x$."
+    },
+    {
+      "id": "p_tf_2",
+      "title": "Phần II · Câu 2 (Cấp số nhân) — Bài toán tăng lương",
+      "content": "Một công ty tuyển chuyên gia với lương năm đầu 240 triệu đồng, mỗi năm tăng 5% so với năm liền trước."
+    },
+    {
+      "id": "p_tf_3",
+      "title": "Phần II · Câu 3 (Thống kê ghép nhóm) — Thời gian truy cập Internet",
+      "content": "Thời gian truy cập Internet (phút) của 56 học sinh: $[9,5;12,5): 3$; $[12,5;15,5): 12$; $[15,5;18,5): 15$; $[18,5;21,5): 24$; $[21,5;24,5): 2$."
+    },
+    {
+      "id": "p_tf_4",
+      "title": "Phần II · Câu 4 (Hình học không gian) — Hình lăng trụ tam giác",
+      "content": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M, N, P$ lần lượt là trung điểm của $AA', BB', CC'$."
+    }
+  ],
   "questions": [
     {
       "id": "q1",
       "type": "mcq",
       "part": "I",
-      "text": "Trên đường tròn lượng giác, góc lượng giác nào sau đây có cùng điểm biểu diễn với góc $\\frac{\\pi}{3}$?",
+      "prompt": "Trên đường tròn lượng giác, góc lượng giác nào sau đây có cùng điểm biểu diễn với góc $\\frac{\\pi}{3}$?",
+      "explanation": "$\\frac{7\\pi}{3} = \\frac{\\pi}{3} + 2\\pi$ nên có cùng điểm biểu diễn với $\\frac{\\pi}{3}$.",
       "options": [
         "$\\frac{7\\pi}{3}$",
         "$-\\frac{\\pi}{3}$",
         "$\\frac{4\\pi}{3}$",
         "$\\frac{2\\pi}{3}$"
       ],
-      "answer": 0,
-      "explanation": "$\\frac{7\\pi}{3} = \\frac{\\pi}{3} + 2\\pi$ nên có cùng điểm biểu diễn với $\\frac{\\pi}{3}$."
+      "key": "A"
     },
     {
       "id": "q2",
       "type": "mcq",
       "part": "I",
-      "text": "Rút gọn biểu thức $A = \\sin a \\cos b + \\cos a \\sin b$ ta được:",
+      "prompt": "Rút gọn biểu thức $A = \\sin a \\cos b + \\cos a \\sin b$ ta được:",
+      "explanation": "Theo công thức cộng: $\\sin(a + b) = \\sin a \\cos b + \\cos a \\sin b$.",
       "options": [
         "$\\sin(a - b)$",
         "$\\cos(a + b)$",
         "$\\sin(a + b)$",
         "$\\cos(a - b)$"
       ],
-      "answer": 2,
-      "explanation": "Theo công thức cộng: $\\sin(a + b) = \\sin a \\cos b + \\cos a \\sin b$."
+      "key": "C"
     },
     {
       "id": "q3",
       "type": "mcq",
       "part": "I",
-      "text": "Trong các hàm số sau, hàm số nào là hàm số chẵn?",
+      "prompt": "Trong các hàm số sau, hàm số nào là hàm số chẵn?",
+      "explanation": "Vì $\\cos(-x) = \\cos x$ với mọi $x \\in \\mathbb{R}$.",
       "options": [
         "$y = \\sin x$",
         "$y = \\cos x$",
         "$y = \\tan x$",
         "$y = \\cot x$"
       ],
-      "answer": 1,
-      "explanation": "Vì $\\cos(-x) = \\cos x$ với mọi $x \\in \\mathbb{R}$."
+      "key": "B"
     },
     {
       "id": "q4",
       "type": "mcq",
       "part": "I",
-      "text": "Phương trình $\\tan x = 1$ có nghiệm là:",
+      "prompt": "Phương trình $\\tan x = 1$ có nghiệm là:",
+      "explanation": "$\\tan x = 1 = \\tan \\frac{\\pi}{4} \\Leftrightarrow x = \\frac{\\pi}{4} + k\\pi$ ($k \\in \\mathbb{Z}$).",
       "options": [
         "$x = \\frac{\\pi}{4} + k\\pi$",
         "$x = \\frac{\\pi}{4} + k2\\pi$",
         "$x = -\\frac{\\pi}{4} + k\\pi$",
         "$x = \\frac{\\pi}{2} + k\\pi$"
       ],
-      "answer": 0,
-      "explanation": "$\\tan x = 1 = \\tan \\frac{\\pi}{4} \\Leftrightarrow x = \\frac{\\pi}{4} + k\\pi$ ($k \\in \\mathbb{Z}$)."
+      "key": "A"
     },
     {
       "id": "q5",
       "type": "mcq",
       "part": "I",
-      "text": "Trong các dãy số sau, dãy số nào bị chặn?",
+      "prompt": "Trong các dãy số sau, dãy số nào bị chặn?",
+      "explanation": "Với mọi $n \\ge 1$, $0 < \\frac{n}{n+1} < 1$ nên dãy bị chặn.",
       "options": [
         "$u_n = 2n - 1$",
         "$u_n = n^2$",
         "$u_n = \\frac{n}{n+1}$",
         "$u_n = (-2)^n$"
       ],
-      "answer": 2,
-      "explanation": "Với mọi $n \\ge 1$, $0 < \\frac{n}{n+1} < 1$ nên dãy bị chặn."
+      "key": "C"
     },
     {
       "id": "q6",
       "type": "mcq",
       "part": "I",
-      "text": "Một nhà hát có 25 hàng ghế, hàng đầu có 16 ghế, hàng sau hơn hàng trước 2 ghế. Tổng số ghế của nhà hát là:",
+      "prompt": "Một nhà hát có 25 hàng ghế, hàng đầu có 16 ghế, hàng sau hơn hàng trước 2 ghế. Tổng số ghế của nhà hát là:",
+      "explanation": "$S_{25} = \\frac{25(2\\cdot 16 + 24\\cdot 2)}{2} = \\frac{25 \\cdot 80}{2} = 1000$.",
       "options": [
         "$950$",
         "$1000$",
         "$1050$",
         "$1200$"
       ],
-      "answer": 1,
-      "explanation": "$S_{25} = \\frac{25(2\\cdot 16 + 24\\cdot 2)}{2} = \\frac{25 \\cdot 80}{2} = 1000$."
+      "key": "B"
     },
     {
       "id": "q7",
       "type": "mcq",
       "part": "I",
-      "text": "Cho cấp số nhân $(u_n)$ có $u_1 = 2$, $q = 3$. Tổng 4 số hạng đầu $S_4$ là:",
+      "prompt": "Cho cấp số nhân $(u_n)$ có $u_1 = 2$, $q = 3$. Tổng 4 số hạng đầu $S_4$ là:",
+      "explanation": "$S_4 = 2 \\cdot \\frac{3^4 - 1}{3 - 1} = 3^4 - 1 = 80$.",
       "options": [
         "$80$",
         "$54$",
         "$78$",
         "$82$"
       ],
-      "answer": 0,
-      "explanation": "$S_4 = 2 \\cdot \\frac{3^4 - 1}{3 - 1} = 3^4 - 1 = 80$."
+      "key": "A"
     },
     {
       "id": "q8",
       "type": "mcq",
       "part": "I",
-      "text": "Độ dài của nhóm $[15; 20)$ là:",
+      "prompt": "Độ dài của nhóm $[15; 20)$ là:",
+      "explanation": "Độ dài nhóm là $20 - 15 = 5$.",
       "options": [
         "$15$",
         "$20$",
         "$5$",
         "$17,5$"
       ],
-      "answer": 2,
-      "explanation": "Độ dài nhóm là $20 - 15 = 5$."
+      "key": "C"
     },
     {
       "id": "q9",
       "type": "mcq",
       "part": "I",
-      "text": "Cho tứ diện $ABCD$. Cặp đường thẳng nào sau đây chéo nhau?",
+      "prompt": "Cho tứ diện $ABCD$. Cặp đường thẳng nào sau đây chéo nhau?",
+      "explanation": "$AB$ và $CD$ không cùng nằm trong một mặt phẳng nào.",
       "options": [
         "$AB$ và $AC$",
         "$AB$ và $BC$",
         "$AB$ và $CD$",
         "$AC$ và $AD$"
       ],
-      "answer": 2,
-      "explanation": "$AB$ và $CD$ không cùng nằm trong một mặt phẳng nào."
+      "key": "C"
     },
     {
       "id": "q10",
       "type": "mcq",
       "part": "I",
-      "text": "Cho hình hộp $ABCD.A'B'C'D'$. Mặt phẳng $(ADD'A')$ song song với mặt phẳng nào sau đây?",
+      "prompt": "Cho hình hộp $ABCD.A'B'C'D'$. Mặt phẳng $(ADD'A')$ song song với mặt phẳng nào sau đây?",
+      "explanation": "Hai mặt đối diện $(ADD'A')$ và $(BCC'B')$ song song với nhau.",
       "options": [
         "$(ABCD)$",
         "$(BCC'B')$",
         "$(ABB'A')$",
         "$(A'B'C'D')$"
       ],
-      "answer": 1,
-      "explanation": "Hai mặt đối diện $(ADD'A')$ và $(BCC'B')$ song song với nhau."
+      "key": "B"
     },
     {
       "id": "q11",
       "type": "mcq",
       "part": "I",
-      "text": "Qua phép chiếu song song, hình chiếu của hai đường thẳng song song (không cùng phương với phương chiếu) là hai đường thẳng:",
+      "prompt": "Qua phép chiếu song song, hình chiếu của hai đường thẳng song song (không cùng phương với phương chiếu) là hai đường thẳng:",
+      "explanation": "Tính chất cơ bản của phép chiếu song song.",
       "options": [
         "Vuông góc",
         "Cắt nhau",
         "Chéo nhau",
         "Song song hoặc trùng nhau"
       ],
-      "answer": 3,
-      "explanation": "Tính chất cơ bản của phép chiếu song song."
+      "key": "D"
     },
     {
       "id": "q12",
       "type": "mcq",
       "part": "I",
-      "text": "Hàm số $y = \\frac{1}{x - 3}$ gián đoạn tại điểm nào sau đây?",
+      "prompt": "Hàm số $y = \\frac{1}{x - 3}$ gián đoạn tại điểm nào sau đây?",
+      "explanation": "Hàm số không xác định tại $x = 3$.",
       "options": [
         "$x = 0$",
         "$x = 1$",
         "$x = 3$",
         "$x = -3$"
       ],
-      "answer": 2,
-      "explanation": "Hàm số không xác định tại $x = 3$."
+      "key": "C"
     },
     {
       "id": "q13",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "b) Sai vì chu kì của $y = \\cos 2x$ là $T = \\frac{2\\pi}{2} = \\pi$.",
       "passageId": "p_tf_1",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "Tập xác định của hàm số là $\\mathbb{R}$.",
@@ -235,16 +234,16 @@
           "text": "Phương trình $\\cos 2x = 1$ có nghiệm $x = k\\pi$ ($k \\in \\mathbb{Z}$).",
           "answer": true
         }
-      ],
-      "explanation": "b) Sai vì chu kì của $y = \\cos 2x$ là $T = \\frac{2\\pi}{2} = \\pi$."
+      ]
     },
     {
       "id": "q14",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "a) Sai, lập thành cấp số nhân. c) $240 \\times 1,05 = 252$. d) $S_{10} = 240 \\cdot \\frac{1,05^{10}-1}{0,05} \\approx 3018,69$ triệu.",
       "passageId": "p_tf_2",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "Tiền lương hàng năm lập thành một cấp số cộng.",
@@ -265,16 +264,16 @@
           "text": "Tổng lương sau 10 năm là khoảng $3019$ triệu đồng.",
           "answer": true
         }
-      ],
-      "explanation": "a) Sai, lập thành cấp số nhân. c) $240 \\times 1,05 = 252$. d) $S_{10} = 240 \\cdot \\frac{1,05^{10}-1}{0,05} \\approx 3018,69$ triệu."
+      ]
     },
     {
       "id": "q15",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "d) Sai vì $\\frac{n}{4} = 14$, tần số tích lũy nhóm 1 là $3$, nhóm 2 là $15 \\Rightarrow Q_1 \\in [12,5; 15,5)$.",
       "passageId": "p_tf_3",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "Cỡ mẫu là $n = 56$.",
@@ -295,16 +294,16 @@
           "text": "Tứ phân vị thứ nhất $Q_1$ thuộc nhóm $[9,5; 12,5)$.",
           "answer": false
         }
-      ],
-      "explanation": "d) Sai vì $\\frac{n}{4} = 14$, tần số tích lũy nhóm 1 là $3$, nhóm 2 là $15 \\Rightarrow Q_1 \\in [12,5; 15,5)$."
+      ]
     },
     {
       "id": "q16",
       "type": "true_false",
       "part": "II",
+      "prompt": "Xét tính đúng/sai của các mệnh đề sau:",
+      "explanation": "d) Sai vì các cạnh bên của hình lăng trụ đôi một song song.",
       "passageId": "p_tf_4",
-      "text": "Xét tính đúng/sai của các mệnh đề sau:",
-      "subQuestions": [
+      "statements": [
         {
           "id": "a",
           "text": "$MNP$ là một tam giác.",
@@ -325,56 +324,61 @@
           "text": "Các cạnh bên của lăng trụ đôi một cắt nhau.",
           "answer": false
         }
-      ],
-      "explanation": "d) Sai vì các cạnh bên của hình lăng trụ đôi một song song."
+      ]
     },
     {
       "id": "q17",
       "type": "short_answer",
       "part": "III",
-      "text": "Không dùng máy tính, tính giá trị $B = 2\\cos 75^\\circ \\cos 15^\\circ$.",
+      "prompt": "Không dùng máy tính, tính giá trị $B = 2\\cos 75^\\circ \\cos 15^\\circ$.",
+      "explanation": "$B = \\cos(75^\\circ - 15^\\circ) + \\cos(75^\\circ + 15^\\circ) = \\cos 60^\\circ + \\cos 90^\\circ = 0,5$.",
       "answer": "0.5",
-      "explanation": "$B = \\cos(75^\\circ - 15^\\circ) + \\cos(75^\\circ + 15^\\circ) = \\cos 60^\\circ + \\cos 90^\\circ = 0,5$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q18",
       "type": "short_answer",
       "part": "III",
-      "text": "Tìm nghiệm dương nhỏ nhất (theo độ) của phương trình $\\cos(2x - 10^\\circ) = 0$.",
+      "prompt": "Tìm nghiệm dương nhỏ nhất (theo độ) của phương trình $\\cos(2x - 10^\\circ) = 0$.",
+      "explanation": "$2x - 10^\\circ = 90^\\circ + k180^\\circ \\Rightarrow x = 50^\\circ + k90^\\circ$. Nghiệm dương nhỏ nhất là $50^\\circ$.",
       "answer": "50",
-      "explanation": "$2x - 10^\\circ = 90^\\circ + k180^\\circ \\Rightarrow x = 50^\\circ + k90^\\circ$. Nghiệm dương nhỏ nhất là $50^\\circ$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q19",
       "type": "short_answer",
       "part": "III",
-      "text": "Cần lấy tổng của bao nhiêu số hạng đầu của cấp số nhân $2, 6, 18, \\dots$ để được $728$?",
+      "prompt": "Cần lấy tổng của bao nhiêu số hạng đầu của cấp số nhân $2, 6, 18, \\dots$ để được $728$?",
+      "explanation": "$2 \\cdot \\frac{3^n - 1}{3 - 1} = 728 \\Leftrightarrow 3^n = 729 = 3^6 \\Rightarrow n = 6$.",
       "answer": "6",
-      "explanation": "$2 \\cdot \\frac{3^n - 1}{3 - 1} = 728 \\Leftrightarrow 3^n = 729 = 3^6 \\Rightarrow n = 6$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q20",
       "type": "short_answer",
       "part": "III",
-      "text": "Với bảng số liệu ở Câu 3 Phần II của Đề 2 ($n=56$), tính trung vị $M_e$ (làm tròn 1 chữ số thập phân).",
+      "prompt": "Với bảng số liệu ở Câu 3 Phần II của Đề 2 ($n=56$), tính trung vị $M_e$ (làm tròn 1 chữ số thập phân).",
+      "explanation": "$M_e = 15,5 + \\frac{28 - 15}{15} \\cdot 3 = 15,5 + 2,6 = 18,1$.",
       "answer": "18.1",
-      "explanation": "$M_e = 15,5 + \\frac{28 - 15}{15} \\cdot 3 = 15,5 + 2,6 = 18,1$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q21",
       "type": "short_answer",
       "part": "III",
-      "text": "Tính giới hạn $\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1}$.",
+      "prompt": "Tính giới hạn $\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1}$.",
+      "explanation": "$\\lim_{x \\to 1} (x + 1) = 2$.",
       "answer": "2",
-      "explanation": "$\\lim_{x \\to 1} (x + 1) = 2$."
+      "answerMode": "numeric_value"
     },
     {
       "id": "q22",
       "type": "short_answer",
       "part": "III",
-      "text": "Cho hàm số $f(x) = \\begin{cases} 3x + a & \\text{khi } x \\le 1 \\\\ x^2 + 4 & \\text{khi } x > 1 \\end{cases}$. Tìm $a$ để hàm số liên tục tại $x = 1$.",
+      "prompt": "Cho hàm số $f(x) = \\begin{cases} 3x + a & \\text{khi } x \\le 1 \\\\ x^2 + 4 & \\text{khi } x > 1 \\end{cases}$. Tìm $a$ để hàm số liên tục tại $x = 1$.",
+      "explanation": "$\\lim_{x \\to 1^+} f(x) = 1^2 + 4 = 5$, $f(1) = 3 + a$. Liên tục khi $3 + a = 5 \\Rightarrow a = 2$.",
       "answer": "2",
-      "explanation": "$\\lim_{x \\to 1^+} f(x) = 1^2 + 4 = 5$, $f(1) = 3 + a$. Liên tục khi $3 + a = 5 \\Rightarrow a = 2$."
+      "answerMode": "numeric_value"
     }
   ]
 }
